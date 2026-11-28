@@ -208,6 +208,13 @@ def spec_behind(tag, text):
     return not rev_seen(tag, text)
 
 
+def commit_behind(pin, head):
+    """A -git pin matches HEAD by commit prefix; any other commit is behind."""
+    if not pin or not head:
+        return False
+    return not (head.startswith(pin) or pin.startswith(head))
+
+
 def release_asset_missing(tag, spec_text, body):
     """A release tag with no matching source asset cannot be packaged yet."""
     src = re.search(r"(?m)^Source0:\s*(\S+)", spec_text)
@@ -253,6 +260,24 @@ def upstream_versions():
                     checked += 1
                     if spec_behind(tag, txt):
                         bad.append(f"{os.path.dirname(sp)} spec lacks newest upstream tag {tag}")
+                    time.sleep(1)
+                    continue
+                pin = re.search(r"(?m)^%global commit\s+([0-9a-f]{7,40})", txt)
+                if pin:
+                    code_h, body_h = get(f"https://api.github.com/repos/{owner}/{repo}/commits/HEAD")
+                    head = ""
+                    if code_h == 200:
+                        try:
+                            head = json.loads(body_h).get("sha", "")
+                        except Exception:
+                            head = ""
+                    if head:
+                        checked += 1
+                        if commit_behind(pin.group(1), head):
+                            bad.append(f"{os.path.dirname(sp)} pinned commit {pin.group(1)[:7]} != HEAD {head[:7]}")
+                        time.sleep(1)
+                        continue
+                    print(f"hunt: upstream-versions - UNVERIFIED {owner}/{repo} commits HTTP {code_h}")
                     time.sleep(1)
                     continue
             print(f"hunt: upstream-versions - UNVERIFIED {owner}/{repo} releases HTTP {code}, tags HTTP {code_t}"
@@ -573,6 +598,11 @@ def selftest():
         (spec_behind("0.19.0", "Version:        0.19.1"), False, "spec ahead of latest release is not stale"),
         (spec_behind("0.19.1", "Version:        0.19.0"), True, "spec behind latest release is stale"),
         (spec_behind("0.19.0", "%global ver 0.19.0"), False, "macro-only spec falls back to tag match"),
+        (commit_behind("9300aa9d844087253e18c41ccbd883fc3d6ae61f",
+                       "fb94dc1f137ea0bc37d7a484ab9860c28c7b7462"), True, "git pin behind HEAD"),
+        (commit_behind("fb94dc1f137ea0bc37d7a484ab9860c28c7b7462",
+                       "fb94dc1f137ea0bc37d7a484ab9860c28c7b7462"), False, "git pin equal to HEAD"),
+        (commit_behind("fb94dc1", "fb94dc1f137ea0bc37d7a484ab9860c28c7b7462"), False, "short pin is a HEAD prefix"),
         (release_asset_missing("v2026.11.7",
                                "Source0: %{url}/releases/download/v2026.11.7/OpenClaw-2026.11.7-amd64.deb",
                                json.dumps({"assets": [{"name": "latest.json"},

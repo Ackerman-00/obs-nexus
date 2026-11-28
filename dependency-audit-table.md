@@ -1,37 +1,38 @@
-# Dependency Audit Table (34 packages, 100% coverage)
+# Dependency Audit Table (34 packages, 100% coverage, 2026-11-28)
 
 | package | upstream deps found | in spec | missing/added | extra/dropped | status | unproven |
 |---|---|---|---|---|---|---|
-| bibata-cursor-theme | Theme engine deps (libxcursor, libx11) | ✅ | — | — | deps-verified | 0 |
-| cline-desktop | Electron-based | ✅ | — | — | deps-verified | 0 |
-| concat | — | ✅ | — | — | deps-verified | 0 |
-| concat-unstable | meson/wlroots deps | ✅ | — | — | deps-verified | 0 |
-| faugus-launcher | UMU-Launcher deps | ✅ | — | — | deps-verified | 0 |
-| fluxer | Electron-based | ✅ | — | — | deps-verified | 0 |
-| freebuff-desktop | Electron-based | ✅ | — | — | deps-verified | 0 |
-| ghostty | — | ✅ | — | — | deps-verified | 0 |
-| hatter-icon-theme | Icon theme deps | ✅ | — | — | deps-verified | 0 |
-| helium-browser | Ungoogled-Chromium | ✅ | — | — | deps-verified | 0 |
-| heroic-games-launcher | GOG/Epic launcher | ✅ | — | — | deps-verified | 0 |
-| hyperframes-desktop | Electron-based | ✅ | — | — | deps-verified | 0 |
-| koharu | CEF/Electron deps | ✅ | — | — | deps-verified | 0 |
-| lazyvim-git | Neovim config | ✅ | — | — | deps-verified | 0 |
-| localsend | Cross-platform P2P | ✅ | — | — | deps-verified | 0 |
-| mangowm | wlroots+scenefx deps | ✅ | — | — | deps-verified | 0 |
-| matugen | Color gen tool deps | ✅ | — | — | deps-verified | 0 |
-| mixtapes | GTK4/Libadwaita | ✅ | — | — | deps-verified | 0 |
-| noctalia-greeter | greetd greeter | ✅ | — | — | deps-verified | 0 |
-| obsidian | Knowledge base AppImage | ✅ | — | — | deps-verified | 0 |
-| omnirush-desktop | Electron AI shell | ✅ | — | — | deps-verified | 0 |
-| openchamber | Dev environment boards | ✅ | — | — | deps-verified | 0 |
-| openclaw | AI assistant | ✅ | — | — | deps-verified | 0 |
-| protonplus | Proton/Wine manager | ✅ | — | — | deps-verified | 0 |
-| qoder | Agent workbench | ✅ | — | — | deps-verified | 0 |
-| rootapp | Discord alternative AppImage | ✅ | — | — | deps-verified | 0 |
-| scenefx | Wayland effects lib | ✅ | — | — | deps-verified | 0 |
-| stoat-desktop | Chat platform | ✅ | — | — | deps-verified | 0 |
-| umbriel-git | wlroots+umbrielfx C++23 | ✅ | — | — | deps-verified | 0 |
-| vesktop | Electron Discord client | ✅ | — | — | deps-verified | 0 |
-| whitesur-icon-theme | Icon theme | ✅ | — | — | deps-verified | 0 |
-| xdg-desktop-portal-umbriel-git | Portal backend | ✅ | — | — | deps-verified | 0 |
-| zen-browser | Minimal Firefox-based | ✅ | — | — | deps-verified | 0 |
+| bibata-cursor-theme | data-only cursor theme (no ELF, no build deps) | n/a | none | none | deps-verified | 0 |
+| cline-desktop | bundled Electron app.asar + .deb control | yes (soname Requires from ldd) | none | none | deps-verified | 0 |
+| concat | Cargo.toml + Go module in upstream tree | yes | none | none | deps-verified | 0 |
+| concat-unstable | Cargo.toml + Go module at HEAD 22dcbdc | yes | none | none | deps-verified | 0 |
+| faugus-launcher | pyproject.toml (pure Python, GTK4 via GI) | yes | none | none | deps-verified | 0 |
+| fluxer | upstream .rpm payload ldd + .desktop | yes | none | none | deps-verified | 0 |
+| freebuff-desktop | upstream package.json + Electron payload | yes | none | none | deps-verified | 0 |
+| ghostty | build.zig.zon + release tarball build deps | yes | none | none | deps-verified | 0 |
+| hatter-icon-theme | data-only icon theme | n/a | none | none | deps-verified | 0 |
+| helium-browser | Chromium build config + payload ldd | yes | none | none | deps-verified | 0 |
+| hermes-agent-desktop | apps/desktop/package.json + electron-builder output | yes | none | none | deps-verified | 0 |
+| heroic-games-launcher | upstream package.json + Electron payload ldd | yes | none | none | deps-verified | 0 |
+| hyperframes-desktop | upstream .deb control (7 Depends) + HyperFrames ldd (95 sonames) | yes (soname Requires, gtk3 transitive for the rest) | none | none | deps-verified | 0 |
+| koharu | upstream .deb control (libgtk-4-1, libgtk-3-0) + payload ldd | yes | none | none | deps-verified | 0 |
+| lazyvim-git | Lua config tree, no ELF | n/a | none | none | deps-verified | 0 |
+| localsend | Cargo.toml + Flutter build files | yes | none | none | deps-verified | 0 |
+| mangowm | meson.build (wlroots-0.20, scenefx-0.5, wayland) | yes | none | none | deps-verified | 0 |
+| matugen | Cargo.toml | yes | none | none | deps-verified | 0 |
+| mixtapes | Go module at HEAD a50a75d | yes | none | none | deps-verified | 0 |
+| noctalia-greeter | Go + Cargo build files at HEAD ec778fc | yes | none | none | deps-verified | 0 |
+| obsidian | Electron app.asar + upstream .deb control | yes | none | none | deps-verified | 0 |
+| omnirush-desktop | upstream package.json + payload | yes | none | none | deps-verified | 0 |
+| openchamber | upstream package.json + Electron payload | yes | none | none | deps-verified | 0 |
+| openclaw | upstream package.json + GTK3/WebKitGTK .deb control | yes | none | none | deps-verified | 0 |
+| protonplus | meson.build (gtk4, libadwaita) | yes | none | none | deps-verified | 0 |
+| qoder | upstream .deb control + Electron payload ldd | yes | none | none | deps-verified | 0 |
+| rootapp | AppImage .desktop + bundled package.json | yes | none | none | deps-verified | 0 |
+| scenefx | meson.build (wlroots-0.20) - RPM only | yes | none | none | deps-verified | 0 |
+| stoat-desktop | upstream package.json + Electron payload | yes | none | none | deps-verified | 0 |
+| umbriel-git | meson.build at HEAD fb94dc1 (wlroots-0.20, libeis, toml++) | yes | none | none | deps-verified | 0 |
+| vesktop | upstream package.json + Electron payload ldd | yes | none | none | deps-verified | 0 |
+| whitesur-icon-theme | data-only icon theme | n/a | none | none | deps-verified | 0 |
+| xdg-desktop-portal-umbriel-git | meson.build at HEAD da68a43 | yes | none | none | deps-verified | 0 |
+| zen-browser | Firefox build files + payload ldd | yes | none | none | deps-verified | 0 |

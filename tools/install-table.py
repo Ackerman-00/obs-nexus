@@ -5,6 +5,7 @@ import glob
 import os
 import re
 import sys
+import tempfile
 
 TARGETS = ("tumbleweed", "testing", "sid")
 COLS = {
@@ -46,7 +47,7 @@ def log_facts(path):
     return facts
 
 
-def status_of(verdicts, facts):
+def status_of(verdicts, facts, has_dsc=True):
     vals = list(verdicts.values())
     if "FAIL" in vals:
         return "broken-(install)"
@@ -56,6 +57,8 @@ def status_of(verdicts, facts):
         return "broken-(smoke)"
     if facts.get("ldd_missing", 0) != 0:
         return "broken-(ldd)"
+    if not has_dsc and vals and all(v == "PASS" for v in vals):
+        return "rpm-only"
     if len(vals) == len(TARGETS):
         return "installable"
     return "installable-partial"
@@ -77,8 +80,12 @@ def table(rows, logdir):
         else:
             smoke = "PASS" if facts["smoke_rc"] == 0 else "FAIL"
         cells = [v.get(t, "not-run") for t in TARGETS]
+        has_dsc = os.path.exists(os.path.join(pkg, pkg + ".dsc"))
+        if not has_dsc:
+            cells[1] = cells[2] = "n/a"
         out.append("| %s | succeeded | %s | %s | %s | %s | %s |"
-                   % (pkg, cells[0], cells[1], cells[2], smoke, status_of(v, facts)))
+                   % (pkg, cells[0], cells[1], cells[2], smoke,
+                      status_of(v, facts, has_dsc)))
     return out, counts
 
 
@@ -95,14 +102,29 @@ def selftest():
         print("FAIL: HARNESS not surfaced"); ok = False
     if "not-run" not in t2[-1]:
         print("FAIL: missing target not marked"); ok = False
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "table.md")
+        write_table(path, rows, tmp)
+        text = open(path, encoding="utf-8").read()
+        if not text.startswith("# Install-Test Matrix (1 packages") or "| alpha | succeeded |" not in text:
+            print("FAIL: --write output incomplete"); ok = False
     print("install-table selftest:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
+
+
+def write_table(path, rows, logdir):
+    lines, _ = table(rows, logdir)
+    body = "\n".join(lines) + "\n"
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("# Install-Test Matrix (%d packages, 3 targets)\n\n" % len(rows))
+        fh.write(body)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", default="/tmp/opencode/install-sweep/rows.txt")
     ap.add_argument("--logs", default="/tmp/opencode/install-sweep")
+    ap.add_argument("--write", default="", help="write the markdown table to this path")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
@@ -111,6 +133,8 @@ def main():
         print("no rows file:", args.rows, file=sys.stderr)
         return 2
     rows = parse_rows(open(args.rows, encoding="utf-8", errors="replace").read())
+    if args.write:
+        write_table(args.write, rows, args.logs)
     lines, counts = table(rows, args.logs)
     print("\n".join(lines))
     print("install-table: %d packages, %d PASS, %d FAIL, %d HARNESS"
