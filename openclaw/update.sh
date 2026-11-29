@@ -72,6 +72,8 @@ sed -i -E "s|download/[^/]+/OpenClaw-[^/]+\\.deb|download/$LATEST_TAG/OpenClaw-$
 sed -i -E "s|^# sha256:.*|# sha256:  $NEW_SHA|" "$SPEC_FILE"
 
 build_orig_wrapper "$LATEST_VERSION" "$DEB_URL" || exit 1
+OLD=$(ls openclaw-*.tar.gz 2>/dev/null | grep -v "$LATEST_VERSION")
+[ -n "$OLD" ] && rm -f $OLD
 
 sed -i -E "s/^Version: .*/Version: $LATEST_VERSION/" "$DSC_FILE"
 sed -i -E "s|^Debtransform-Tar:.*|Debtransform-Tar: openclaw-$LATEST_VERSION.tar.gz|" "$DSC_FILE"

@@ -41,6 +41,8 @@ DSC_FILE="freebuff-desktop.dsc"
 sed -i -E "s/^Version: .*/Version: $NEW_VERSION/" "$DSC_FILE"
 sed -i -E "s|^Debtransform-Tar:.*|Debtransform-Tar: freebuff-desktop-$NEW_VERSION.tar.gz|" "$DSC_FILE"
 tar -czf "freebuff-desktop-${NEW_VERSION}.tar.gz" "freebuff-desktop.deb" 2>/dev/null
+OLD=$(ls freebuff-desktop-*.tar.gz 2>/dev/null | grep -v "$NEW_VERSION")
+[ -n "$OLD" ] && rm -f $OLD
 
 D=$(date -R -u)
 printf 'freebuff-desktop (%s-1) unstable; urgency=medium\n\n  * New upstream release %s.\n\n -- %s <noreply@example.com>  %s\n\n' "$NEW_VERSION" "$NEW_VERSION" "$PACKAGER" "$D" > /tmp/_debcl.tmp
