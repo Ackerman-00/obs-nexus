@@ -41,7 +41,7 @@ echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.
 apt-get -o Acquire::http::Timeout=60 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_OBS_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
 want=$(apt-cache madison "$PIKA_DEB" 2>/dev/null | awk '/download.opensuse.org/{print $3; exit}')
 [ -n "$want" ] || { echo "INDEX_MISSING $PIKA_DEB"; exit 3; }
-apt-get install -y -qq --no-install-recommends "$PIKA_DEB=$want" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
+apt-get install -y -qq --no-install-recommends --allow-downgrades "$PIKA_DEB=$want" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
 down=$(grep -ci downgrad /tmp/i.log || true)
 dpkg -V "$PIKA_DEB" >/tmp/v.log 2>&1 || { echo "DPKG_V_FAIL"; head -3 /tmp/v.log; exit 1; }
 miss=0
@@ -79,7 +79,7 @@ echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.
 apt-get -o Acquire::http::Timeout=60 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_OBS_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
 want=$(apt-cache madison "$PIKA_DEB" 2>/dev/null | awk '/download.opensuse.org/{print $3; exit}')
 [ -n "$want" ] || { echo "INDEX_MISSING $PIKA_DEB"; exit 3; }
-apt-get install -y -qq --no-install-recommends "$PIKA_DEB=$want" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
+apt-get install -y -qq --no-install-recommends --allow-downgrades "$PIKA_DEB=$want" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
 down=$(grep -ci downgrad /tmp/i.log || true)
 dpkg -V "$PIKA_DEB" >/tmp/v.log 2>&1 || { echo "DPKG_V_FAIL"; head -3 /tmp/v.log; exit 1; }
 miss=0
