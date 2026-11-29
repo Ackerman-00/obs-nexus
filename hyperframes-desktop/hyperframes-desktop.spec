@@ -2,8 +2,8 @@
 %global __requires_exclude_from ^/opt/hyperframes/.*$
 %global __provides_exclude_from ^/opt/hyperframes/.*$
 Name:           hyperframes-desktop
-Version:        0.1.0.b1343
-# sha256:  0c226a237ee7a323b1178ef3ded9ffe9e72525d7a4e1a6c983c7454d380fc073
+Version:        0.1.0.b1355
+# sha256:  65ebd2f6e2bb1c1213d86e117e27e3d16ac9d78ef30a5457f0b35545b7a9323e
 Release:        2
 Summary:        HyperFrames Studio (Electron)
 License:        Apache-2.0 AND MIT AND BSD-3-Clause
