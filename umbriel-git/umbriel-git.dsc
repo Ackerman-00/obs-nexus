@@ -2,7 +2,7 @@ Format: 3.0 (quilt)
 Source: umbriel-git
 Binary: umbriel-git
 Architecture: amd64
-Version: 0.1.0+git20261128232227.1a7c1e6
+Version: 0.1.0+git20261129023220.2c64bba
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkg-config,
  libwlroots-0.20-dev (>= 0.20.1), libwayland-dev (>= 1.24),
@@ -16,8 +16,8 @@ Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkg-config,
  libxcb-xtest0-dev, libegl-dev, libgles-dev, libgbm-dev,
  liblcms2-dev, libjemalloc-dev, systemd-dev
 DEBTRANSFORM-RELEASE: 1
-Debtransform-Tar: umbriel-1a7c1e6.tar.gz
+Debtransform-Tar: umbriel-2c64bba.tar.gz
 Checksums-Sha256:
- 3afcf731c3fc141d6cf4dfb34224687e1e2ffcdb4ac52f622e69be831d7cc165 4497140 umbriel-1a7c1e6.tar.gz
+ 2a0794371f104966cf0d875e4eb5b81ae0399d17a45909f60b49bcf4deb7dd1f 4497769 umbriel-2c64bba.tar.gz
 Files:
- 05a9857923902f03849534ad6a7c51ad 4497140 umbriel-1a7c1e6.tar.gz
+ 465888cd553dc83b32ef0c22e7d1bd81 4497769 umbriel-2c64bba.tar.gz
