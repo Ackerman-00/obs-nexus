@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Nov 29 16:00:35 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.1.0+git20261129054927.12a0bdc-0
+- Port from fedora-nexus; portal built for Tumbleweed and Debian Forky/Sid
+
+-------------------------------------------------------------------
 Fri Nov 27 03:27:30 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.1.0+git20261126235827.da68a43-0
