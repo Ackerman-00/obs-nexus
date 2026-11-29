@@ -2,10 +2,10 @@
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
 
-# tier 1 - independently scored leaders (re-checked 2026-11-18)
-# AA Intelligence Index 33 (max variant), LiveBench coding 80.4, OpenCode 7-day usage leader at 180T tokens - sources: artificialanalysis.ai/leaderboards/models, livebench.ai, opencode.ai/data fetched 2026-11-18
+# tier 1 - independently scored leaders (re-checked 2026-11-29)
+# best free coding model: Arena coding 1665 (#16 overall, top free), open-weight coding index 66.8, AA index 39.5 - sources: freellmarena.com/blog/best-free-coding-models and llmbenchmark.ai/best/open-weight-coding, read 2026-11-29
 deepseek-v4.1-flash-free
-# AA Intelligence Index 27 - source: artificialanalysis.ai/leaderboards/models fetched 2026-11-18
+# Arena coding 1637, AA index 27 - sources: freellmarena.com/blog/best-free-coding-models and llmperks.com/for/coding, read 2026-11-29
 mimo-v2.6-flash-free
 
 # tier 2 - scored, lower index or single-source
