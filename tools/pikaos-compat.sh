@@ -31,6 +31,8 @@ probe_image() {
     docker run --rm -i -e PIKA_DEB -e PIKA_REPO "$PIKA_IMAGE" bash -s <<'EOS' 2>&1
 set -u
 export DEBIAN_FRONTEND=noninteractive
+# ipv4-first: the runner has no global IPv6 route, AAAA answers hang
+printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
 grep -q '^ID=pika' /etc/os-release || { echo "HARNESS_PIKA_IMAGE_NOT_PIKA"; exit 2; }
 apt-get -o Acquire::http::Timeout=40 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_BASE_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
 apt-get install -y -qq ca-certificates curl gnupg >/dev/null 2>&1 || { echo "HARNESS_BASE_TOOLS_FAIL"; exit 2; }

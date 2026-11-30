@@ -15,6 +15,8 @@ tw_probe() {
   local img="$1" name="$2" smoke="$3"
   timeout "$TMO" docker run --rm "$img" bash -lc '
     set -u
+    # ipv4-first: the runner has no global IPv6 route, AAAA answers hang
+    printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
     ok=0
     for attempt in 1 2 3; do
       zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/tmp/r.log 2>&1 && ok=1 && break
@@ -76,6 +78,8 @@ deb_probe() {
   local img="$1" repo="$2" name="$3" smoke="$4"
   timeout "$TMO" docker run --rm "$img" bash -lc '
     set -u
+    # ipv4-first: the runner has no global IPv6 route, AAAA answers hang
+    printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
     ok=0
     for attempt in 1 2 3 4 5 6; do
       apt-get -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 -o Acquire::Retries=2 update >/tmp/u.log 2>&1 || true
