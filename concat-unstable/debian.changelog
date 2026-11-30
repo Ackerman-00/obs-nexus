@@ -1,3 +1,9 @@
+concat-unstable (0.2.13+git20261129163022.0101c42-1) unstable; urgency=medium
+
+  * New upstream snapshot 0101c42 (base 0.2.13).
+
+ -- Ackerman-00 <noreply@example.com>  Mon, 30 Nov 2026 02:25:21 +0000
+
 concat-unstable (0.2.13+git20261127100117.22dcbdc-1) unstable; urgency=medium
 
   * New upstream snapshot 22dcbdc (base 0.2.13).

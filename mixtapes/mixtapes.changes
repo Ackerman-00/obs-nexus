@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Nov 30 02:18:24 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 2026.10.31.2+git20261129185953.a123fd8-0
+- Update mixtapes to upstream main a123fd8
+
+-------------------------------------------------------------------
 Sun Nov 15 09:23:26 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - Fix desktop file/metainfo/icon file names: upstream spells the app ID
