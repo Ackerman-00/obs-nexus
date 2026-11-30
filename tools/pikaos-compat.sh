@@ -28,7 +28,7 @@ export PIKA_IMAGE USE_IMAGE
 
 probe_image() {
   PIKA_DEB="$1" PIKA_REPO="$2" timeout "${PIKA_TIMEOUT:-1500}" \
-    docker run --rm -i -e PIKA_DEB -e PIKA_REPO "$PIKA_IMAGE" bash -s <<'EOS' 2>&1
+    docker run --rm --network host -i -e PIKA_DEB -e PIKA_REPO "$PIKA_IMAGE" bash -s <<'EOS' 2>&1
 set -u
 export DEBIAN_FRONTEND=noninteractive
 # ipv4-first: the runner has no global IPv6 route, AAAA answers hang
@@ -64,7 +64,7 @@ EOS
 # clients; repo.pika-os.com serves the same flat suites and needs ca-certificates.
 probe_sid() {
   PIKA_DEB="$1" PIKA_REPO="$2" timeout "${PIKA_TIMEOUT:-1500}" \
-    docker run --rm -i -e PIKA_DEB -e PIKA_REPO debian:sid bash -s <<'EOS' 2>&1
+    docker run --rm --network host -i -e PIKA_DEB -e PIKA_REPO debian:sid bash -s <<'EOS' 2>&1
 set -u
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o Acquire::http::Timeout=40 update -qq >/dev/null 2>&1 || { echo "HARNESS_BASE_INDEX_FAIL"; exit 2; }

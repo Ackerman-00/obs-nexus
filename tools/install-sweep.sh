@@ -13,7 +13,8 @@ TMO="${TD_TIMEOUT:-900}"
 
 tw_probe() {
   local img="$1" name="$2" smoke="$3"
-  timeout "$TMO" docker run --rm "$img" bash -lc '
+  # host net: the docker bridge cannot complete TLS to the OBS CDN on this runner
+  timeout "$TMO" docker run --rm --network host "$img" bash -lc '
     set -u
     # ipv4-first: the runner has no global IPv6 route, AAAA answers hang
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
@@ -76,7 +77,8 @@ tw_probe() {
 
 deb_probe() {
   local img="$1" repo="$2" name="$3" smoke="$4"
-  timeout "$TMO" docker run --rm "$img" bash -lc '
+  # host net: the docker bridge cannot complete TLS to the OBS CDN on this runner
+  timeout "$TMO" docker run --rm --network host "$img" bash -lc '
     set -u
     # ipv4-first: the runner has no global IPv6 route, AAAA answers hang
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
