@@ -119,12 +119,23 @@ cp "$NATIVE/libonnxruntime_providers_shared.so" "$SRC/onnxlib/"
 ln -sf "libonnxruntime.so.$ORT_VERSION" "$SRC/onnxlib/libonnxruntime.so.1"
 ln -sf "libonnxruntime.so.$ORT_VERSION" "$SRC/onnxlib/libonnxruntime.so"
 
-SKIA_TAG="0.153.3"
-SKIA_KEY="b7f043e0b1e2a850e702-x86_64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-vulkan"
+# skia cache tag+key follow Cargo.lock; a hardcoded pair ships mismatched bindings
+SKIA_TAG=$(grep -A2 'name = "skia-bindings"' "$SRC/src/Cargo.lock" | grep '^version' | head -1 | cut -d'"' -f2 || true)
+[ -n "$SKIA_TAG" ] || { echo "skia-bindings not in Cargo.lock; spec left untouched."; exit 1; }
+SKIA_FEATURES="x86_64-unknown-linux-gnu-ganesh-gl-jpegd-jpege-pdf-vulkan"
+SKIA_ASSET=$(curl -fsSL --retry 3 --connect-timeout 30 ${GITHUB_TOKEN:+-H "Authorization: token $GITHUB_TOKEN"} \
+    "https://api.github.com/repos/rust-skia/skia-binaries/releases/tags/$SKIA_TAG" \
+    | jq -r --arg s "-$SKIA_FEATURES.tar.gz" '.assets[]? | select(.name | endswith($s)) | .name' | head -1 || true)
+[ -n "$SKIA_ASSET" ] || { echo "No skia-binaries asset for $SKIA_TAG/$SKIA_FEATURES; spec left untouched."; exit 1; }
+SKIA_KEY="${SKIA_ASSET#skia-binaries-}"
+SKIA_KEY="${SKIA_KEY%.tar.gz}"
 curl -fsSL --retry 3 --connect-timeout 60 \
-    "https://github.com/rust-skia/skia-binaries/releases/download/$SKIA_TAG/skia-binaries-$SKIA_KEY.tar.gz" \
+    "https://github.com/rust-skia/skia-binaries/releases/download/$SKIA_TAG/$SKIA_ASSET" \
     -o "$TMPD/skia-binaries.tar.gz" \
     || { echo "Skia binaries download failed; spec left untouched."; exit 1; }
+EMBEDDED_KEY=$(tar -xOzf "$TMPD/skia-binaries.tar.gz" skia-binaries/key.txt 2>/dev/null || true)
+[ "$EMBEDDED_KEY" = "$SKIA_KEY" ] \
+    || { echo "Skia cache key mismatch ($EMBEDDED_KEY != $SKIA_KEY); spec left untouched."; exit 1; }
 mkdir -p "$SRC/skia-cache"
 cp -a "$TMPD/skia-binaries.tar.gz" "$SRC/skia-cache/skia-binaries-$SKIA_KEY.tar.gz"
 sed -i -E "s|skia-binaries-[^\"']*\.tar\.gz|skia-binaries-$SKIA_KEY.tar.gz|g" "$SPEC_FILE" debian.rules
