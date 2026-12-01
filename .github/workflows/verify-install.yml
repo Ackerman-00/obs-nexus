@@ -28,14 +28,24 @@ jobs:
       rpm_matrix: ${{ steps.pick.outputs.rpm_matrix }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
       - name: Pick the rotation slice
         id: pick
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           python3 - "${{ github.event.inputs.packages }}" <<'PY'
-          import glob, json, os, re, sys
+          import glob, json, os, re, subprocess, sys
           explicit = (sys.argv[1] if len(sys.argv) > 1 else "").split()
           specs = sorted(os.path.dirname(p) for p in glob.glob("*/*.spec"))
           dsc = set(os.path.dirname(p) for p in glob.glob("*/*.dsc"))
+          if not explicit and os.environ.get("EVENT_NAME") == "workflow_run":
+              diff = subprocess.run(["git", "diff", "--name-only", "HEAD^", "HEAD"],
+                                    capture_output=True, text=True)
+              touched = {p.split("/")[0] for p in diff.stdout.split() if "/" in p}
+              explicit = sorted(p for p in touched if p in specs)
+              print("changed packages from the updater commit:", explicit)
 
           probes = {}
           if os.path.exists("tools/probes.txt"):
