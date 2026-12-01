@@ -24,9 +24,11 @@ deb="$pkg"
 if [ -f "$pkg/$pkg.dsc" ]; then
   deb=$(awk '/^Binary:/{print $2; exit}' "$pkg/$pkg.dsc")
 fi
-PKG="$pkg" DEB="$deb" REPO="$repo" TGT="$tgt" timeout "${TMO:-900}" docker run --rm -i \
+PKG="$pkg" DEB="$deb" REPO="$repo" TGT="$tgt" timeout "${TMO:-900}" docker run --rm -i --network host \
   -e PKG -e DEB -e REPO -e TGT "$img" bash -s <<'EOS'
 set -u
+# ipv4-first: the runner has no global IPv6 route, AAAA answers hang apt/curl
+printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
 if [ "$TGT" = tumbleweed ]; then
   zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/tmp/r.log 2>&1 || { echo SETUP_REPO_FAIL; tail -3 /tmp/r.log; exit 2; }
   zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss >/tmp/r.log 2>&1 || { echo SETUP_DISTRO_REPO_FAIL; tail -3 /tmp/r.log; exit 2; }
@@ -42,6 +44,7 @@ if [ "$TGT" = tumbleweed ]; then
   PKGFILES=$(rpm -ql "$PKG" 2>/dev/null)
 else
   apt-get update -qq >/tmp/r.log 2>&1 || { echo SETUP_INDEX_FAIL; tail -3 /tmp/r.log; exit 2; }
+  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ca-certificates curl gnupg >/tmp/r.log 2>&1 || { echo SETUP_TOOLS_FAIL; tail -3 /tmp/r.log; exit 2; }
   install -d -m 0755 /etc/apt/keyrings
   curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" | gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg >/tmp/r.log 2>&1 || { echo SETUP_KEY_FAIL; tail -3 /tmp/r.log; exit 2; }
   echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
