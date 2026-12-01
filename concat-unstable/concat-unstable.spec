@@ -1,13 +1,13 @@
 %global debug_package %{nil}
 %global __requires_exclude_from ^/opt/concat-unstable/.*$
 %global __provides_exclude_from ^/opt/concat-unstable/.*$
-%global commit          21b76dfa13ea891402f0cbee8589d6dafde3622c
-%global shortcommit     21b76df
-%global gitdate         20261130105836
+%global commit          437d635d6ecdd43cd6f18337dba365d5b24a53a8
+%global shortcommit     437d635
+%global gitdate         20261201092052
 %global base_version    0.2.13
 Name:           concat-unstable
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        1
+Release:        0
 Summary:        Free and open source video editor (main-branch snapshot)
 License:        AGPL-3.0-or-later
 Group:          Productivity/Multimedia/Video/Editors and Convertors

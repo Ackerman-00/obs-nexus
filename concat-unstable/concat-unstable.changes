@@ -1,7 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 01 09:45:47 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.2.13+git20261201092052.437d635-0
+- Update concat-unstable to base 0.2.13 + main 437d635
+
+-------------------------------------------------------------------
 Mon Nov 30 20:28:41 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.2.13+git20261130105836.21b76df-1
 - Rebuild against the skia-binaries cache matching skia-bindings 0.157.0;
   update.sh now derives the skia tag and key from Cargo.lock
-

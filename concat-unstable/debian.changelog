@@ -1,6 +1,11 @@
+concat-unstable (0.2.13+git20261201092052.437d635-1) unstable; urgency=medium
+
+  * New upstream snapshot 437d635 (base 0.2.13).
+
+ -- Ackerman-00 <noreply@example.com>  Tue, 01 Dec 2026 09:45:47 +0000
+
 concat-unstable (0.2.13+git20261130105836.21b76df-2) unstable; urgency=medium
 
   * Rebuild against the skia-binaries cache matching skia-bindings 0.157.0.
 
  -- Ackerman-00 <noreply@example.com>  Mon, 30 Nov 2026 20:28:41 +0000
-
