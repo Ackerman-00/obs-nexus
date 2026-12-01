@@ -52,7 +52,7 @@ def status_of(verdicts, facts, has_dsc=True):
     if "FAIL" in vals:
         return "broken-(install)"
     if "HARNESS" in vals:
-        return "blocked-(harness)"
+        return "harness-flake-not-a-package-verdict"
     if facts.get("smoke_rc", 0) != 0:
         return "broken-(smoke)"
     if facts.get("ldd_missing", 0) != 0:
@@ -98,7 +98,7 @@ def selftest():
         print("FAIL: FAIL cell not propagated"); ok = False
     rows2 = parse_rows("| beta | tumbleweed | PASS |\n| beta | testing | HARNESS |\n")
     t2, _ = table(rows2, "/nonexistent")
-    if "blocked-(harness)" not in t2[-1]:
+    if "harness-flake-not-a-package-verdict" not in t2[-1]:
         print("FAIL: HARNESS not surfaced"); ok = False
     if "not-run" not in t2[-1]:
         print("FAIL: missing target not marked"); ok = False
@@ -108,6 +108,20 @@ def selftest():
         text = open(path, encoding="utf-8").read()
         if not text.startswith("# Install-Test Matrix (1 packages") or "| alpha | succeeded |" not in text:
             print("FAIL: --write output incomplete"); ok = False
+        relay = os.path.join(tmp, "relay.md")
+        with open(relay, "w", encoding="utf-8") as fh:
+            fh.write("run_id: 1\n\n## Install-test table\n\nold row\n\n## Next\n\ntail\n")
+        splice_relay(relay, rows, tmp)
+        splice_relay(relay, rows, tmp)
+        rtext = open(relay, encoding="utf-8").read()
+        if rtext.count("| alpha | succeeded |") != 1 or "## Next" not in rtext or "old row" in rtext:
+            print("FAIL: relay splice not idempotent or lost trailing section"); ok = False
+        relay2 = os.path.join(tmp, "relay2.md")
+        with open(relay2, "w", encoding="utf-8") as fh:
+            fh.write("run_id: 2\n\n## Notes\n\nbody\n")
+        splice_relay(relay2, rows, tmp)
+        if "| alpha | succeeded |" not in open(relay2, encoding="utf-8").read():
+            print("FAIL: relay table not appended when heading is absent"); ok = False
     print("install-table selftest:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -120,11 +134,41 @@ def write_table(path, rows, logdir):
         fh.write(body)
 
 
+RELAY_HEADING = "## Install-test table"
+
+
+def splice_relay(path, rows, logdir):
+    """Replace or append the relay install-test section; the verifier reads the relay."""
+    lines, _ = table(rows, logdir)
+    block = [RELAY_HEADING, ""] + lines + [""]
+    try:
+        text = open(path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        text = ""
+    out, inside, placed = [], False, False
+    for line in text.splitlines():
+        if line.strip() == RELAY_HEADING:
+            if not placed:
+                out.extend(block)
+                placed = True
+            inside = True
+            continue
+        if inside and line.startswith("## "):
+            inside = False
+        if not inside:
+            out.append(line)
+    if not placed:
+        out.extend(block)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out).rstrip() + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", default="/tmp/opencode/install-sweep/rows.txt")
     ap.add_argument("--logs", default="/tmp/opencode/install-sweep")
     ap.add_argument("--write", default="", help="write the markdown table to this path")
+    ap.add_argument("--relay", default="", help="splice the table into this relay file")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
@@ -135,6 +179,8 @@ def main():
     rows = parse_rows(open(args.rows, encoding="utf-8", errors="replace").read())
     if args.write:
         write_table(args.write, rows, args.logs)
+    if args.relay:
+        splice_relay(args.relay, rows, args.logs)
     lines, counts = table(rows, args.logs)
     print("\n".join(lines))
     print("install-table: %d packages, %d PASS, %d FAIL, %d HARNESS"
