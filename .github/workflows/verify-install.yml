@@ -32,8 +32,6 @@ jobs:
           fetch-depth: 2
       - name: Pick the rotation slice
         id: pick
-        env:
-          EVENT_NAME: ${{ github.event_name }}
         run: |
           python3 - "${{ github.event.inputs.packages }}" <<'PY'
           import glob, json, os, re, subprocess, sys
@@ -90,6 +88,7 @@ jobs:
           PY
         env:
           DAY_OF_YEAR: ${{ github.run_number }}
+          EVENT_NAME: ${{ github.event_name }}
 
   rpm:
     needs: select
