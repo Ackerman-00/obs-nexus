@@ -2,51 +2,30 @@
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
 
-# tier 1 - independently scored leaders (re-checked 2026-11-29)
-# best free coding model: Arena coding 1665 (#16 overall, top free), open-weight coding index 66.8, AA index 39.5 - sources: freellmarena.com/blog/best-free-coding-models and llmbenchmark.ai/best/open-weight-coding, read 2026-11-29
+# tier 1 - independently scored leaders (re-checked 2026-12-02)
+# Vibe Coding 66.9 vs MiMo 54.8, AA 39 vs 38 - sources: llmbenchmark.ai/compare/deepseek-v4-1-flash-1017-vs-xiaomi-mimo-v2-6-flash and artificialanalysis.ai, read 2026-12-02
 deepseek-v4.1-flash-free
-# Arena coding 1637, AA index 27 - sources: freellmarena.com/blog/best-free-coding-models and llmperks.com/for/coding, read 2026-11-29
+# Vibe Coding 54.8, AA 38 - sources: llmbenchmark.ai and artificialanalysis.ai, read 2026-12-02
 mimo-v2.6-flash-free
 
 # tier 2 - scored, lower index or single-source
-# AA Intelligence Index 18 - source: artificialanalysis.ai/leaderboards/models fetched 2026-11-18
-beam-free
 # AA Intelligence Index 14 - source: artificialanalysis.ai/leaderboards/models fetched 2026-11-18
 nemotron-3.5-super-vl-free
 # AA Coding Index 48.3 estimated, medium confidence; SWE-bench Verified 74.2 vendor - source: Benchgap
 flint-40b-free
 
-# tier 3 - no independent coding score (live catalog re-verified 2026-11-15)
+# tier 3 - no independent coding score (live catalog re-verified 2026-12-02)
 # AA Intelligence Index 6 - source: artificialanalysis.ai/leaderboards/models fetched 2026-11-18
 nemotron-3.5-lightning-free
-# no independent score for the Flash variant (only base Hy4 scored, AA 35); DeepSWE 64.6 rank 60/121, Terminal-Bench 4.0 19.2 rank 73/135, APEX-Agents 63.1 - source: datalearner.com hy4-flash, live catalog 2026-11-18
+# no independent score for the Flash variant (only base Hy4 scored, AA 35) - source: datalearner.com hy4-flash
 hy4-flash-free
 # no independent score; stealth model - source: OpenCode Zen catalog
 iceman-free
 # no independent score; anonymous stealth id - source: OpenCode Zen catalog
 big-pickle
-# no independent score; new stealth id, absent from the console table and the free-model list - sources: opencode.ai/docs/console/models/ and the live catalog, both fetched 2026-11-26
+# no independent score; stealth id absent from the console table - sources: opencode.ai/docs/console/models and the live catalog
 seaglass-alpha-free
 
-# vetoed by owner (2026-10-22): glm-5.3-flash-free, jev-1.13-free (probabilistic classifier, not a coding model)
-# retired from the live catalog: crouton-alpha-free (2026-11-10), Pulse Alpha Free (2026-11-06), minimax-m3.1-flash-free (2026-11-17), glm-5.3-flash-free (deprecated 2026-11-18)
-# leader re-checked 2026-11-18: live catalog (87 chat ids) serves 10 `-free` ids plus big-pickle, all ranked and all present in opencode.json; glm-5.3-flash-free is no longer catalogued (owner veto moot), no other id retired; DeepSeek V4.1 Flash still leads the free set on the independent coding estimate 59.9 vs Inkling 2 Small 57 (benchlm.ai) and the agentic rows FrontierCode 28.5 / DeepSWE 77.0 / Vibe Code 87.7 (thinkingmachines.ai card)
-# leader re-checked 2026-11-19: live catalog (89 chat ids) serves 11 `-free` ids plus big-pickle; tidepool-alpha-free is the one new id and has no published coding score (benchlm.ai AA Coding Index and livebench.ai checked, no row; console docs do not list it), so it ranks in tier 3 per the no-score rule; DeepSeek V4.1 Flash keeps the lead on KiloBench 75.3% (kilo.ai/leaderboard) and the AA intelligence row for V4.1 Flash 1017
-# leader re-checked 2026-11-19 16:5xZ: live catalog (92 ids, 12 `-free`) still serves every ranked id and opencode.json resolves all 12; jev-1.13-free stays vetoed; tidepool-alpha-free still has no published coding score (tier 3). DeepSeek V4.1 Flash 1017 keeps the lead: benchlm.ai/best/deepseek-models (2026-11-18) ranks it #1 of 8 DeepSeek models on BenchAlign 63.9 and #7 of 46 for coding, morphllm.com/best-ai-model-for-coding lists it as the top open-weight coder (74.2% DeepSWE v1.1), and it leads OpenRouter programming tokens at 29.7T. No reorder.
-# leader re-checked 2026-11-20: live catalog (91 ids, 11 `-free`) no longer serves inkling-2-small-free, which was retired this run from both this file and opencode.json; every other ranked id is still catalogued. DeepSeek V4.1 Flash 1017 keeps the lead: benchlm.ai/best/deepseek-models (updated 2026-11-19) scores it 69.9, #1 of 7 DeepSeek models and #12 of 106 for coding, and no other free id has an independent score that beats it.
-
-# leader re-checked 2026-11-22: live catalog still serves all 11 ranked -free ids plus big-pickle; Artificial Analysis open-source index (fetched 2026-11-22) keeps DeepSeek V4.1 Flash 1017 at 33 (top free coding score), MiMo-V2.6-Flash at 27, Beam 1.0 at 18, Nemotron 3.5 Super VL at 14-ish; no new free id outranks the leader, no reorder, no retirements. Sources: https://artificialanalysis.ai/models/open-source , https://opencode.ai/inference/v1/models
-
-# leader re-checked 2026-11-23: live catalog (105 ids, 11 `-free` + big-pickle) retired longcat-2.5-free, dropped here and from opencode.json; every other ranked id resolves. DeepSeek V4.1 Flash 1017 (Max) keeps the lead at AA Intelligence Index 33, the top free id in our set (MiMo-V2.6-Flash 27, Beam 1.0 18, Nemotron 3.5 Super VL 14); Kimi K3.1 Pro 46 and Tencent Hy4 35 are not in the free catalog. Sources: https://artificialanalysis.ai/models/open-source , https://opencode.ai/inference/v1/models
-
-# leader re-checked 2026-11-24: live catalog serves 10 `-free` ids plus big-pickle; all 9 ranked free ids still resolve, jev-1.13-free stays vetoed, no new id and no retirement. DeepSeek V4.1 Flash keeps the lead: isitsota.com/best/coding-open-weights (updated 2026-11-24) scores it 92.6, co-SOTA on the open-weights coding board and second overall only to GLM 5.3 (not free here); freellmarena.com (Arena data 2026-11-23) ranks DeepSeek-V4.1-Flash the best free coding model at 1665. No reorder. Sources: https://isitsota.com/best/coding-open-weights , https://freellmarena.com/blog/best-free-coding-models , https://opencode.ai/inference/v1/models
-
-# leader re-checked 2026-11-27: live catalog (110 ids, 10 `-free`) serves all 10 ranked ids and opencode.json resolves every one; jev-1.13-free stays owner-vetoed, no new free id and no retirement. DeepSeek V4.1 Flash keeps the lead: atlascloud.ai/blog/tips/best-ai-model-for-coding (tests run 2026-11-20, 9/9 solved runs) names it "the best free AI for coding", gravity.fast/blog/best-open-source-llm-for-coding (2026-11-21) keeps it the MIT pick on FrontierCode-AA 2.0 28.5%, benchlm.ai/coding (verified 2026-11-23) has no free id above it. No reorder. Sources: https://atlascloud.ai/blog/tips/best-ai-model-for-coding , https://benchlm.ai/coding , https://opencode.ai/inference/v1/models
-
-# leader re-checked 2026-11-28: live catalog (110 ids, 11 -free incl. owner-vetoed jev-1.13-free) serves all 10 ranked ids and opencode.json resolves every one; no new free id and no retirement. DeepSeek V4.1 Flash keeps the lead: artificialanalysis.ai/models/open-source (fetched 2026-11-28) scores DeepSeek V4.1 Flash 1017 (Max) at AA Intelligence Index 32, the top free id in our set (MiMo-V2.6-Flash 27, Beam 1.0 18, Nemotron 3.5 Super VL 14); Kimi K3.1 Pro 47 and Tencent Hy4 35 are not in the free catalog. No reorder. Sources: https://artificialanalysis.ai/models/open-source , https://opencode.ai/inference/v1/models
-
-# leader re-checked 2026-11-29: live catalog serves 10 -free ids plus big-pickle, all 10 ranked ids still resolve, jev-1.13-free stays vetoed, no new free id and no retirement. DeepSeek V4.1 Flash 1017 keeps the lead: benchlm.ai/best/open-source (verified 2026-11-27) ranks deepseek-v4-1-flash #1 of 3 open-weight models at 70, atlascloud.ai (2026-11-20, 9/9 solved runs) names it "the best free AI for coding", respan.ai (2026-11-04) scores it highest among open models at 59.4. No reorder. Sources: https://benchlm.ai/best/open-source , https://www.atlascloud.ai/blog/tips/best-ai-model-for-coding , https://opencode.ai/inference/v1/models
-
-# leader re-checked 2026-11-30: live catalog (110 ids, 10 -free incl. owner-vetoed jev-1.13-free) serves all 10 ranked ids and opencode.json resolves every one; no new free id and no retirement. DeepSeek V4.1 Flash keeps the lead: benchlm.ai/compare/deepseek-v4-1-flash-vs-mimo-v2-6-flash (fetched 2026-11-30) scores Coding 63.1 (#15/158) vs MiMo-V2.6-Flash 56.3 (#29/158) and Agentic 61.8 vs 49.2; llm-stats.com/models/compare/mimo-v2.6-flash-vs-deepseek-v4.1-flash (fetched 2026-11-30) has DeepSeek winning 6 of 8 shared benchmarks; no other free id outranks it. No reorder. Sources: https://benchlm.ai/compare/deepseek-v4-1-flash-vs-mimo-v2-6-flash , https://llm-stats.com/models/compare/mimo-v2.6-flash-vs-deepseek-v4.1-flash , https://opencode.ai/inference/v1/models
-
-# leader re-checked 2026-12-01: live catalog returns 109 ids and 10 `-free` ids (beam-free, deepseek-v4.1-flash-free, flint-40b-free, hy4-flash-free, iceman-free, jev-1.13-free vetoed, mimo-v2.6-flash-free, nemotron-3.5-lightning-free, nemotron-3.5-super-vl-free, seaglass-alpha-free) plus big-pickle; every ranked id resolves and no id was retired. DeepSeek V4.1 Flash keeps the lead: llmbenchmark.ai/compare/deepseek-v4-1-flash-1017-vs-xiaomi-mimo-v2-6-flash (fetched 2026-12-01) scores it 66.9 vs 54.8 on the Vibe Coding Index, artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-vs-mimo-v2-6-flash (fetched 2026-12-01) scores it 39 vs 38, and no other free id carries an independent coding score above it. No reorder. Sources: https://llmbenchmark.ai/compare/deepseek-v4-1-flash-1017-vs-xiaomi-mimo-v2-6-flash , https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-vs-mimo-v2-6-flash , https://opencode.ai/inference/v1/models
+# vetoed by owner: glm-5.3-flash-free, jev-1.13-free
+# retired: beam-free (2026-12-02, live catalog)
+# leader re-checked 2026-12-02: live catalog 108 ids, 9 -free, every ranked id resolves, DeepSeek V4.1 Flash leads
