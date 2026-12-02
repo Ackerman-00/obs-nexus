@@ -1,10 +1,10 @@
 %global zig_ver        0.17.0
-%global common_build_flags --system %{_builddir}/%{name}-%{version}/vendor/zig/p -Doptimize=ReleaseFast -Dcpu=baseline -Dpie=true -Dstrip=true -Dversion-string=%{version} -fsys=freetype -fsys=harfbuzz -fsys=fontconfig -fsys=libpng -fsys=zlib -fsys=oniguruma -fsys=glslang -fsys=spirv-cross -fsys=simdutf -fsys=gtk4-layer-shell -fsys=highway %{?_smp_mflags}
+%global common_build_flags --system %{_builddir}/%{name}-%{version}/vendor/zig/p -Doptimize=ReleaseFast -Dcpu=baseline -Dpie=true -Dstrip=true -Dversion-string=%{version} -fsys=freetype -fsys=harfbuzz -fsys=fontconfig -fsys=libpng -fsys=zlib -fsys=oniguruma -fsys=glslang -fsys=spirv-cross -fsys=gtk4-layer-shell -fsys=highway %{?_smp_mflags}
 %define site_runtimepath %{_datadir}/vim/site
 
 Name:           ghostty
 Version:        1.4.0
-Release:        0
+Release:        1
 Summary:        Cross-platform terminal emulator
 License:        MIT AND OFL-1.1
 Group:          System/X11/Terminals
@@ -43,7 +43,6 @@ BuildRequires:  pkgconfig(oniguruma)
 BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(pangocairo)
 BuildRequires:  pkgconfig(pixman-1)
-BuildRequires:  pkgconfig(simdutf)
 BuildRequires:  pkgconfig(spirv-cross-c-shared)
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  pkgconfig(vulkan)

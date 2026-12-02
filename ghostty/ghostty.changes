@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec 02 13:11:55 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.4.0-1
+- link the vendored simdutf instead of the system library: the DEB required
+  libsimdutf39, and the PikaOS stack (simdutf 8.0.0, libsimdutf31) does not
+  ship that soname, so the package was uninstallable there
+
+-------------------------------------------------------------------
 Sat Nov 14 08:13:36 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 1.4.0-0

@@ -1,3 +1,11 @@
+ghostty (1.4.0-2) unstable; urgency=medium
+
+  * Link the vendored simdutf instead of the system library. The PikaOS
+    stack ships simdutf 8.0.0 (libsimdutf31), so a hard dependency on
+    libsimdutf39 made the package uninstallable there.
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 02 Dec 2026 13:11:55 +0000
+
 ghostty (1.4.0-1) unstable; urgency=medium
 
   * debian/control: declare the minimum versions upstream 1.4.0
