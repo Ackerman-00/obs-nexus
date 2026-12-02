@@ -299,6 +299,10 @@ not ship as a PROBE-BUG rather than a package failure.
   containers and asserts the installed version, rpm -V/dpkg -V, update markers,
   install-stamp, ldd and the probe smoke command. Use it for a package bumped
   after the publisher's last index sync.
+- `bash tools/pikaos-compat.sh <list> [--repo=...] [--artifact-dir=DIR]` - install
+  our DEBs on the PikaOS rebuilt stack (native image, sid fallback); one
+  `| pkg | pikaos | verdict | detail |` row each, EXTERNAL when the harness or
+  the stack index is unreachable.
 - `python3 tools/install-table.py` - merges the sweep rows into the relay
   install-test table with the per-target cells and the probe facts; a FAIL or
   HARNESS verdict can never be dropped by hand-transcription; `--selftest`
@@ -347,8 +351,12 @@ stacks (wiki.pika-os.com/en/faqs/pika-modifications, fetched 2026-11-19). It
 reports codename `pika`, so third-party repo scripts need
 `distro=debian codename=sid` (wiki install-debian-repos guide, same date).
 Our Debian packages must be install-tested alongside that stack, not assumed
-compatible. No usable container image was found on 2026-11-19 (Docker Hub
-`pikaos/pikaos` 404; GHCR `pikaos-linux/pikaos` 401); packages.pika-os.com
-answered HTTP 200. Record a `pikaos:` verdict table and a `hunt:
+compatible. The native image works since 2026-12-02:
+`ghcr.io/pikaos-linux/pikaos-base:nestv3` answers `docker manifest inspect`
+with 200 and reports `ID=pika`; `tools/pikaos-compat.sh` uses it and falls back
+to `debian:sid` plus `repo.pika-os.com` when the image is missing. Its
+`--artifact-dir=<dir>` flag installs the exact OBS build output
+(`<dir>/<pkg>/*_amd64.deb`) instead of the published index head, which lags
+after an auto-update. Record a `pikaos:` verdict table and a `hunt:
 pikaos-compat` line with the exact commands. UNVERIFIED needs the status code,
 never a clean claim.

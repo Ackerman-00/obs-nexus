@@ -7,12 +7,16 @@ REPO="${PIKA_OBS_REPO:-Debian_Unstable}"
 for arg in "$@"; do
   case "$arg" in
     --repo=*) REPO="${arg#--repo=}" ;;
-    -h|--help) echo "usage: $0 [listfile] [--repo=Debian_Unstable|Debian_Testing]"; exit 0 ;;
+    --artifact-dir=*) ARTIFACT_DIR="${arg#--artifact-dir=}" ;;
+    -h|--help) echo "usage: $0 [listfile] [--repo=Debian_Unstable|Debian_Testing] [--artifact-dir=DIR]"; exit 0 ;;
     *) LIST="$arg" ;;
   esac
 done
 case "$REPO" in Debian_Unstable|Debian_Testing) ;; *) echo "unknown OBS repo $REPO" >&2; exit 2 ;; esac
 [ -f "$LIST" ] || { echo "usage: $0 [listfile] [--repo=...]" >&2; exit 2; }
+# --artifact-dir tests the exact OBS build output instead of the published index
+ARTIFACT_DIR="${ARTIFACT_DIR:-}"
+export ARTIFACT_DIR
 OUTDIR="${PIKA_OUTDIR:-/tmp/opencode/pikaos}"
 mkdir -p "$OUTDIR"
 OUT="$OUTDIR/rows.txt"
@@ -28,7 +32,7 @@ export PIKA_IMAGE USE_IMAGE
 
 probe_image() {
   PIKA_DEB="$1" PIKA_REPO="$2" timeout "${PIKA_TIMEOUT:-1500}" \
-    docker run --rm --network host -i -e PIKA_DEB -e PIKA_REPO "$PIKA_IMAGE" bash -s <<'EOS' 2>&1
+    docker run --rm --network host -i ${ARTIFACT_DIR:+-v "$ARTIFACT_DIR:/art:ro"} -e PIKA_DEB -e PIKA_REPO ${PIKA_DEB_FILE:+-e PIKA_DEB_FILE} "$PIKA_IMAGE" bash -s <<'EOS' 2>&1
 set -u
 export DEBIAN_FRONTEND=noninteractive
 # ipv4-first: the runner has no global IPv6 route, AAAA answers hang
@@ -41,9 +45,13 @@ curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/
   | gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg >/tmp/k.log 2>&1 || { echo "HARNESS_OBS_KEY_FAIL"; tail -2 /tmp/k.log; exit 2; }
 echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
 apt-get -o Acquire::http::Timeout=60 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_OBS_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
-want=$(apt-cache madison "$PIKA_DEB" 2>/dev/null | awk '/download.opensuse.org/{print $3; exit}')
-[ -n "$want" ] || { echo "INDEX_MISSING $PIKA_DEB"; exit 3; }
-apt-get install -y -qq --no-install-recommends --allow-downgrades "$PIKA_DEB=$want" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
+if [ -n "${PIKA_DEB_FILE:-}" ]; then
+  apt-get install -y -qq --no-install-recommends --allow-downgrades "/art/$PIKA_DEB_FILE" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
+else
+  want=$(apt-cache madison "$PIKA_DEB" 2>/dev/null | awk '/download.opensuse.org/{print $3; exit}')
+  [ -n "$want" ] || { echo "INDEX_MISSING $PIKA_DEB"; exit 3; }
+  apt-get install -y -qq --no-install-recommends --allow-downgrades "$PIKA_DEB=$want" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
+fi
 down=$(grep -ci downgrad /tmp/i.log || true)
 dpkg -V "$PIKA_DEB" >/tmp/v.log 2>&1 || { echo "DPKG_V_FAIL"; head -3 /tmp/v.log; exit 1; }
 miss=0
@@ -64,7 +72,7 @@ EOS
 # clients; repo.pika-os.com serves the same flat suites and needs ca-certificates.
 probe_sid() {
   PIKA_DEB="$1" PIKA_REPO="$2" timeout "${PIKA_TIMEOUT:-1500}" \
-    docker run --rm --network host -i -e PIKA_DEB -e PIKA_REPO debian:sid bash -s <<'EOS' 2>&1
+    docker run --rm --network host -i ${ARTIFACT_DIR:+-v "$ARTIFACT_DIR:/art:ro"} -e PIKA_DEB -e PIKA_REPO ${PIKA_DEB_FILE:+-e PIKA_DEB_FILE} debian:sid bash -s <<'EOS' 2>&1
 set -u
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o Acquire::http::Timeout=40 update -qq >/dev/null 2>&1 || { echo "HARNESS_BASE_INDEX_FAIL"; exit 2; }
@@ -79,9 +87,13 @@ curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/
   | gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg >/tmp/k.log 2>&1 || { echo "HARNESS_OBS_KEY_FAIL"; tail -2 /tmp/k.log; exit 2; }
 echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
 apt-get -o Acquire::http::Timeout=60 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_OBS_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
-want=$(apt-cache madison "$PIKA_DEB" 2>/dev/null | awk '/download.opensuse.org/{print $3; exit}')
-[ -n "$want" ] || { echo "INDEX_MISSING $PIKA_DEB"; exit 3; }
-apt-get install -y -qq --no-install-recommends --allow-downgrades "$PIKA_DEB=$want" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
+if [ -n "${PIKA_DEB_FILE:-}" ]; then
+  apt-get install -y -qq --no-install-recommends --allow-downgrades "/art/$PIKA_DEB_FILE" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
+else
+  want=$(apt-cache madison "$PIKA_DEB" 2>/dev/null | awk '/download.opensuse.org/{print $3; exit}')
+  [ -n "$want" ] || { echo "INDEX_MISSING $PIKA_DEB"; exit 3; }
+  apt-get install -y -qq --no-install-recommends --allow-downgrades "$PIKA_DEB=$want" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
+fi
 down=$(grep -ci downgrad /tmp/i.log || true)
 dpkg -V "$PIKA_DEB" >/tmp/v.log 2>&1 || { echo "DPKG_V_FAIL"; head -3 /tmp/v.log; exit 1; }
 miss=0
@@ -110,6 +122,13 @@ run_one() {
   local pkg="$1" repo="$2" out="$3" deb raw verdict detail
   deb="$pkg"
   [ -f "$pkg/$pkg.dsc" ] && deb=$(awk '/^Binary:/{print $2; exit}' "$pkg/$pkg.dsc")
+  PIKA_DEB_FILE=""
+  if [ -n "${ARTIFACT_DIR:-}" ]; then
+    PIKA_DEB_FILE=$(ls -t "$ARTIFACT_DIR/$pkg"/*_amd64.deb 2>/dev/null | head -1 | xargs -r basename)
+    [ -n "$PIKA_DEB_FILE" ] && PIKA_DEB_FILE="$pkg/$PIKA_DEB_FILE"
+    [ -n "$PIKA_DEB_FILE" ] || { printf '| %s | pikaos (%s) | EXTERNAL | no artifact under %s/%s |\n' "$pkg" "$repo" "$ARTIFACT_DIR" "$pkg" >> "$out"; return; }
+  fi
+  export PIKA_DEB_FILE
   raw=$(probe "$deb" "$repo")
   if grep -q '^INSTALL_OK' <<< "$raw"; then
     verdict=PASS; detail=$(grep '^INSTALL_OK' <<< "$raw" | sed 's/^INSTALL_OK //')
