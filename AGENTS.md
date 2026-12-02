@@ -294,6 +294,11 @@ not ship as a PROBE-BUG rather than a package failure.
   a source is unreachable; `--selftest` runs offline.
 - `bash tools/install-sweep.sh tools/probes.txt` - install + rpm -V/dpkg -V +
   ldd on all three targets; writes relay-ready PASS/FAIL rows.
+- `bash tools/fresh-verify.sh <pkg> [...]` - installs the exact OBS-built NVR
+  (API artifact, not the published index head) in fresh Tumbleweed/testing/sid
+  containers and asserts the installed version, rpm -V/dpkg -V, update markers,
+  install-stamp, ldd and the probe smoke command. Use it for a package bumped
+  after the publisher's last index sync.
 - `python3 tools/install-table.py` - merges the sweep rows into the relay
   install-test table with the per-target cells and the probe facts; a FAIL or
   HARNESS verdict can never be dropped by hand-transcription; `--selftest`
