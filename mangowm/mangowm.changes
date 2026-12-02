@@ -1,7 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 02 12:06:11 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- Update mangowm to 0.19.9
+
+-------------------------------------------------------------------
 Mon Nov 30 20:57:03 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.19.7-0
 - Relax the libscenefx-0.5 shlibs floor to the upstream 0.5 ABI so the
   .deb installs on rebuilt Debian derivatives (PikaOS ships 0.5-101pika1)
-

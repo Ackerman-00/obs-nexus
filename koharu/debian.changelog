@@ -1,3 +1,9 @@
+koharu (0.104.0-1) unstable; urgency=medium
+
+  * New upstream release 0.104.0.
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 02 Dec 2026 12:06:10 +0000
+
 koharu (0.102.2-1) unstable; urgency=medium
 
   * Ship the orig tarball so debtransform can build the source package.

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 02 12:09:10 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.7.2+git20261202103215.ed365d2-0
+- Port from fedora-nexus; greeter built with Tumbleweed system wlroots and vendored wuffs/stb_image_resize2 headers
+
+-------------------------------------------------------------------
 Sun Nov 29 15:56:18 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 1.7.1+git20261129054923.0c766c1-0

@@ -1,6 +1,11 @@
+mangowm (0.19.9-1) unstable; urgency=medium
+
+  * New upstream release 0.19.9.
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 02 Dec 2026 12:06:11 +0000
+
 mangowm (0.19.7-2) unstable; urgency=medium
 
   * Relax the libscenefx-0.5 shlibs floor to the upstream 0.5 ABI.
 
  -- Ackerman-00 <noreply@example.com>  Mon, 30 Nov 2026 20:57:03 +0000
-

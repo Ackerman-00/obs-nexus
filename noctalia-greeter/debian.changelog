@@ -1,3 +1,9 @@
+noctalia-greeter (1.7.2+git20261202103215.ed365d2-1) unstable; urgency=medium
+
+  * New upstream snapshot ed365d2 (base 1.7.2).
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 02 Dec 2026 12:09:10 +0000
+
 noctalia-greeter (1.7.1+git20261129054923.0c766c1-1) unstable; urgency=medium
 
   * New upstream snapshot 0c766c1 (base 1.7.1).
