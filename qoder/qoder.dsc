@@ -2,8 +2,8 @@ Format: 3.0 (quilt)
 Source: qoder
 Binary: qoder
 Architecture: amd64
-Version: 0.6.1
+Version: 0.6.2
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), binutils, xz-utils, zstd
 DEBTRANSFORM-RELEASE: 1
-Debtransform-Tar: qoder-0.6.1.tar.gz
+Debtransform-Tar: qoder-0.6.2.tar.gz
