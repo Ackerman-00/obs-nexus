@@ -39,7 +39,9 @@ rpm_script() {
     set -u
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
     zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/tmp/r.log 2>&1 || { echo REPO_FAIL; exit 2; }
-    zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 || { echo REFRESH_FAIL; exit 2; }
+    ok=0; for i in 1 2 3 4 5; do zypper --non-interactive --gpg-auto-import-keys refresh nexus >/tmp/r.log 2>&1 && ok=1 && break; sleep 10; done
+    [ "$ok" = 1 ] || { echo NEXUS_REFRESH_FAIL; tail -3 /tmp/r.log; exit 2; }
+    zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || true
     zypper --non-interactive install --no-recommends "/art/$ART_FILE" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "Problem|nothing provides|not found|Error" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
     rpm -q --qf "%{VERSION}-%{RELEASE}\n" "$PKG" 2>/dev/null || echo NO_RPM
@@ -53,13 +55,14 @@ deb_script() {
   cat <<'EOS'
     set -u
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
-    apt-get -o Acquire::Retries=2 update >/tmp/u.log 2>&1 || { echo BASE_INDEX_FAIL; exit 2; }
-    apt-get -o Acquire::Retries=2 install -y -qq ca-certificates curl gnupg >/tmp/u.log 2>&1 || { echo BASE_TOOLS_FAIL; exit 2; }
+    apt-get -o Acquire::Retries=3 update >/tmp/u.log 2>&1 || { echo BASE_INDEX_FAIL; exit 2; }
+    apt-get -o Acquire::Retries=3 install -y -qq ca-certificates curl gnupg >/tmp/u.log 2>&1 || { echo BASE_TOOLS_FAIL; exit 2; }
     install -d -m 0755 /etc/apt/keyrings
     curl -fsSL --max-time 40 --retry 2 "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" -o /tmp/Release.key || { echo KEY_FETCH_FAIL; exit 2; }
     gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg /tmp/Release.key >/dev/null 2>&1 || { echo KEY_DECODE_FAIL; exit 2; }
     echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/nexus.list
-    apt-get -o Acquire::Retries=2 update >/tmp/u.log 2>&1 || { echo OBS_INDEX_FAIL; tail -3 /tmp/u.log; exit 2; }
+    ok=0; for i in 1 2 3 4 5; do apt-get -o Acquire::Retries=3 update >/tmp/u.log 2>&1 && ok=1 && break; sleep 10; done
+    [ "$ok" = 1 ] || { echo OBS_INDEX_FAIL; tail -3 /tmp/u.log; exit 2; }
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "/art/$ART_FILE" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "E:|Depends|not installable" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
     dpkg-query -W -f='${Version}\n' "$PKG" 2>/dev/null || echo NO_DEB
@@ -82,9 +85,9 @@ run_pkg() {
   smoke="$(printf '%s' "$row" | cut -d'|' -f4)"
   ART="$OUT/$pkg"; mkdir -p "$ART"
 
-  rpmf=$(fetch_bin openSUSE_Tumbleweed '\.x86_64\.rpm$')
-  debt=$(fetch_bin Debian_Testing '_amd64\.deb$')
-  debs=$(fetch_bin Debian_Unstable '_amd64\.deb$')
+  rpmf=$(fetch_bin openSUSE_Tumbleweed '\.(x86_64|noarch)\.rpm$')
+  debt=$(fetch_bin Debian_Testing '_(amd64|all)\.deb$')
+  debs=$(fetch_bin Debian_Unstable '_(amd64|all)\.deb$')
 
   if [ -n "$rpmf" ] && dl openSUSE_Tumbleweed "$rpmf"; then
     out=$(ART_FILE="$rpmf" PKG_NAME="$pkg" REPO="" run_container registry.opensuse.org/opensuse/tumbleweed:latest "$(rpm_script)")

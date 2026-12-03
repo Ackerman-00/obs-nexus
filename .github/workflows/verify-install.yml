@@ -107,19 +107,21 @@ jobs:
         run: |
           docker run --rm -e PKG="$PKG" registry.opensuse.org/opensuse/tumbleweed:latest bash -lc '
             set -u
-            zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss >/dev/null 2>&1
+            printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
             zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/dev/null 2>&1
             repo_ok=0
-            for attempt in 1 2 3; do
-              zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 && repo_ok=1 && break
-              sleep 3
+            for attempt in 1 2 3 4 5; do
+              zypper --non-interactive --gpg-auto-import-keys refresh nexus >/tmp/r.log 2>&1 && repo_ok=1 && break
+              sleep 10
             done
             if [ "$repo_ok" != 1 ]; then
+              echo "nexus repo refresh failed"; tail -5 /tmp/r.log; exit 1
+            fi
+            zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || {
               zypper --non-interactive removerepo repo-oss repo-update repo-non-oss >/dev/null 2>&1
               zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1
-              zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 || { echo "repo refresh failed"; tail -5 /tmp/r.log; exit 1; }
-              echo "distro_repo=halifax-fallback"
-            fi
+              zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || echo "distro refresh best-effort failed"
+            }
             zypper --non-interactive install --no-recommends "$PKG" || exit 1
             rpm -q "$PKG"
             n=$(find /opt /usr/share /usr/lib -maxdepth 6 \( -name app-update.yml -o -name package-type \) 2>/dev/null | wc -l)

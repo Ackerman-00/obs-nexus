@@ -26,22 +26,19 @@ tw_probe() {
     done
     [ "$ok" = 1 ] || { echo HARNESS_REPO_ADD_FAIL; tail -3 /tmp/r.log; exit 2; }
     ok=0
-    for attempt in 1 2 3; do
-      zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 && ok=1 && break
-      sleep 3
+    for attempt in 1 2 3 4 5; do
+      zypper --non-interactive --gpg-auto-import-keys refresh nexus >/tmp/r.log 2>&1 && ok=1 && break
+      sleep 10
     done
-    if [ "$ok" = 1 ]; then
-      echo "distro_repo=published"
-    else
+    [ "$ok" = 1 ] || { echo HARNESS_NEXUS_REFRESH_FAIL; tail -3 /tmp/r.log; exit 2; }
+    if ! zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1; then
       zypper --non-interactive removerepo repo-oss repo-update repo-non-oss repo-openh264 >/dev/null 2>&1
       zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/tmp/l.log 2>&1 || { echo HARNESS_DISTRO_MIRROR_FAIL; tail -3 /tmp/l.log; exit 2; }
-      for attempt in 1 2 3; do
-        zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 && ok=1 && break
-        sleep 3
-      done
+      zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 || true
       echo "distro_repo=halifax-fallback"
+    else
+      echo "distro_repo=published"
     fi
-    [ "$ok" = 1 ] || { echo HARNESS_REPO_REFRESH_FAIL; tail -3 /tmp/r.log; exit 2; }
     zypper --non-interactive install --no-recommends "'"$name"'" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "Problem|nothing provides|not found|not available|Error|Could not|Failed to" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
     rpm -V "'"$name"'" >/tmp/v.log 2>&1 || { echo RPM_V_FAIL; head -4 /tmp/v.log; }
