@@ -2,14 +2,14 @@
 %global __requires_exclude_from ^/opt/omnirush/.*$
 %global __provides_exclude_from ^/opt/omnirush/.*$
 Name:           omnirush-desktop
-Version:        4.0.4
-# sha256:  4daea62839d09b0bd229bc214028054b3db554a9fec253ce0265222631ab5843
+Version:        4.0.7
+# sha256:  0b547b1095e9579ca676bf1a7fc697a9432304813700faa8e0baabb8393478f5
 Release:        2
 Summary:        OmniRush.ai desktop shell (Electron)
 License:        LicenseRef-SUSE-Freeware
 Group:          Productivity/Networking/Talk/Clients
 URL:            https://omnirush.ai
-Source0:        https://github.com/omnirush-ai/omnirush-gui/releases/download/v4.0.4/omnirush-linux-amd64-4.0.4.deb
+Source0:        https://github.com/omnirush-ai/omnirush-gui/releases/download/v4.0.7/omnirush-linux-amd64-4.0.7.deb
 Source1:        omnirush-desktop-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  desktop-file-utils
