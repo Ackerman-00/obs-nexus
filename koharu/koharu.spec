@@ -4,7 +4,7 @@
 Name:           koharu
 Version:        0.114.0
 # sha256:  d617fbb4d6a722266c9e21a895575e291ffcfc9ca047e322e7a8f9d424a4b98e
-Release:        1
+Release:        2
 Summary:        Local-first ML-powered manga translator
 License:        MIT OR Apache-2.0
 Group:          Productivity/Graphics/Other
@@ -39,6 +39,8 @@ Requires:       libgio-2.0.so.0()(64bit)
 Requires:       libglib-2.0.so.0()(64bit)
 Requires:       libgobject-2.0.so.0()(64bit)
 Requires:       libgraphene-1.0.so.0()(64bit)
+Requires:       libgstbase-1.0.so.0()(64bit)
+Requires:       libgstreamer-1.0.so.0()(64bit)
 Requires:       libgtk-4.so.1()(64bit)
 Requires:       libnspr4.so()(64bit)
 Requires:       libnss3.so()(64bit)
