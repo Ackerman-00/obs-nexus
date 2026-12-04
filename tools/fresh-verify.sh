@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Install the exact OBS-built artifact (not the published index head) in a clean container.
-# Usage: tools/fresh-verify.sh <package> [package ...]
+# Usage: tools/fresh-verify.sh <package> [package ...] | --selftest
 # Env: OBS_USER, OBS_PASS (OBS API), OUTDIR (default /tmp/opencode/fresh)
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
-[ $# -ge 1 ] || { echo "usage: $0 <package> [package ...]" >&2; exit 2; }
-: "${OBS_USER:?OBS_USER unset}"
-: "${OBS_PASS:?OBS_PASS unset}"
+[ $# -ge 1 ] || { echo "usage: $0 <package> [package ...] | --selftest" >&2; exit 2; }
+SELFTEST=0
+[ "$1" = "--selftest" ] && { SELFTEST=1; set --; }
+[ "$SELFTEST" = 1 ] || : "${OBS_USER:?OBS_USER unset}"
+[ "$SELFTEST" = 1 ] || : "${OBS_PASS:?OBS_PASS unset}"
 OUT="${OUTDIR:-/tmp/opencode/fresh}"
 mkdir -p "$OUT"
 
@@ -18,9 +20,37 @@ fetch_bin() { # repo pattern
     | grep -E "$2" | grep -vE 'src\.rpm|debuginfo|debugsource|dbgsym' | head -1
 }
 
-dl() { # repo file
-  [ -f "$ART/$2" ] && return 0
-  api -L -o "$ART/$2" "https://api.opensuse.org/build/home:ackerman/$1/x86_64/$pkg/$2"
+artifact_ok() { # file - reject an OBS error body saved as an artifact
+  [ -s "$1" ] || return 1
+  head -c 4096 "$1" | grep -qa '<status code=' && return 1
+  return 0
+}
+
+verdict_of() { # container output
+  case "$1" in
+    *INSTALL_OK*)
+      case "$1" in
+        *markers=[1-9]*|*stamp_bad=[1-9]*|*ldd_missing=[1-9]*|*smoke_rc=[1-9]*|*RPM_V_FAIL*|*DPKG_V_FAIL*) echo FAIL;;
+        *) echo PASS;;
+      esac;;
+    *) echo HARNESS;;
+  esac
+}
+
+get_artifact() { # repo pattern - a build can flip its binary list mid-run, so re-list per retry
+  local repo="$1" pat="$2" i f
+  for i in 1 2 3 4; do
+    f="$(fetch_bin "$repo" "$pat")"
+    if [ -n "$f" ] && [ -f "$ART/$f" ] && artifact_ok "$ART/$f"; then ART_FILE="$f"; return 0; fi
+    if [ -n "$f" ]; then
+      rm -f "$ART/$f"
+      api -L -o "$ART/$f.part" "https://api.opensuse.org/build/home:ackerman/$repo/x86_64/$pkg/$f"
+      if artifact_ok "$ART/$f.part"; then mv "$ART/$f.part" "$ART/$f"; ART_FILE="$f"; return 0; fi
+      rm -f "$ART/$f.part"
+    fi
+    sleep 10
+  done
+  return 1
 }
 
 # shared probe tail: version, integrity, update markers, self-update stamp, ldd, smoke
@@ -78,36 +108,67 @@ run_container() { # image script
     "$1" bash -s 2>&1
 }
 
+if [ "$SELFTEST" = 1 ]; then
+  fails=0
+  check() { local got; got=$(verdict_of "$2"); [ "$got" = "$1" ] || { echo "FAIL: expected $1 got $got"; fails=1; }; }
+  check PASS "$(printf 'INSTALL_OK\n2026.12.2-3.1\nmarkers=0\nstamp_bad=0\nldd_missing=0\nsmoke_rc=0\n')"
+  check PASS "$(printf 'INSTALL_OK\nmarkers=0\nstamp_bad=0\nldd_missing=0\n')"
+  check FAIL "$(printf 'INSTALL_OK\nmarkers=1\nstamp_bad=0\nldd_missing=0\nsmoke_rc=0\n')"
+  check FAIL "$(printf 'INSTALL_OK\nmarkers=0\nstamp_bad=2\nldd_missing=0\n')"
+  check FAIL "$(printf 'INSTALL_OK\nmarkers=0\nstamp_bad=0\nldd_missing=3\n')"
+  check FAIL "$(printf 'INSTALL_OK\nmarkers=0\nstamp_bad=0\nldd_missing=0\nsmoke_rc=134\n')"
+  check FAIL "$(printf 'INSTALL_OK\nRPM_V_FAIL\nmarkers=0\n')"
+  check HARNESS "$(printf 'INSTALL_FAIL\nE: Depends\n')"
+  check HARNESS "$(printf 'REPO_FAIL\n')"
+  tmp=$(mktemp -d)
+  printf 'PASS' > "$tmp/a"
+  printf '<status code="404">\n  <summary>No such file</summary>\n</status>\n' > "$tmp/b"
+  artifact_ok "$tmp/a" || { echo "FAIL: real artifact rejected"; fails=1; }
+  artifact_ok "$tmp/b" && { echo "FAIL: OBS error body accepted as artifact"; fails=1; }
+  rm -rf "$tmp"
+  echo "fresh-verify selftest: $([ "$fails" = 0 ] && echo PASS || echo FAIL)"
+  exit "$fails"
+fi
+
 run_pkg() {
   pkg="$1"
   row="$(grep -E "^$pkg\|" tools/probes.txt)"
   [ -n "$row" ] || { echo "| $pkg | - | - | - | - | UNKNOWN-PACKAGE |"; return; }
   smoke="$(printf '%s' "$row" | cut -d'|' -f4)"
   ART="$OUT/$pkg"; mkdir -p "$ART"
+  : > "$ART/rows.txt"
 
-  rpmf=$(fetch_bin openSUSE_Tumbleweed '\.(x86_64|noarch)\.rpm$')
-  debt=$(fetch_bin Debian_Testing '_(amd64|all)\.deb$')
-  debs=$(fetch_bin Debian_Unstable '_(amd64|all)\.deb$')
-
-  if [ -n "$rpmf" ] && dl openSUSE_Tumbleweed "$rpmf"; then
-    out=$(ART_FILE="$rpmf" PKG_NAME="$pkg" REPO="" run_container registry.opensuse.org/opensuse/tumbleweed:latest "$(rpm_script)")
+  if get_artifact openSUSE_Tumbleweed '\.(x86_64|noarch)\.rpm$'; then
+    out=$(ART_FILE="$ART_FILE" PKG_NAME="$pkg" REPO="" run_container registry.opensuse.org/opensuse/tumbleweed:latest "$(rpm_script)")
     printf '%s\n' "$out" > "$ART/tw.log"
+    cp "$ART/tw.log" "$OUT/$pkg-tumbleweed.log"
+    echo "| $pkg | tumbleweed | $(verdict_of "$out") |" >> "$ART/rows.txt"
     echo "TW $pkg -> $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-200)"
   else
-    echo "TW $pkg -> MISSING-ARTIFACT"
+    echo "| $pkg | tumbleweed | HARNESS |" >> "$ART/rows.txt"
+    echo "TW $pkg -> HARNESS-DL (no valid artifact listed after 4 tries)"
   fi
 
   for tgt in testing sid; do
-    repo=Debian_Testing; f="$debt"; img=debian:testing
-    [ "$tgt" = sid ] && { repo=Debian_Unstable; f="$debs"; img=debian:sid; }
-    [ -n "$f" ] || { echo "$tgt $pkg -> MISSING-ARTIFACT"; continue; }
-    dl "$repo" "$f" || { echo "$tgt $pkg -> DL_FAIL"; continue; }
+    repo=Debian_Testing; pat='_(amd64|all)\.deb$'; img=debian:testing
+    [ "$tgt" = sid ] && { repo=Debian_Unstable; img=debian:sid; }
+    if ! get_artifact "$repo" "$pat"; then
+      echo "| $pkg | $tgt | HARNESS |" >> "$ART/rows.txt"
+      echo "$tgt $pkg -> HARNESS-DL (no valid artifact listed after 4 tries)"
+      continue
+    fi
+    f="$ART_FILE"
     deb_name="$(printf '%s' "$row" | cut -d'|' -f3)"; [ -n "$deb_name" ] || deb_name="$pkg"
     out=$(ART_FILE="$f" PKG_NAME="$deb_name" REPO="$repo" run_container "$img" "$(deb_script)")
     printf '%s\n' "$out" > "$ART/$tgt.log"
+    cp "$ART/$tgt.log" "$OUT/$pkg-$tgt.log"
+    echo "| $pkg | $tgt | $(verdict_of "$out") |" >> "$ART/rows.txt"
     echo "$tgt $pkg -> $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-200)"
   done
 }
 
 for p in "$@"; do run_pkg "$p" & done
 wait
+for p in "$@"; do cat "$OUT/$p/rows.txt" 2>/dev/null; done | sort > "$OUT/rows.txt"
+echo "rows: $OUT/rows.txt"
+
