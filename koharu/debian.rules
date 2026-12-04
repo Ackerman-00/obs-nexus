@@ -19,7 +19,9 @@ override_dh_auto_test:
 
 override_dh_fixperms:
 	dh_fixperms
-	chmod 4755 debian/koharu/usr/share/koharu/chrome-sandbox
+	sandbox=$$(find debian/koharu -name chrome-sandbox -type f | head -1); \
+	test -n "$$sandbox" || { echo "chrome-sandbox missing from payload"; exit 1; }; \
+	chmod 4755 "$$sandbox"
 
 override_dh_auto_install:
 	mkdir -p payload

@@ -4,7 +4,7 @@
 Name:           koharu
 Version:        0.114.0
 # sha256:  d617fbb4d6a722266c9e21a895575e291ffcfc9ca047e322e7a8f9d424a4b98e
-Release:        0
+Release:        1
 Summary:        Local-first ML-powered manga translator
 License:        MIT OR Apache-2.0
 Group:          Productivity/Graphics/Other
@@ -75,17 +75,25 @@ fi
 %build
 
 %install
-
+test -d usr/share/Koharu || { echo "ERROR: upstream payload layout changed (usr/share/Koharu missing)" >&2; exit 1; }
 install -d -m 0755 %{buildroot}/opt/koharu
-cp -a usr/share/koharu/* %{buildroot}/opt/koharu/
-cp -a usr/lib/koharu/_up_/_up_/LICENSE-MIT usr/lib/koharu/_up_/_up_/LICENSE-APACHE %{buildroot}/opt/koharu/
+cp -a usr/share/Koharu/. %{buildroot}/opt/koharu/
+install -m 0644 usr/lib/Koharu/_up_/_up_/LICENSE-MIT usr/lib/Koharu/_up_/_up_/LICENSE-APACHE %{buildroot}/opt/koharu/
+install -d -m 0755 %{buildroot}%{_prefix}/lib/Koharu/gstreamer-1.0
+cp -a usr/lib/Koharu/gstreamer-1.0/. %{buildroot}%{_prefix}/lib/Koharu/gstreamer-1.0/
 install -d -m 0755 %{buildroot}%{_bindir}
 ln -s ../../opt/koharu/koharu %{buildroot}%{_bindir}/koharu
-install -d -m 0755 %{buildroot}%{_datadir}
-cp -a usr/share/applications %{buildroot}%{_datadir}/
-cp -a usr/share/icons %{buildroot}%{_datadir}/
+install -d -m 0755 %{buildroot}%{_datadir}/applications
+install -m 0644 usr/share/applications/Koharu.desktop %{buildroot}%{_datadir}/applications/koharu.desktop
+install -d -m 0755 %{buildroot}%{_datadir}/icons/hicolor
+cp -a usr/share/icons/hicolor/. %{buildroot}%{_datadir}/icons/hicolor/
+install -Dm644 usr/share/mime/packages/koharu.xml %{buildroot}%{_datadir}/mime/packages/koharu.xml
 %fdupes %{buildroot}/opt/koharu
 find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/package-type' \) -delete 2>/dev/null || true
+
+%post
+if command -v update-mime-database >/dev/null 2>&1; then update-mime-database %{_datadir}/mime >/dev/null 2>&1 || true; fi
+if command -v update-desktop-database >/dev/null 2>&1; then update-desktop-database %{_datadir}/applications >/dev/null 2>&1 || true; fi
 
 %files
 %license /opt/koharu/LICENSE-MIT
@@ -96,8 +104,11 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %dir %{_datadir}/icons/hicolor/*
 %dir %{_datadir}/icons/hicolor/*/apps
 %{_datadir}/icons/hicolor/*/apps/koharu.png
-%dir /opt/koharu
-%attr(4755, root, root) /opt/koharu/chrome-sandbox
-/opt/koharu/*
+%{_datadir}/mime/packages/koharu.xml
+%dir %{_prefix}/lib/Koharu
+%dir %{_prefix}/lib/Koharu/gstreamer-1.0
+%{_prefix}/lib/Koharu/gstreamer-1.0/libgsttauriasset.so
+%attr(4755, root, root) %verify(not mode) /opt/koharu/chrome-sandbox
+/opt/koharu/
 
 %changelog

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 04 22:20:00 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.114.0-1
+- Follow the 0.114.0 payload layout: usr/share/Koharu and usr/lib/Koharu
+  replace the lowercase paths, ship the mime type and the gstreamer
+  asset plugin, and keep the /opt relocation for the launcher
+
+-------------------------------------------------------------------
 Fri Dec 04 21:46:14 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.114.0-0
