@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 04 11:14:34 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.1.0.b1484-3
+- Require bubblewrap, which the upstream recipe declares and the bundled
+  desktop agent shells out to for sandboxed tool runs
+
+-------------------------------------------------------------------
 Fri Dec 04 10:28:22 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.1.0.b1484-2

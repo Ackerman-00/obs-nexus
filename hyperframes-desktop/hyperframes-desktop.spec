@@ -4,7 +4,7 @@
 Name:           hyperframes-desktop
 Version:        0.1.0.b1484
 # sha256:  6e0d8745bc333c954d9a26decaf08798fb9336c6106503cb6441b0a6d1827369
-Release:        2
+Release:        3
 Summary:        HyperFrames Studio (Electron)
 License:        Apache-2.0 AND MIT AND BSD-3-Clause
 Group:          Productivity/Multimedia/Video/Editors and Convertors
@@ -16,6 +16,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  tar
 BuildRequires:  zstd
 Requires:       at-spi2-core
+Requires:       bubblewrap
 Requires:       hicolor-icon-theme
 Requires:       libX11.so.6()(64bit)
 Requires:       libXcomposite.so.1()(64bit)
