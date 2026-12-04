@@ -2,14 +2,14 @@
 %global __requires_exclude_from ^/opt/koharu/.*$
 %global __provides_exclude_from ^/opt/koharu/.*$
 Name:           koharu
-Version:        0.112.0
-# sha256:  c3eb88b714497eefbf4e7f8cdda8651395a20ed0a8ad87a6b41be93eba41f92d
+Version:        0.114.0
+# sha256:  d617fbb4d6a722266c9e21a895575e291ffcfc9ca047e322e7a8f9d424a4b98e
 Release:        0
 Summary:        Local-first ML-powered manga translator
 License:        MIT OR Apache-2.0
 Group:          Productivity/Graphics/Other
 URL:            https://github.com/koharu-rs/koharu
-Source0:        %{url}/releases/download/0.112.0/koharu_0.112.0_amd64.deb
+Source0:        %{url}/releases/download/0.114.0/koharu_0.114.0_amd64.deb
 Source1:        koharu-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  fdupes
