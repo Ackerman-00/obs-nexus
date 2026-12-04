@@ -25,7 +25,9 @@ iceman-free
 big-pickle
 # no independent score; stealth id absent from the console table - sources: opencode.ai/docs/console/models and the live catalog
 seaglass-alpha-free
+# vendor-only DeepSWE 66.4 (Subquadratic's own table, no independent run yet); long-context specialist - sources: https://felloai.com/subq-savant/ and https://subq.ai/introducing-subq-savant, read 2026-12-04
+subq-savant-1.4-free
 
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free
 # retired: beam-free (2026-12-02, live catalog)
-# leader re-checked 2026-12-04: live catalog 108 ids, 9 free ids incl. jev-1.13-free (owner-vetoed), every ranked id resolves, DeepSeek V4.1 Flash leads on independent scores
+# leader re-checked 2026-12-04: live catalog 109 ids, 10 free chat ids (jev-1.13 is a decision model, not chat; owner-vetoed), every ranked id resolves, DeepSeek V4.1 Flash leads on independent scores while SubQ Savant 1.4 has vendor-only numbers and the weakest independent standing

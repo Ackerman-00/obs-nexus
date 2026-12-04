@@ -84,6 +84,14 @@
             "context": 200000,
             "output": 32000
           }
+        },
+        "subq-savant-1.4-free": {
+          "name": "SubQ Savant 1.4 Free",
+          "modelID": "subq-savant-1.4-free",
+          "limit": {
+            "context": 4194304,
+            "output": 128000
+          }
         }
       }
     }
