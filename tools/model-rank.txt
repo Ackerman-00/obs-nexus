@@ -2,10 +2,10 @@
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
 
-# tier 1 - independently scored leaders (re-checked 2026-12-02)
-# Vibe Coding 66.9 vs MiMo 54.8, AA 39 vs 38 - sources: llmbenchmark.ai/compare/deepseek-v4-1-flash-1017-vs-xiaomi-mimo-v2-6-flash and artificialanalysis.ai, read 2026-12-02
+# tier 1 - independently scored leaders (re-checked 2026-12-04)
+# Terminal-Bench 2.1 90.6% highest open-weight score, ArtificialWatch open-weight coding index 70.8 (#13 overall) - sources: https://ai-tldr.dev/models/best/open-source-agentic-coding/ and https://artificialwatch.com/coding, read 2026-12-04
 deepseek-v4.1-flash-free
-# Vibe Coding 54.8, AA 38 - sources: llmbenchmark.ai and artificialanalysis.ai, read 2026-12-02
+# SiliconReport coding average 16 at #28, below DeepSeek's 25 at #18 - sources: https://www.siliconreport.com/benchmarks/best-ai-for-coding and https://artificialwatch.com/coding, read 2026-12-04
 mimo-v2.6-flash-free
 
 # tier 2 - scored, lower index or single-source
@@ -14,7 +14,7 @@ nemotron-3.5-super-vl-free
 # AA Coding Index 48.3 estimated, medium confidence; SWE-bench Verified 74.2 vendor - source: Benchgap
 flint-40b-free
 
-# tier 3 - no independent coding score (live catalog re-verified 2026-12-02)
+# tier 3 - no independent coding score (live catalog re-verified 2026-12-04)
 # AA Intelligence Index 6 - source: artificialanalysis.ai/leaderboards/models fetched 2026-11-18
 nemotron-3.5-lightning-free
 # no independent score for the Flash variant (only base Hy4 scored, AA 35) - source: datalearner.com hy4-flash
@@ -28,4 +28,4 @@ seaglass-alpha-free
 
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free
 # retired: beam-free (2026-12-02, live catalog)
-# leader re-checked 2026-12-02: live catalog 108 ids, 9 -free, every ranked id resolves, DeepSeek V4.1 Flash leads
+# leader re-checked 2026-12-04: live catalog 108 ids, 9 free ids incl. jev-1.13-free (owner-vetoed), every ranked id resolves, DeepSeek V4.1 Flash leads on independent scores
