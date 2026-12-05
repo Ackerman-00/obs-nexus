@@ -1,7 +1,7 @@
 %define         appid com.vysp3r.ProtonPlus
 Name:           protonplus
-Version:        0.6.9
-Release:        1
+Version:        0.6.10
+Release:        0
 ExclusiveArch:  x86_64
 Summary:        A Wine and Proton-based compatibility tools manager for GNOME
 License:        GPL-3.0-only

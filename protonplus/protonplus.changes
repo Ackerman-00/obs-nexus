@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec 05 22:02:44 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- Update to upstream release 0.6.10
+
+-------------------------------------------------------------------
 Thu Nov 26 03:47:15 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - Fix the 0.6.9 build: 0.6.9 adds sqlite3 and yaml-0.1 meson deps, plus

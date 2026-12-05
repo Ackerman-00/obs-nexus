@@ -1,3 +1,9 @@
+protonplus (0.6.10-1) unstable; urgency=medium
+
+  * New upstream release 0.6.10.
+
+ -- Ackerman-00 <noreply@example.com>  Sat, 05 Dec 2026 22:02:44 +0000
+
 protonplus (0.6.9-2) unstable; urgency=medium
 
   * Add libsqlite3-dev and libyaml-dev plus the test-only deps upstream
