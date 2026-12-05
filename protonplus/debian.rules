@@ -16,7 +16,7 @@ override_dh_auto_build:
 override_dh_auto_test:
 	mkdir -p /tmp/protonplus-test-home; \
 	BUILDDIR=$$(ls -d obj-* build build-native 2>/dev/null | head -n1); \
-	HOME=/tmp/protonplus-test-home meson test -C "$$BUILDDIR" --verbose
+	HOME=/tmp/protonplus-test-home dbus-run-session -- meson test -C "$$BUILDDIR" --verbose
 
 override_dh_auto_install:
 	dh_auto_install --buildsystem=meson
