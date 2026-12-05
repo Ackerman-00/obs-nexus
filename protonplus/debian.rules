@@ -18,7 +18,7 @@ override_dh_auto_test:
 	mkdir -p /tmp/protonplus-test-home; \
 	BUILDDIR=$$(ls -d obj-* build build-native 2>/dev/null | head -n1); \
 	HOME=/tmp/protonplus-test-home dbus-run-session -- meson test -C "$$BUILDDIR" --verbose \
-	  --test-args -s --test-args /lsfg-vk/managed-profiles
+	  --test-args=-s --test-args=/lsfg-vk/managed-profiles
 
 override_dh_auto_install:
 	dh_auto_install --buildsystem=meson
