@@ -13,12 +13,13 @@ override_dh_auto_configure:
 override_dh_auto_build:
 	dh_auto_build --buildsystem=meson
 
-# the managed-profiles case needs sub-second file mtimes; the OBS Debian VM rootfs truncates them
+# the managed-profiles case needs sub-second mtimes and fresh inodes; the OBS Debian VM rootfs has neither
 override_dh_auto_test:
-	mkdir -p /tmp/protonplus-test-home; \
+	mkdir -p /tmp/protonplus-test-home /tmp/protonplus-test-tmp; \
+	mount -t tmpfs -o size=96m testtmp /tmp/protonplus-test-tmp 2>/dev/null || true; \
+	echo "testtmp_fs=$$(stat -f -c %T /tmp/protonplus-test-tmp 2>/dev/null) tmp_fs=$$(stat -f -c %T /tmp 2>/dev/null)"; \
 	BUILDDIR=$$(ls -d obj-* build build-native 2>/dev/null | head -n1); \
-	HOME=/tmp/protonplus-test-home dbus-run-session -- meson test -C "$$BUILDDIR" --verbose \
-	  --test-args=-s --test-args=/lsfg-vk/managed-profiles
+	HOME=/tmp/protonplus-test-home TMPDIR=/tmp/protonplus-test-tmp dbus-run-session -- meson test -C "$$BUILDDIR" --verbose
 
 override_dh_auto_install:
 	dh_auto_install --buildsystem=meson
