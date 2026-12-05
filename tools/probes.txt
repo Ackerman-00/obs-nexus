@@ -22,8 +22,8 @@ mixtapes|mixtapes|mixtapes|test -x /usr/bin/mixtapes
 noctalia-greeter|noctalia-greeter|noctalia-greeter|test -x /usr/bin/noctalia-greeter
 obsidian|obsidian|obsidian|test -x /usr/bin/obsidian
 omnirush-desktop|omnirush-desktop|omnirush-desktop|test -x /usr/bin/omnirush
-openchamber|openchamber|openchamber|
-openclaw|openclaw|openclaw|
+openchamber|openchamber|openchamber|test -x /opt/OpenChamber/openchamber
+openclaw|openclaw|openclaw|test -x /usr/bin/openclaw-desktop
 protonplus|protonplus|protonplus|test -x /usr/bin/protonplus
 qoder|qoder|qoder|test -x /usr/bin/qoder
 rootapp|rootapp|rootapp|test -x /usr/bin/rootapp
