@@ -12,12 +12,14 @@ PACKAGER_ADDR="Ackerman-00 <noreply@example.com>"
 
 echo "Checking for upstream updates on $GITHUB_REPO..."
 
-LATEST_TAG=$(curl -s -H "Authorization: token $GITHUB_TOKEN" \
-  "https://api.github.com/repos/$GITHUB_REPO/releases/latest" \
-  | grep -oP '"tag_name":\s*"\K[^"]+')
+TAGS=$(curl -s -H "Authorization: token $GITHUB_TOKEN" \
+  "https://api.github.com/repos/$GITHUB_REPO/releases?per_page=20" \
+  | jq -r '.[] | select(.draft == false and .prerelease == false) | .tag_name' 2>/dev/null)
+
+LATEST_TAG=$(pick_tag_with_asset "$TAGS" "https://github.com/$GITHUB_REPO/releases/download/%s/koharu_%s_amd64.deb")
 
 if [ -z "$LATEST_TAG" ] || [ "$LATEST_TAG" == "null" ]; then
-    echo "Error: Failed to fetch Koharu version from GitHub. Check API limits or connection."
+    echo "Error: neither the release list nor a shippable amd64 .deb asset is available."
     exit 1
 fi
 

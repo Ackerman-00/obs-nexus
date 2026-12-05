@@ -2,14 +2,14 @@
 %global __requires_exclude_from ^/opt/koharu/.*$
 %global __provides_exclude_from ^/opt/koharu/.*$
 Name:           koharu
-Version:        0.115.0
-# sha256:  d333c52451ef2a867b07bb65e9b35a51d0a83d08d4533447217ca3ada3bf8d85
-Release:        1
+Version:        0.116.1
+# sha256:  9bdce1b209c5f5ac25b82329d533013b36b86b77da435a54c1a0477a1a0de6ed
+Release:        0
 Summary:        Local-first ML-powered manga translator
 License:        MIT OR Apache-2.0
 Group:          Productivity/Graphics/Other
 URL:            https://github.com/koharu-rs/koharu
-Source0:        %{url}/releases/download/0.115.0/koharu_0.115.0_amd64.deb
+Source0:        %{url}/releases/download/0.116.1/koharu_0.116.1_amd64.deb
 Source1:        koharu-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  fdupes
@@ -80,7 +80,11 @@ fi
 test -d usr/share/Koharu || { echo "ERROR: upstream payload layout changed (usr/share/Koharu missing)" >&2; exit 1; }
 install -d -m 0755 %{buildroot}/opt/koharu
 cp -a usr/share/Koharu/. %{buildroot}/opt/koharu/
-install -m 0644 usr/lib/Koharu/_up_/_up_/LICENSE-MIT usr/lib/Koharu/_up_/_up_/LICENSE-APACHE %{buildroot}/opt/koharu/
+for lic in LICENSE-MIT LICENSE-APACHE; do
+    src=$(find usr -name "$lic" -type f | head -1)
+    [ -n "$src" ] || { echo "ERROR: $lic missing from upstream payload" >&2; exit 1; }
+    install -m 0644 "$src" %{buildroot}/opt/koharu/
+done
 install -d -m 0755 %{buildroot}%{_prefix}/lib/Koharu/gstreamer-1.0
 cp -a usr/lib/Koharu/gstreamer-1.0/. %{buildroot}%{_prefix}/lib/Koharu/gstreamer-1.0/
 install -d -m 0755 %{buildroot}%{_bindir}
