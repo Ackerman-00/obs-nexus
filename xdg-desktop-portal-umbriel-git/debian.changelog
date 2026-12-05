@@ -1,3 +1,9 @@
+xdg-desktop-portal-umbriel-git (0.1.0+git20261205144844.41fd219-1) unstable; urgency=medium
+
+  * New upstream snapshot 41fd219 (base 0.1.0).
+
+ -- Ackerman-00 <noreply@example.com>  Sat, 05 Dec 2026 16:04:53 +0000
+
 xdg-desktop-portal-umbriel-git (0.1.0+git20261201175626.f380332-1) unstable; urgency=medium
 
   * New upstream snapshot f380332 (base 0.1.0).

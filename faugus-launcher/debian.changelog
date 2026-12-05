@@ -1,3 +1,9 @@
+faugus-launcher (2.6.3-1) unstable; urgency=medium
+
+  * New upstream release 2.6.3.
+
+ -- Ackerman-00 <noreply@example.com>  Sat, 05 Dec 2026 16:01:06 +0000
+
 faugus-launcher (2.6.1-1) unstable; urgency=medium
 
   * New upstream release 2.6.1.
