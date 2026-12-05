@@ -141,6 +141,32 @@ def vprefix(v):
     return m.group(1) if m else ""
 
 
+def install_match(installed, expected):
+    """An installed NVR matches when the recipe version is its upstream prefix."""
+    installed = installed.strip()
+    expected = expected.strip()
+    if not installed or not expected:
+        return False
+    if installed == expected:
+        return True
+    return installed.startswith(expected) and installed[len(expected)] in "-+.~"
+
+
+def recipe_version(pkgdir):
+    """Recipe versions for the two families: spec (RPM) and .dsc (DEB)."""
+    info = specs().get(pkgdir)
+    if not info:
+        return None
+    deb = ""
+    for dsc in sorted(glob.glob(os.path.join(pkgdir, "*.dsc"))):
+        txt = open(dsc, encoding="utf-8", errors="replace").read()
+        m = re.search(r"(?m)^Version:\s*(\S+)", txt)
+        if m:
+            deb = m.group(1)
+            break
+    return info["version"], deb or info["version"]
+
+
 INFLIGHT_STATES = {"building", "scheduled", "dispatching", "signing", "blocked", "unbroken"}
 
 
@@ -775,6 +801,16 @@ def selftest():
         (cna_unaffected({"containers": {"cna": {"affected": [{"versions": [
             {"version": "1.3.1", "status": "affected"}]}]}}}, "1.4.0"),
          None, "CNA without an unaffected entry stays unresolved"),
+        (install_match("0.116.3", "0.116.3"), True, "rpm NVR at the recipe version"),
+        (install_match("0.116.3-1+4.1", "0.116.3"), True, "deb release suffix after the recipe version"),
+        (install_match("0.1.0+git20261205204010.5fa23ad-1+4.1",
+                       "0.1.0+git20261205204010.5fa23ad"), True, "git snapshot deb release suffix"),
+        (install_match("0.116.2-1+3.1", "0.116.3"), False, "stale index serving the previous version"),
+        (install_match("1:0.116.3-1", "0.116.3"), False, "epoch must be stripped before the match"),
+        (install_match("", "0.116.3"), False, "unreadable installed version is not a pass"),
+        (recipe_version("scenefx"), ("0.5", "0.5"), "no .dsc falls back to the spec version"),
+        (recipe_version("no-such-package"), None, "unknown directory has no recipe version"),
+        ("%" in recipe_version("concat-unstable")[0], False, "macro version expanded from the spec"),
     ]
     for got, want, label in cases:
         if got != want:
@@ -793,19 +829,35 @@ def usage():
     print("aliases:    " + ", ".join("%s=%s" % (k, v) for k, v in sorted(ALIASES.items())))
     print()
     print("no category runs all of them. --selftest runs the version fixtures.")
+    print("--recipe-version DIR prints <spec version>\\t<.dsc version> for one package.")
+    print("--version-match INSTALLED EXPECTED exits 0 when the installed NVR is that recipe version.")
 
 
 def main(argv):
     if "-h" in argv or "--help" in argv:
         usage()
         return 0
+    os.chdir(ROOT)
     if "--selftest" in argv:
         return selftest()
+    if "--recipe-version" in argv:
+        i = argv.index("--recipe-version")
+        got = recipe_version(argv[i + 1]) if len(argv) > i + 1 else None
+        if not got:
+            sys.stderr.write("hunt-obs: no recipe version for %s\n" % (argv[i + 1] if len(argv) > i + 1 else "?"))
+            return 2
+        print("%s\t%s" % got)
+        return 0
+    if "--version-match" in argv:
+        i = argv.index("--version-match")
+        if len(argv) < i + 3:
+            sys.stderr.write("hunt-obs: --version-match needs <installed> <expected>\n")
+            return 2
+        return 0 if install_match(argv[i + 1], argv[i + 2]) else 1
     unknown = [a for a in argv if a not in CATS and a not in ALIASES]
     if unknown:
         sys.stderr.write("hunt-obs: unknown category %s (see --help)\n" % ", ".join(unknown))
         return 2
-    os.chdir(ROOT)
     wanted = list(dict.fromkeys(ALIASES.get(a, a) for a in argv)) or list(CATS)
     statuses = [FUNCS[c]() for c in wanted]
     defect = statuses.count("defect")

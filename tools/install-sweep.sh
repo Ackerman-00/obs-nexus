@@ -12,7 +12,7 @@ TMO="${TD_TIMEOUT:-900}"
 : > "$OUT"
 
 tw_probe() {
-  local img="$1" name="$2" smoke="$3"
+  local img="$1" name="$2" smoke="$3" expect="$4"
   # host net: the docker bridge cannot complete TLS to the OBS CDN on this runner
   timeout "$TMO" docker run --rm --network host "$img" bash -lc '
     set -u
@@ -41,6 +41,7 @@ tw_probe() {
     fi
     zypper --non-interactive install --no-recommends "'"$name"'" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "Problem|nothing provides|not found|not available|Error|Could not|Failed to" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
+    echo "installed_ver=$(rpm -q --qf "%{VERSION}" "'"$name"'" 2>/dev/null)"
     rpm -V "'"$name"'" >/tmp/v.log 2>&1 || { echo RPM_V_FAIL; head -4 /tmp/v.log; }
     markers=$(find /opt /usr/share /usr/lib -maxdepth 6 \( -name app-update.yml -o -name package-type \) 2>/dev/null | wc -l)
     echo "markers=$markers"
@@ -73,7 +74,7 @@ tw_probe() {
 }
 
 deb_probe() {
-  local img="$1" repo="$2" name="$3" smoke="$4"
+  local img="$1" repo="$2" name="$3" smoke="$4" expect="$5"
   # host net: the docker bridge cannot complete TLS to the OBS CDN on this runner
   timeout "$TMO" docker run --rm --network host "$img" bash -lc '
     set -u
@@ -101,6 +102,7 @@ deb_probe() {
     apt-cache policy "'"$name"'" 2>/dev/null | grep -qE "Candidate: [0-9]" || { echo INDEX_MISSING "'"$name"'"; apt-cache policy "'"$name"'" 2>&1 | head -2; exit 3; }
     DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 -o Acquire::Retries=2 install -y --no-install-recommends "'"$name"'" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "E:|unable to locate" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
+    echo "installed_ver=$(dpkg-query -W "'"$name"'" 2>/dev/null | cut -f2 | sed "s/^[0-9]*://")"
     dpkg -V "'"$name"'" >/tmp/v.log 2>&1 || { echo DPKG_V_FAIL; head -4 /tmp/v.log; }
     markers=$(find /opt /usr/share /usr/lib -maxdepth 6 \( -name app-update.yml -o -name package-type \) 2>/dev/null | wc -l)
     echo "markers=$markers"
@@ -134,7 +136,7 @@ deb_probe() {
 
 # an index/CDN flake is a harness verdict, never a package verdict
 verdict_of() {
-  local out="$1" mark="$2" smoke="$3"
+  local out="$1" mark="$2" smoke="$3" expect="${4:-}"
   if printf '%s\n' "$out" | grep -q '^INDEX_MISSING'; then echo FAIL; return; fi
   if printf '%s\n' "$out" | grep -q '^HARNESS_'; then echo HARNESS; return; fi
   if ! printf '%s\n' "$out" | grep -qE 'INSTALL_OK|INSTALL_FAIL'; then echo HARNESS; return; fi
@@ -144,8 +146,21 @@ verdict_of() {
      && printf '%s\n' "$out" | grep -q 'stamp_bad=0' \
      && printf '%s\n' "$out" | grep -q 'ldd_missing=0' \
      && ! printf '%s\n' "$out" | grep -q "$mark" \
-     && { [ -z "$smoke" ] || printf '%s\n' "$out" | grep -q 'smoke_rc=0'; }; then echo PASS; return; fi
+     && { [ -z "$smoke" ] || printf '%s\n' "$out" | grep -q 'smoke_rc=0'; }; then
+    # a PASS names the version that was installed; a stale index is BEHIND, not a pass
+    if [ -n "$expect" ]; then
+      local iv
+      iv=$(installed_of "$out")
+      [ -n "$iv" ] || { echo FAIL; return; }
+      python3 tools/hunt-obs.py --version-match "$iv" "$expect" >/dev/null 2>&1 || { echo BEHIND; return; }
+    fi
+    echo PASS; return
+  fi
   echo FAIL
+}
+
+installed_of() {
+  printf '%s\n' "$1" | sed -n 's/^installed_ver=//p' | head -1
 }
 
 flaked() {
@@ -166,16 +181,20 @@ one() {
   [ -n "$deb_name" ] || deb_name="$pkg"
   local tw='registry.opensuse.org/opensuse/tumbleweed:latest'
   local debt='debian:testing' debs='debian:sid'
-  local tw_out deb_out try
-  tw_out=$(tw_probe "$tw" "$dnf_name" "$smoke")
+  local tw_out deb_out try tw_exp deb_exp
+  read -r tw_exp deb_exp <<< "$(python3 tools/hunt-obs.py --recipe-version "$pkg" 2>/dev/null)"
+  tw_out=$(tw_probe "$tw" "$dnf_name" "$smoke" "$tw_exp")
+  [ -n "$tw_exp" ] || tw_out="$tw_out
+HARNESS_MISSING_RECIPE_VERSION"
   for try in 2 3; do
     flaked "$tw_out" || break
     sleep $((try * 5))
-    tw_out=$(tw_probe "$tw" "$dnf_name" "$smoke")
+    tw_out=$(tw_probe "$tw" "$dnf_name" "$smoke" "$tw_exp")
   done
   local tw_verdict
-  tw_verdict=$(verdict_of "$tw_out" RPM_V_FAIL "$smoke")
+  tw_verdict=$(verdict_of "$tw_out" RPM_V_FAIL "$smoke" "$tw_exp")
   printf '%s\n' "$tw_out" > "$OUTDIR/$pkg-tumbleweed.log"
+  printf 'expected_ver=%s\n' "$tw_exp" >> "$OUTDIR/$pkg-tumbleweed.log"
   if [ -z "$dsc" ]; then
     printf '| %s | tumbleweed | %s |\n' "$pkg" "$tw_verdict" >> "$OUT"
     echo "=== $pkg tumbleweed=$tw_verdict deb=n/a-no-dsc"
@@ -184,22 +203,25 @@ one() {
   for tgt_name in testing sid; do
     local img="$debt"; [ "$tgt_name" = sid ] && img="$debs"
     local repo="Debian_Testing"; [ "$tgt_name" = sid ] && repo="Debian_Unstable"
-    deb_out=$(deb_probe "$img" "$repo" "$deb_name" "$smoke")
+    deb_out=$(deb_probe "$img" "$repo" "$deb_name" "$smoke" "$deb_exp")
+    [ -n "$deb_exp" ] || deb_out="$deb_out
+HARNESS_MISSING_RECIPE_VERSION"
     for try in 2 3; do
       flaked "$deb_out" || break
       sleep $((try * 5))
-      deb_out=$(deb_probe "$img" "$repo" "$deb_name" "$smoke")
+      deb_out=$(deb_probe "$img" "$repo" "$deb_name" "$smoke" "$deb_exp")
     done
     local dv
-    dv=$(verdict_of "$deb_out" DPKG_V_FAIL "$smoke")
+    dv=$(verdict_of "$deb_out" DPKG_V_FAIL "$smoke" "$deb_exp")
     printf '%s\n' "$deb_out" > "$OUTDIR/$pkg-$tgt_name.log"
+    printf 'expected_ver=%s\n' "$deb_exp" >> "$OUTDIR/$pkg-$tgt_name.log"
     printf '| %s | %s | %s |\n' "$pkg" "$tgt_name" "$dv" >> "$OUT"
   done
   printf '| %s | tumbleweed | %s |\n' "$pkg" "$tw_verdict" >> "$OUT"
   echo "=== $pkg tumbleweed=$tw_verdict"
 }
 
-export -f one tw_probe deb_probe verdict_of flaked
+export -f one tw_probe deb_probe verdict_of installed_of flaked
 export OUT OUTDIR TMO
 n=0
 while IFS= read -r row; do
