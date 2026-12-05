@@ -89,58 +89,19 @@ def builds():
 
 
 def published():
-    local = specs()
-    deb_names = {}
-    for pkg in local:
-        for dsc in glob.glob(os.path.join(pkg, "*.dsc")):
-            txt = open(dsc, encoding="utf-8", errors="replace").read()
-            m = re.search(r"(?m)^Binary:\s*(\S+)", txt)
-            if m:
-                deb_names[pkg] = m.group(1)
-    found = {}
-    for target, url in TARGETS.items():
-        code, body = get(url)
-        if code != 200:
-            print(f"hunt: published-nvr - UNVERIFIED {target} HTTP {code}")
-            continue
-        if target == "Tumbleweed":
-            m = re.search(rb'href="([^"]*-primary\.xml\.gz)"', body)
-            if not m:
-                print("hunt: published-nvr - UNVERIFIED Tumbleweed primary.xml.gz link absent")
-                continue
-            primary_url = url.rsplit("/repodata/", 1)[0] + "/" + m.group(1).decode()
-            c2, raw = get(primary_url)
-            if c2 != 200:
-                print(f"hunt: published-nvr - UNVERIFIED Tumbleweed primary HTTP {c2}")
-                continue
-            text = gzip.decompress(raw).decode("utf-8", "replace")
-            names = re.findall(r"<name>([^<]+)</name>", text)
-        else:
-            text = gzip.decompress(body).decode("utf-8", "replace")
-            names = re.findall(r"(?m)^Package:\s*(\S+)", text)
-        found[target] = set(names)
-        print(f"hunt: published-nvr - {target} index HTTP 200, {len(names)} entries")
-    missing = []
-    for pkg in sorted(local):
-        d = os.path.join(pkg, "debian.rules")
-        dsc = glob.glob(os.path.join(pkg, "*.dsc"))
-        expects_deb = os.path.isfile(d) and bool(dsc)
-        for t, names in found.items():
-            check_name = deb_names.get(pkg, pkg) if t.startswith("Debian") else pkg
-            if check_name in names or not found:
-                continue
-            if t.startswith("Debian") and not expects_deb:
-                continue
-            missing.append(f"{check_name} missing from {t}")
-    if missing:
-        print("hunt: published-nvr - DEFECT " + "; ".join(missing))
-        return True
-    if not found:
-        print("hunt: published-nvr - UNVERIFIED no published index readable")
-    else:
-        print(f"hunt: published-nvr - all {len(local)} local package names present in each readable target")
-    return False
-
+    """Version-aware published check; hunt-obs owns the one implementation."""
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hunt-obs.py")
+    spec = importlib.util.spec_from_file_location("hunt_obs", path)
+    mod = importlib.util.module_from_spec(spec)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cwd = os.getcwd()
+    try:
+        spec.loader.exec_module(mod)
+        os.chdir(root)
+        return mod.FUNCS["published-nvr"]() == "defect"
+    finally:
+        os.chdir(cwd)
 
 def dsc_tar(text):
     m = re.search(r"(?m)^Debtransform-Tar:\s*(\S+)", text)
