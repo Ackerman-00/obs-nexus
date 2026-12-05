@@ -2,7 +2,7 @@
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
 # order is set by the per-run web check in tools/sweep-prompt.md, not by hand
 
-# tier 1 - independently scored leaders (re-checked 2026-12-04)
+# tier 1 - independently scored leaders (re-checked 2026-12-05)
 # Terminal-Bench 2.1 90.6% highest open-weight score, ArtificialWatch open-weight coding index 70.8 (#13 overall) - sources: https://ai-tldr.dev/models/best/open-source-agentic-coding/ and https://artificialwatch.com/coding, read 2026-12-04
 deepseek-v4.1-flash-free
 # SiliconReport coding average 16 at #28, below DeepSeek's 25 at #18 - sources: https://www.siliconreport.com/benchmarks/best-ai-for-coding and https://artificialwatch.com/coding, read 2026-12-04
@@ -27,7 +27,9 @@ big-pickle
 seaglass-alpha-free
 # vendor-only DeepSWE 66.4 (Subquadratic's own table, no independent run yet); long-context specialist - sources: https://felloai.com/subq-savant/ and https://subq.ai/introducing-subq-savant, read 2026-12-04
 subq-savant-1.4-free
+# stealth preview, intelligence and coding index not yet scored, 1.05M context; small-model role only - source: https://commandcode.ai/models/tinsel-alpha-free, read 2026-12-05
+tinsel-alpha-free
 
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free
 # retired: beam-free (2026-12-02, live catalog)
-# leader re-checked 2026-12-04: live catalog 109 ids, 10 free chat ids (jev-1.13 is a decision model, not chat; owner-vetoed), every ranked id resolves, DeepSeek V4.1 Flash leads on independent scores while SubQ Savant 1.4 has vendor-only numbers and the weakest independent standing
+# leader re-checked 2026-12-05: live catalog 110 ids, 11 free ids (jev-1.13 is a decision model, not chat; owner-vetoed), every ranked id resolves, DeepSeek V4.1 Flash leads on independent scores while SubQ Savant 1.4 and Tinsel Alpha have no independent coding run yet
