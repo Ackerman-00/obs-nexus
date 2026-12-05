@@ -2,7 +2,7 @@
 %global __requires_exclude_from ^/opt/OpenChamber/.*$
 %global __provides_exclude_from ^/opt/OpenChamber/.*$
 Name:           openchamber
-Version:        2.8.2
+Version:        2.9.0
 Release:        0
 Summary:        Agentic development environment boards for issues and pull requests
 License:        MIT
