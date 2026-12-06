@@ -2,8 +2,8 @@ Format: 3.0 (quilt)
 Source: omnirush-desktop
 Binary: omnirush-desktop
 Architecture: amd64
-Version: 4.0.8
+Version: 4.1.0
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), binutils, xz-utils, zstd
 DEBTRANSFORM-RELEASE: 2
-Debtransform-Tar: omnirush-desktop-4.0.8.tar.gz
+Debtransform-Tar: omnirush-desktop-4.1.0.tar.gz
