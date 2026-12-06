@@ -100,7 +100,27 @@ deb_probe() {
     done
     [ "$ok" = 1 ] || { echo HARNESS_OBS_INDEX_FAIL; tail -3 /tmp/u.log; exit 2; }
     apt-cache policy "'"$name"'" 2>/dev/null | grep -qE "Candidate: [0-9]" || { echo INDEX_MISSING "'"$name"'"; apt-cache policy "'"$name"'" 2>&1 | head -2; exit 3; }
-    DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 -o Acquire::Retries=2 install -y --no-install-recommends "'"$name"'" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "E:|unable to locate" /tmp/i.log | head -4; exit 1; }
+    if ! DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 -o Acquire::Retries=2 install -y --no-install-recommends "'"$name"'" >/tmp/i.log 2>&1; then
+      echo INSTALL_FAIL
+      grep -E "E:|unable to locate" /tmp/i.log | head -4
+      # a declared dep the distro archive itself cannot install is external, not our FAIL
+      apt-cache show "'"$name"'" 2>/dev/null | sed -n "s/^Depends: //p" | head -1 | tr "," "\n" > /tmp/deps.txt
+      while IFS= read -r grp; do
+        [ -n "$grp" ] || continue
+        alt_ok=0
+        for alt in $(printf "%s" "$grp" | tr "|" " "); do
+          alt=$(printf "%s" "$alt" | sed "s/(.*//; s/ //g")
+          [ -n "$alt" ] || continue
+          if apt-get -s install -y --no-install-recommends "$alt" >/tmp/sim.log 2>&1; then alt_ok=1; break; fi
+        done
+        if [ "$alt_ok" = 0 ]; then
+          echo "EXTERNAL_DEP $grp"
+          grep -E "^E:|conflicting assignments|none of the choices" /tmp/sim.log | head -3
+          break
+        fi
+      done < /tmp/deps.txt
+      exit 1
+    fi
     echo INSTALL_OK
     echo "installed_ver=$(dpkg-query -W "'"$name"'" 2>/dev/null | cut -f2 | sed "s/^[0-9]*://")"
     dpkg -V "'"$name"'" >/tmp/v.log 2>&1 || { echo DPKG_V_FAIL; head -4 /tmp/v.log; }
@@ -139,6 +159,7 @@ verdict_of() {
   local out="$1" mark="$2" smoke="$3" expect="${4:-}"
   if printf '%s\n' "$out" | grep -q '^INDEX_MISSING'; then echo FAIL; return; fi
   if printf '%s\n' "$out" | grep -q '^HARNESS_'; then echo HARNESS; return; fi
+  if printf '%s\n' "$out" | grep -q '^EXTERNAL_DEP '; then echo EXTERNAL; return; fi
   if ! printf '%s\n' "$out" | grep -qE 'INSTALL_OK|INSTALL_FAIL'; then echo HARNESS; return; fi
   if printf '%s\n' "$out" | grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file'; then echo HARNESS; return; fi
   if printf '%s\n' "$out" | grep -q INSTALL_OK \
