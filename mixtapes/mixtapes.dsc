@@ -2,7 +2,7 @@ Format: 3.0 (quilt)
 Source: mixtapes
 Binary: mixtapes
 Architecture: amd64
-Version: 2026.10.31.2+git20261129185953.a123fd8
+Version: 2026.12.06.0+git20261206142259.9db3835
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), cargo, rustc, cmake, make, pkg-config, gcc, g++,
  libglib2.0-dev, libgtk-4-dev (>= 4.18), libadwaita-1-dev (>= 1.8),
@@ -11,4 +11,4 @@ Build-Depends: debhelper-compat (= 13), cargo, rustc, cmake, make, pkg-config, g
  libsqlite3-dev (>= 3.34.1), libssl-dev, libgdk-pixbuf-2.0-dev,
  libpango1.0-dev, libgraphene-1.0-dev, desktop-file-utils
 DEBTRANSFORM-RELEASE: 1
-Debtransform-Tar: mixtapes-a123fd8.tar.gz
+Debtransform-Tar: mixtapes-9db3835.tar.gz

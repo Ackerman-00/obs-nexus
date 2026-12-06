@@ -2,7 +2,7 @@ Format: 3.0 (quilt)
 Source: noctalia-greeter
 Binary: noctalia-greeter
 Architecture: amd64
-Version: 1.7.2+git20261206055910.25b4695
+Version: 1.7.2+git20261206100134.1938e49
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, pkg-config,
  libstb-dev, libinput-dev, libwlroots-0.20-dev,
@@ -15,4 +15,4 @@ Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, pkg-config,
  libxcb-xfixes0-dev, libgles-dev, libegl-dev, libglib2.0-dev,
  libpango1.0-dev
 DEBTRANSFORM-RELEASE: 1
-Debtransform-Tar: noctalia-greeter-25b4695.tar.gz
+Debtransform-Tar: noctalia-greeter-1938e49.tar.gz

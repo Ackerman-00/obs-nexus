@@ -1,3 +1,9 @@
+mixtapes (2026.12.06.0+git20261206142259.9db3835-1) unstable; urgency=medium
+
+  * New upstream snapshot 9db3835.
+
+ -- Ackerman-00 <noreply@example.com>  Sun, 06 Dec 2026 16:00:34 +0000
+
 mixtapes (2026.10.31.2+git20261129185953.a123fd8-1) unstable; urgency=medium
 
   * New upstream snapshot a123fd8.

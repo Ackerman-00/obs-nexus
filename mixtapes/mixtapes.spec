@@ -1,7 +1,7 @@
-%global commit          a123fd838b0af45f03abc8ee69e96b9578f9e0cf
-%global shortcommit     a123fd8
-%global gitdate         20261129185953
-%global base_version    2026.10.31.2
+%global commit          9db3835dc4c0e0989cb82253b3ea075c4688771e
+%global shortcommit     9db3835
+%global gitdate         20261206142259
+%global base_version    2026.12.06.0
 %global v8_archive      librusty_v8_release_x86_64-unknown-linux-gnu.a.gz
 # sha256: a6476cb94e9b0247081c465424eb793d77732b8db80848132d78cbb50f34b75d
 Name:           mixtapes
