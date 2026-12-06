@@ -44,10 +44,21 @@ expect_ver() { # expanded spec VERSION, epoch stripped
   rpmspec -q --qf '%{VERSION}\n' "$1" 2>/dev/null | head -1 | sed -E 's/^[0-9]+://'
 }
 
-repo_state() { # result-level build state for this package's repo
+state_in_xml() { # repo -> this package's own status code (_result XML on stdin)
+  python3 -c 'import sys,xml.etree.ElementTree as ET
+repo=sys.argv[1]
+root=ET.parse(sys.stdin).getroot()
+for res in root.findall("result"):
+    if res.get("repository") != repo:
+        continue
+    for st in res.findall("status"):
+        print(st.get("code","")); raise SystemExit
+print("")' "$1"
+}
+
+repo_state() {
   api "https://api.opensuse.org/build/home:ackerman/_result?view=status&package=$pkg" \
-    | tr '\n' ' ' | grep -oE "repository=\"$1\" arch=\"x86_64\" code=\"[^\"]*\"" \
-    | head -1 | sed 's/.*code="//; s/"$//'
+    | state_in_xml "$1"
 }
 
 get_artifact() { # repo pattern - a build can flip its binary list mid-run, so re-list per retry
@@ -143,6 +154,12 @@ if [ "$SELFTEST" = 1 ]; then
   artifact_ok "$tmp/a" || { echo "FAIL: real artifact rejected"; fails=1; }
   artifact_ok "$tmp/b" && { echo "FAIL: OBS error body accepted as artifact"; fails=1; }
   rm -rf "$tmp"
+  # repo-level code=building must not mask this package's own succeeded status
+  xml='<resultlist><result repository="Debian_Unstable" arch="x86_64" code="building"><status package="p" code="succeeded"/></result><result repository="Debian_Testing" arch="x86_64" code="published"><status package="p" code="failed"/></result></resultlist>'
+  got=$(printf '%s' "$xml" | state_in_xml Debian_Unstable)
+  [ "$got" = succeeded ] || { echo "FAIL: repo_state read result-level code ($got)"; fails=1; }
+  got=$(printf '%s' "$xml" | state_in_xml Debian_Testing)
+  [ "$got" = failed ] || { echo "FAIL: repo_state missed the package status ($got)"; fails=1; }
   echo "fresh-verify selftest: $([ "$fails" = 0 ] && echo PASS || echo FAIL)"
   exit "$fails"
 fi

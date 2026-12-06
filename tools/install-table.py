@@ -27,7 +27,7 @@ def parse_rows(text):
         pkg, target, verdict = cells
         if pkg == "package" or target not in TARGETS:
             continue
-        if verdict not in ("PASS", "FAIL", "HARNESS"):
+        if verdict not in ("PASS", "FAIL", "HARNESS", "EXTERNAL"):
             continue
         rows.setdefault(pkg, {})[target] = verdict
     return rows
@@ -51,6 +51,8 @@ def status_of(verdicts, facts, has_dsc=True):
     vals = list(verdicts.values())
     if "FAIL" in vals:
         return "broken-(install)"
+    if "EXTERNAL" in vals:
+        return "external-(distro-dep)"
     if "HARNESS" in vals:
         return "harness-flake-not-a-package-verdict"
     if facts.get("smoke_rc", 0) != 0:
@@ -67,7 +69,7 @@ def status_of(verdicts, facts, has_dsc=True):
 def table(rows, logdir):
     out = ["| package | OBS build | zypper install test (TW) | deb install test (Testing) | deb install test (Sid) | smoke test | status |",
            "| --- | --- | --- | --- | --- | --- | --- |"]
-    counts = {"PASS": 0, "FAIL": 0, "HARNESS": 0}
+    counts = {"PASS": 0, "FAIL": 0, "HARNESS": 0, "EXTERNAL": 0}
     for pkg in sorted(rows):
         v = rows[pkg]
         for val in v.values():
@@ -102,6 +104,20 @@ def selftest():
         print("FAIL: HARNESS not surfaced"); ok = False
     if "not-run" not in t2[-1]:
         print("FAIL: missing target not marked"); ok = False
+    rows3 = parse_rows("| gamma | tumbleweed | PASS |\n| gamma | testing | PASS |\n| gamma | sid | EXTERNAL |\n")
+    with tempfile.TemporaryDirectory() as gtmp:
+        os.makedirs(os.path.join(gtmp, "gamma"), exist_ok=True)
+        open(os.path.join(gtmp, "gamma", "gamma.dsc"), "w").close()
+        cwd = os.getcwd()
+        os.chdir(gtmp)
+        try:
+            t3, c3 = table(rows3, gtmp)
+        finally:
+            os.chdir(cwd)
+    if "| EXTERNAL |" not in t3[-1] or "external-(distro-dep)" not in t3[-1] or c3["EXTERNAL"] != 1:
+        print("FAIL: EXTERNAL cell not surfaced"); ok = False
+    if status_of({"sid": "EXTERNAL"}, {}) == status_of({"sid": "FAIL"}, {}):
+        print("FAIL: EXTERNAL and FAIL collapse to one status"); ok = False
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "table.md")
         write_table(path, rows, tmp)
@@ -183,8 +199,8 @@ def main():
         splice_relay(args.relay, rows, args.logs)
     lines, counts = table(rows, args.logs)
     print("\n".join(lines))
-    print("install-table: %d packages, %d PASS, %d FAIL, %d HARNESS"
-          % (len(rows), counts["PASS"], counts["FAIL"], counts["HARNESS"]))
+    print("install-table: %d packages, %d PASS, %d FAIL, %d HARNESS, %d EXTERNAL"
+          % (len(rows), counts["PASS"], counts["FAIL"], counts["HARNESS"], counts["EXTERNAL"]))
     return 1 if counts["FAIL"] else 0
 
 

@@ -293,20 +293,24 @@ not ship as a PROBE-BUG rather than a package failure.
   command, one relay-ready `hunt:` line each, `UNVERIFIED` with the reason when
   a source is unreachable; `--selftest` runs offline.
 - `bash tools/install-sweep.sh tools/probes.txt` - install + rpm -V/dpkg -V +
-  ldd on all three targets; writes relay-ready PASS/FAIL rows.
+  ldd on all three targets; writes relay-ready PASS/FAIL/EXTERNAL rows. EXTERNAL
+  is emitted only when a declared dependency cannot be installed from the
+  distro archive itself (`apt-get -s install <dep>` fails), so a distro
+  transition is never recorded as our package's failure.
 - `bash tools/fresh-verify.sh <pkg> [...]` - installs the exact OBS-built NVR
   (API artifact, not the published index head) in fresh Tumbleweed/testing/sid
-  containers and asserts the installed version, rpm -V/dpkg -V, update markers,
-  install-stamp, ldd and the probe smoke command. Use it for a package bumped
-  after the publisher's last index sync.
+  containers and asserts the installed version equals the spec Version (STALE
+  otherwise), the package's own build state (not the repo aggregate), rpm -V/dpkg
+  -V, update markers, install-stamp, ldd and the probe smoke command. Use it for a
+  package bumped after the publisher's last index sync.
 - `bash tools/pikaos-compat.sh <list> [--repo=...] [--artifact-dir=DIR]` - install
   our DEBs on the PikaOS rebuilt stack (native image, sid fallback); one
   `| pkg | pikaos | verdict | detail |` row each, EXTERNAL when the harness or
   the stack index is unreachable.
 - `python3 tools/install-table.py` - merges the sweep rows into the relay
-  install-test table with the per-target cells and the probe facts; a FAIL or
-  HARNESS verdict can never be dropped by hand-transcription; `--selftest`
-  proves the FAIL/HARNESS propagation.
+  install-test table with the per-target cells and the probe facts; a FAIL,
+  HARNESS or EXTERNAL verdict can never be dropped by hand-transcription;
+  `--selftest` proves the FAIL/HARNESS/EXTERNAL propagation.
 - `bash tools/desktop-audit.sh <pkg> [tumbleweed|testing|sid]` - Icon/Exec
   resolution for shipped .desktop files.
 - `bash tools/obs-drift.sh` - spec in git vs spec OBS built (needs OBS creds).
