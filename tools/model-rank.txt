@@ -32,4 +32,4 @@ tinsel-alpha-free
 
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free
 # retired: beam-free (2026-12-02, live catalog)
-# leader re-checked 2026-12-05: live catalog 110 ids, 11 free ids (jev-1.13 is a decision model, not chat; owner-vetoed), every ranked id resolves, DeepSeek V4.1 Flash leads on independent scores while SubQ Savant 1.4 and Tinsel Alpha have no independent coding run yet
+# leader re-checked 2026-12-06: live catalog 110 ids, 11 free ids, every ranked id resolves, only jev-1.13-free is unranked (owner veto), DeepSeek V4.1 Flash still leads on independent scores while SubQ Savant 1.4 and Tinsel Alpha have no independent coding run yet
