@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 06 22:10:00 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- Package the upstream umbriel-global-shortcuts-editor binary (bindir), which
+  the Tumbleweed build failed on as an unpackaged file.
+- version 0.1.0+git20261206144525.62bb045-1
+
+-------------------------------------------------------------------
 Sun Dec 06 16:05:14 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.1.0+git20261206144525.62bb045-0
