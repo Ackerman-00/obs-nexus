@@ -29,12 +29,25 @@ artifact_ok() { # file - reject an OBS error body saved as an artifact
 verdict_of() { # container output
   case "$1" in
     *INSTALL_OK*)
+      local inst
+      inst="$(printf '%s' "$1" | sed -n 's/^installed_ver=//p' | head -1)"
+      if [ -n "${EXPECT_VER:-}" ] && [ -n "$inst" ] && [ "$inst" != "$EXPECT_VER" ]; then echo STALE; return; fi
       case "$1" in
         *markers=[1-9]*|*stamp_bad=[1-9]*|*ldd_missing=[1-9]*|*smoke_rc=[1-9]*|*RPM_V_FAIL*|*DPKG_V_FAIL*) echo FAIL;;
         *) echo PASS;;
       esac;;
     *) echo HARNESS;;
   esac
+}
+
+expect_ver() { # expanded spec VERSION, epoch stripped
+  rpmspec -q --qf '%{VERSION}\n' "$1" 2>/dev/null | head -1 | sed -E 's/^[0-9]+://'
+}
+
+repo_state() { # result-level build state for this package's repo
+  api "https://api.opensuse.org/build/home:ackerman/_result?view=status&package=$pkg" \
+    | tr '\n' ' ' | grep -oE "repository=\"$1\" arch=\"x86_64\" code=\"[^\"]*\"" \
+    | head -1 | sed 's/.*code="//; s/"$//'
 }
 
 get_artifact() { # repo pattern - a build can flip its binary list mid-run, so re-list per retry
@@ -74,7 +87,7 @@ rpm_script() {
     zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || true
     zypper --non-interactive install --no-recommends "/art/$ART_FILE" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "Problem|nothing provides|not found|Error" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
-    rpm -q --qf "%{VERSION}-%{RELEASE}\n" "$PKG" 2>/dev/null || echo NO_RPM
+    echo "installed_ver=$(rpm -q --qf "%{VERSION}" "$PKG" 2>/dev/null || echo NO_RPM)"
     rpm -V "$PKG" >/tmp/v.log 2>&1 || { echo RPM_V_FAIL; head -4 /tmp/v.log; }
     listing() { rpm -ql "$PKG" 2>/dev/null; }
 EOS
@@ -95,7 +108,7 @@ deb_script() {
     [ "$ok" = 1 ] || { echo OBS_INDEX_FAIL; tail -3 /tmp/u.log; exit 2; }
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "/art/$ART_FILE" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "E:|Depends|not installable" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
-    dpkg-query -W -f='${Version}\n' "$PKG" 2>/dev/null || echo NO_DEB
+    echo "installed_ver=$(dpkg-query -W -f='${Version}' "$PKG" 2>/dev/null | sed -E 's/^[0-9]+://; s/-[^-]*$//' || echo NO_DEB)"
     dpkg -V "$PKG" >/tmp/v.log 2>&1 || { echo DPKG_V_FAIL; head -4 /tmp/v.log; }
     listing() { dpkg -L "$PKG" 2>/dev/null; }
 EOS
@@ -113,6 +126,10 @@ if [ "$SELFTEST" = 1 ]; then
   check() { local got; got=$(verdict_of "$2"); [ "$got" = "$1" ] || { echo "FAIL: expected $1 got $got"; fails=1; }; }
   check PASS "$(printf 'INSTALL_OK\n2026.12.2-3.1\nmarkers=0\nstamp_bad=0\nldd_missing=0\nsmoke_rc=0\n')"
   check PASS "$(printf 'INSTALL_OK\nmarkers=0\nstamp_bad=0\nldd_missing=0\n')"
+  EXPECT_VER=2026.12.2
+  check PASS "$(printf 'INSTALL_OK\ninstalled_ver=2026.12.2\nmarkers=0\nstamp_bad=0\nldd_missing=0\n')"
+  check STALE "$(printf 'INSTALL_OK\ninstalled_ver=2026.12.1\nmarkers=0\nstamp_bad=0\nldd_missing=0\n')"
+  EXPECT_VER=
   check FAIL "$(printf 'INSTALL_OK\nmarkers=1\nstamp_bad=0\nldd_missing=0\nsmoke_rc=0\n')"
   check FAIL "$(printf 'INSTALL_OK\nmarkers=0\nstamp_bad=2\nldd_missing=0\n')"
   check FAIL "$(printf 'INSTALL_OK\nmarkers=0\nstamp_bad=0\nldd_missing=3\n')"
@@ -135,10 +152,21 @@ run_pkg() {
   row="$(grep -E "^$pkg\|" tools/probes.txt)"
   [ -n "$row" ] || { echo "| $pkg | - | - | - | - | UNKNOWN-PACKAGE |"; return; }
   smoke="$(printf '%s' "$row" | cut -d'|' -f4)"
+  EXPECT_VER="$(expect_ver "$pkg/$pkg.spec")"
   ART="$OUT/$pkg"; mkdir -p "$ART"
   : > "$ART/rows.txt"
 
-  if get_artifact openSUSE_Tumbleweed '\.(x86_64|noarch)\.rpm$'; then
+  if [ -z "$EXPECT_VER" ]; then
+    for tgt in tumbleweed testing sid; do echo "| $pkg | $tgt | HARNESS |" >> "$ART/rows.txt"; done
+    echo "$pkg -> HARNESS (cannot expand spec Version; refusing to verify an unknown artifact)"
+    return
+  fi
+
+  st="$(repo_state openSUSE_Tumbleweed)"
+  if [ "$st" = building ] || [ "$st" = failed ] || [ "$st" = broken ] || [ "$st" = unresolvable ]; then
+    echo "| $pkg | tumbleweed | HARNESS |" >> "$ART/rows.txt"
+    echo "TW $pkg -> HARNESS build=$st (no fresh artifact yet)"
+  elif get_artifact openSUSE_Tumbleweed '\.(x86_64|noarch)\.rpm$'; then
     out=$(ART_FILE="$ART_FILE" PKG_NAME="$pkg" REPO="" run_container registry.opensuse.org/opensuse/tumbleweed:latest "$(rpm_script)")
     printf '%s\n' "$out" > "$ART/tw.log"
     cp "$ART/tw.log" "$OUT/$pkg-tumbleweed.log"
@@ -152,6 +180,12 @@ run_pkg() {
   for tgt in testing sid; do
     repo=Debian_Testing; pat='_(amd64|all)\.deb$'; img=debian:testing
     [ "$tgt" = sid ] && { repo=Debian_Unstable; img=debian:sid; }
+    st="$(repo_state "$repo")"
+    if [ "$st" = building ] || [ "$st" = failed ] || [ "$st" = broken ] || [ "$st" = unresolvable ]; then
+      echo "| $pkg | $tgt | HARNESS |" >> "$ART/rows.txt"
+      echo "$tgt $pkg -> HARNESS build=$st (no fresh artifact yet)"
+      continue
+    fi
     if ! get_artifact "$repo" "$pat"; then
       echo "| $pkg | $tgt | HARNESS |" >> "$ART/rows.txt"
       echo "$tgt $pkg -> HARNESS-DL (no valid artifact listed after 4 tries)"
