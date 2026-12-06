@@ -7,18 +7,42 @@ cd "$REPO_ROOT" || exit 1
 : "${OBS_PASS:?OBS_PASS unset}"
 API=https://api.opensuse.org/source/home:ackerman
 fail=0
+PLAN="${OBS_SYNC_PLAN:-0}"
 for pkg in "$@"; do
   echo "=== SYNC $pkg ==="
   [ -d "$pkg" ] || { echo "  no such dir"; fail=1; continue; }
   remote=$(curl -s -u "$OBS_USER:$OBS_PASS" "$API/$pkg" | grep -oE '<entry name="[^"]+"' | sed 's/.*name="//;s/"$//' | grep -v '^_')
+  referenced=$(python3 tools/recipe-artifacts.py "$pkg" | tr "\n" " ")
+  export REFERENCED_ARTIFACTS="$referenced"
+  uploaded=""
   for f in "$pkg"/*; do
     [ -f "$f" ] || continue
     bn=$(basename "$f")
     [ "$bn" = "update.sh" ] && continue
+    case "$bn" in
+      *.tar.gz|*.tar.xz|*.tar.bz2|*.tar.zst|*.tgz|*.AppImage|*.appimage|*.deb|*.rpm|*.zip)
+        case " $referenced " in
+          *" $bn "*) ;;
+          *) echo "  SKIP unreferenced $bn"; continue ;;
+        esac
+      ;;
+    esac
+    uploaded="$uploaded $bn"
+    if [ "$PLAN" = 1 ]; then echo "  PLAN PUT $bn"; continue; fi
     code=$(curl -s -o /dev/null -w '%{http_code}' -u "$OBS_USER:$OBS_PASS" -T "$f" "$API/$pkg/$bn")
     echo "  PUT $bn -> HTTP $code"
     [ "$code" = "200" ] || fail=1
   done
+  if [ "$PLAN" = 1 ]; then
+    echo "  PLAN receipt $(echo $uploaded | wc -w) files"
+    continue
+  fi
+  if [ -n "${uploaded// /}" ]; then
+    receipt=$(python3 tools/obs-receipt.py --only "$uploaded" "$pkg")
+    rc=$?
+    echo "$receipt" | sed 's/^/  /'
+    [ "$rc" = 0 ] || fail=1
+  fi
   # debtransform orig tarball: gitignored, must exist on OBS for the DEB targets
   for dsc in "$pkg"/*.dsc; do
     [ -f "$dsc" ] || continue
@@ -35,38 +59,10 @@ for pkg in "$@"; do
   # superseded source artifacts: unreferenced remote name whose stem a kept artifact owns
   export REMOTE_ARTIFACTS="$remote"
   verdicts=$(python3 - "$pkg" <<'PY'
-import glob, os, re, sys
+import os, re, sys
 pkg = sys.argv[1]
 ART = ('.tar.gz', '.tar.xz', '.tar.bz2', '.tar.zst', '.tgz', '.appimage', '.deb', '.rpm', '.zip')
-keep = set()
-for f in glob.glob(pkg + '/*'):
-    if os.path.isfile(f) and f.lower().endswith(ART):
-        keep.add(os.path.basename(f))
-for d in glob.glob(pkg + '/*.dsc'):
-    m = re.search(r'^Debtransform-Tar:\s*(\S+)', open(d, errors='replace').read(), re.M)
-    if m:
-        keep.add(m.group(1))
-for s in glob.glob(pkg + '/*.spec'):
-    t = open(s, errors='replace').read()
-    mac = {}
-    for m in re.finditer(r'^%(?:global|define)\s+(\w+)\s+(\S+)', t, re.M):
-        mac.setdefault(m.group(1), m.group(2))
-    for key, pat in (('name', r'^Name:\s*(\S+)'), ('version', r'^Version:\s*(\S+)')):
-        m = re.search(pat, t, re.M)
-        if m:
-            mac.setdefault(key, m.group(1))
-    for m in re.finditer(r'^Source\d+:\s*(\S+)', t, re.M):
-        cur = os.path.basename(m.group(1).split('?')[0])
-        for _ in range(4):
-            new = re.sub(r'%\{(\w+)\}', lambda mm: mac.get(mm.group(1), mm.group(0)), cur)
-            if new == cur:
-                break
-            cur = new
-        if '%' not in cur and cur.lower().endswith(ART):
-            keep.add(cur)
-for sv in glob.glob(pkg + '/_service'):
-    for m in re.finditer(r'<param\s+name="filename">\s*([^<]+?)\s*</param>', open(sv).read()):
-        keep.add(m.group(1))
+keep = set(os.environ.get('REFERENCED_ARTIFACTS', '').split())
 def stem(n):
     for e in ART:
         if n.lower().endswith(e):
