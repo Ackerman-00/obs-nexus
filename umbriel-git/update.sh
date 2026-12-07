@@ -45,11 +45,8 @@ else
     echo "New commit: ${CURRENT_COMMIT:0:7} -> $SHORT_COMMIT"
 fi
 
-TARBALL="umbriel-%{base_version}+git%{gitdate}.%{shortcommit}.tar.gz"
-
 if [ "$CURRENT_COMMIT" != "$LATEST_COMMIT" ] || ! [ -f "umbriel-$SHORT_COMMIT.tar.gz" ]; then
     echo "Downloading source tarball ($SHORT_COMMIT)..."
-    rm -f umbriel-*.tar.gz
     rm -f umbriel-*.tar.gz
     curl -fsSL --retry 3 --connect-timeout 30 "https://github.com/$GITHUB_REPO/archive/$LATEST_COMMIT.tar.gz" -o "umbriel-$SHORT_COMMIT.tar.gz" \
         || { echo "❌ Download failed; spec left untouched."; exit 1; }
