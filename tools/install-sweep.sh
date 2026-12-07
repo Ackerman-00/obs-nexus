@@ -9,7 +9,30 @@ OUTDIR="${TD_OUTDIR:-/tmp/opencode/install-sweep}"
 mkdir -p "$OUTDIR"
 OUT="$OUTDIR/rows.txt"
 TMO="${TD_TIMEOUT:-900}"
-: > "$OUT"
+# a second concurrent sweep must not wipe the first sweep's verified rows
+RUNROWS="$OUTDIR/.rows.$$"
+: > "$RUNROWS"
+merge_rows() {
+  python3 - "$OUT" "$RUNROWS" <<'PY'
+import sys
+final, new = sys.argv[1], sys.argv[2]
+rows = {}
+for path in (final, new):
+    try:
+        for ln in open(path, encoding="utf-8", errors="replace"):
+            c = [x.strip() for x in ln.strip().strip("|").split("|")]
+            if len(c) >= 3:
+                rows[(c[0], c[1])] = c[2]
+    except OSError:
+        pass
+with open(final, "w", encoding="utf-8") as fh:
+    for (pkg, tgt), v in rows.items():
+        fh.write(f"| {pkg} | {tgt} | {v} |\n")
+PY
+  rm -f "$RUNROWS"
+}
+trap merge_rows EXIT
+OUT="$RUNROWS"
 
 tw_probe() {
   local img="$1" name="$2" smoke="$3" expect="$4"
@@ -253,5 +276,5 @@ while IFS= read -r row; do
   if [ $((n % JOBS)) -eq 0 ]; then wait; fi
 done < "$LIST"
 wait
-echo "rows: $OUT"
-cat "$OUT"
+echo "rows: $OUTDIR/rows.txt"
+cat "$OUTDIR/rows.txt"
