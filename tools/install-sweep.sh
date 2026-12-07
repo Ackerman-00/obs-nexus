@@ -7,13 +7,13 @@ JOBS="${2:-4}"
 [ -f "$LIST" ] || { echo "usage: $0 <listfile> [jobs]" >&2; exit 2; }
 OUTDIR="${TD_OUTDIR:-/tmp/opencode/install-sweep}"
 mkdir -p "$OUTDIR"
-OUT="$OUTDIR/rows.txt"
+FINAL="$OUTDIR/rows.txt"
 TMO="${TD_TIMEOUT:-900}"
 # a second concurrent sweep must not wipe the first sweep's verified rows
 RUNROWS="$OUTDIR/.rows.$$"
 : > "$RUNROWS"
 merge_rows() {
-  python3 - "$OUT" "$RUNROWS" <<'PY'
+  python3 - "$FINAL" "$RUNROWS" <<'PY'
 import sys
 final, new = sys.argv[1], sys.argv[2]
 rows = {}
@@ -276,5 +276,6 @@ while IFS= read -r row; do
   if [ $((n % JOBS)) -eq 0 ]; then wait; fi
 done < "$LIST"
 wait
-echo "rows: $OUTDIR/rows.txt"
-cat "$OUTDIR/rows.txt"
+merge_rows
+echo "rows: $FINAL"
+cat "$FINAL"
