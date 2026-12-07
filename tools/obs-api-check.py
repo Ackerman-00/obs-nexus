@@ -266,6 +266,180 @@ def upstream_versions():
     return False
 
 
+MONTHS = {m: i for i, m in enumerate(
+    ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def sh_vars(text):
+    """Updater assignments expanded in order; a feed URL is often built from vars."""
+    out = {}
+    for m in re.finditer(r"(?m)^([A-Z][A-Z0-9_]*)=\"([^\"]*)\"", text):
+        v = m.group(2)
+        for _ in range(3):
+            nv = re.sub(r"\$\{(\w+)\}|\$(\w+)", lambda mm: out.get(mm.group(1) or mm.group(2), ""), v)
+            if nv == v:
+                break
+            v = nv
+        out[m.group(1)] = v
+    return out
+
+
+def updater_feed(text):
+    """The feed the updater actually reads; the spec URL is not always that feed."""
+    v = sh_vars(text)
+    repo = re.search(r"(?m)^\w*REPO\w*=\"([\w.-]+/[\w.-]+)\"", text)
+    if repo:
+        return "github", v.get(repo.group(1), repo.group(1))
+    for name in ("FEED", "MANIFEST", "MANIFEST_URL", "API_URL", "UPSTREAM_URL", "APPIMAGE_URL"):
+        val = v.get(name, "")
+        if val.startswith("https://"):
+            return ("manifest" if re.search(r"\.(?:ya?ml|json)$", val) else "url"), val
+    return None
+
+
+def version_token(text):
+    """Version in a served filename; arch and platform words are not versions."""
+    t = re.sub(r"(?i)(x86[_-]64|aarch64|amd64|arm64|linux|darwin|windows|universal|noarch)", " ", text)
+    cands = re.findall(r"\d+(?:\.\d+)+", t)
+    return cands[-1] if cands else ""
+
+
+def manifest_version(text):
+    m = re.search(r"(?m)^version:\s*[\"']?([0-9][0-9A-Za-z._+-]*)", text)
+    if m:
+        return m.group(1)
+    try:
+        d = json.loads(text)
+    except Exception:
+        return ""
+    return str(d.get("version", "")) if isinstance(d, dict) else ""
+
+
+def day_of(text):
+    pats = (
+        (r"(?i)\b(\d{1,2})[\s-]([A-Z][a-z]{2})[a-z]*[\s-](\d{4})\b", "dmy"),
+        (r"(?i)\b([A-Z][a-z]{2})[a-z]*\s+(\d{1,2})\s+\d{1,2}:\d{2}:\d{2}\s+\S+\s+(\d{4})\b", "mdy"),
+        (r"(?i)\b([A-Z][a-z]{2})[a-z]*\s+(\d{1,2})[,\s]+(\d{4})\b", "mdy"),
+    )
+    for pat, order in pats:
+        for m in re.finditer(pat, text):
+            if order == "dmy":
+                mon = MONTHS.get(m.group(2).title(), 0)
+                if mon:
+                    return (int(m.group(3)), mon, int(m.group(1)))
+            else:
+                mon = MONTHS.get(m.group(1).title(), 0)
+                if mon:
+                    return (int(m.group(3)), mon, int(m.group(2)))
+    return (0, 0, 0)
+
+
+def packaged_day(changes_path):
+    try:
+        head = open(changes_path, encoding="utf-8", errors="replace").read().splitlines()[:6]
+    except OSError:
+        return (0, 0, 0)
+    for line in head:
+        d = day_of(line)
+        if d != (0, 0, 0):
+            return d
+    return (0, 0, 0)
+
+
+def feed_headers(url):
+    try:
+        r = subprocess.run(["curl", "-sS", "-L", "-I", "--max-time", "45", "-A", UA, url],
+                           capture_output=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        return 0, ""
+    if r.returncode != 0:
+        return 0, r.stderr.decode("utf-8", "replace")
+    text = r.stdout.decode("utf-8", "replace")
+    codes = re.findall(r"(?m)^HTTP/\S+\s+(\d{3})", text)
+    return (int(codes[-1]) if codes else 0), text
+
+
+def feeds():
+    """Vendor feeds the GitHub ref check cannot see: the spec URL is not github.com."""
+    bad = []
+    notes = []
+    unver = []
+    checked = 0
+    for sp in sorted(glob.glob("*/*.spec")):
+        d = os.path.dirname(sp)
+        txt = open(sp, encoding="utf-8", errors="replace").read()
+        url = re.search(r"(?m)^URL:\s*(\S+)", txt)
+        if url and "github.com" in url.group(1):
+            continue
+        up = os.path.join(d, "update.sh")
+        if not os.path.isfile(up):
+            unver.append(d + " no updater")
+            continue
+        feed = updater_feed(open(up, encoding="utf-8", errors="replace").read())
+        if not feed:
+            unver.append(d + " no updater feed")
+            continue
+        kind, src = feed
+        sv = spec_version(txt)
+        if kind == "github":
+            code, body = get(f"https://api.github.com/repos/{src}/releases/latest")
+            if code != 200:
+                unver.append(f"{d} GitHub releases HTTP {code}")
+                time.sleep(1)
+                continue
+            try:
+                tag = json.loads(body).get("tag_name", "").lstrip("v")
+            except Exception:
+                tag = ""
+            if not tag:
+                unver.append(f"{d} GitHub release without a tag")
+                time.sleep(1)
+                continue
+            checked += 1
+            if spec_behind(tag, txt):
+                bad.append(f"{d} spec lacks newest upstream {tag}")
+            time.sleep(1)
+            continue
+        if kind == "manifest":
+            code, body = get(src)
+            if code != 200:
+                unver.append(f"{d} manifest HTTP {code} {src}")
+                continue
+            mv = manifest_version(body.decode("utf-8", "replace"))
+            if not mv:
+                unver.append(f"{d} manifest carries no version {src}")
+                continue
+            checked += 1
+            if sv and vcmp(mv, sv) > 0:
+                bad.append(f"{d} feed serves {mv}, spec has {sv}")
+            continue
+        code, hdrs = feed_headers(src)
+        if code != 200:
+            unver.append(f"{d} feed HTTP {code} {src}")
+            continue
+        checked += 1
+        disp = re.search(r"(?i)content-disposition:.*?filename=\"?([^\";\r\n]+)", hdrs)
+        vt = version_token(disp.group(1)) if disp else ""
+        if sv and vt and vcmp(vt, sv) > 0:
+            bad.append(f"{d} feed serves {vt}, spec has {sv}")
+            continue
+        if sv and not vt:
+            lm = re.search(r"(?im)^last-modified:\s*(.+)$", hdrs)
+            pday = packaged_day(os.path.join(d, os.path.basename(d) + ".changes"))
+            if lm and pday != (0, 0, 0) and day_of(lm.group(1)) > pday:
+                notes.append(f"{d} Last-Modified {lm.group(1).strip()} is newer than the packaged date; confirm with update.sh")
+    if bad:
+        print("hunt: feeds - DEFECT " + "; ".join(bad))
+    if notes:
+        print("hunt: feeds - UNVERIFIED " + "; ".join(notes))
+    if unver:
+        print("hunt: feeds - UNVERIFIED " + "; ".join(unver))
+    if bad:
+        return True
+    print(f"hunt: feeds - {checked} vendor feeds checked against the spec version")
+    return False
+
+
 def vcmp(a, b):
     """Numeric dotted compare; non-numeric suffixes sort below the bare version."""
     def parts(v):
@@ -580,6 +754,25 @@ def selftest():
          ("1.4.0-96.3", "published"), "published NVR is the advisory basis"),
         (cve_version("ghostty", {"ghostty": ("1.4.0", "0")}, {}),
          ("1.4.0", "spec"), "spec version is the fallback basis"),
+        (version_token("Fluxer-2026.1206.41017-linux-x86_64.rpm"), "2026.1206.41017",
+         "vendor filename version, arch tokens ignored"),
+        (version_token("Freebuff-0.0.209-linux-amd64.deb"), "0.0.209", "deb filename version"),
+        (version_token("HyperFrames-amd64.deb"), "", "arch-only filename carries no version"),
+        (manifest_version('{"version": "0.0.51", "notes": "x"}'), "0.0.51", "json manifest version"),
+        (manifest_version("version: 0.6.4\nfiles:\n  - url: x\n"), "0.6.4", "yaml manifest version"),
+        (manifest_version("provider: generic\n"), "", "manifest without a version"),
+        (day_of("Fri Dec 04 21:42:59 UTC 2026"), (2026, 12, 4), "changelog date"),
+        (day_of("Thu, 03 Dec 2026 21:23:02 GMT"), (2026, 12, 3), "last-modified date"),
+        (day_of("no date here"), (0, 0, 0), "unparsable date is not a day"),
+        (sh_vars('B="https://x.test"\nF="$B/latest-linux.yml"\n'),
+         {"B": "https://x.test", "F": "https://x.test/latest-linux.yml"},
+         "feed URL built from variables"),
+        (updater_feed('GITHUB_REPO="o/r"\n'), ("github", "o/r"), "GitHub updater feed"),
+        (updater_feed('B="https://d.test/releases"\nFEED="$B/latest-linux.yml"\n'),
+         ("manifest", "https://d.test/releases/latest-linux.yml"), "manifest feed from a variable"),
+        (updater_feed('APPIMAGE_URL="https://i.test/Root.AppImage"\n'),
+         ("url", "https://i.test/Root.AppImage"), "opaque fixed-URL feed"),
+        (updater_feed('echo hi\n'), None, "updater without a feed"),
         (in_range("1.4.0-96.3", [{"introduced": "0"}, {"fixed": "1.4.0-1.1"}]), False,
          "published release above the fixed distro NVR"),
         (in_range("1.4.0", [{"introduced": "0"}, {"fixed": "1.4.0-1.1"}]), True,
@@ -623,7 +816,7 @@ def selftest():
 def main():
     if "--selftest" in sys.argv:
         return selftest()
-    cats = sys.argv[1:] or ["builds", "published-nvr", "sources", "upstream-versions", "cves", "pins", "probes", "release-discipline", "readme", "targets"]
+    cats = sys.argv[1:] or ["builds", "published-nvr", "sources", "upstream-versions", "feeds", "cves", "pins", "probes", "release-discipline", "readme", "targets"]
     bad = False
     if "builds" in cats:
         bad |= builds()
@@ -631,7 +824,7 @@ def main():
         bad |= published()
     if "sources" in cats:
         bad |= drift()
-    for name, fn in (("upstream-versions", upstream_versions), ("cves", cves),
+    for name, fn in (("upstream-versions", upstream_versions), ("feeds", feeds), ("cves", cves),
                      ("pins", pins), ("probes", probes),
                      ("release-discipline", release_discipline),
                      ("readme", readme), ("targets", targets)):

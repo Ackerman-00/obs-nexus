@@ -285,7 +285,10 @@ not ship as a PROBE-BUG rather than a package failure.
 - `bash tools/verify-opensuse.sh` - external completion verifier; exit 1 means
   the relay is not done. Reads the current run's section only.
 - `python3 tools/obs-api-check.py` - live OBS build state and published NVRs
-  across Tumbleweed/Forky/Sid; 401 is UNVERIFIED, never clean.
+  across Tumbleweed/Forky/Sid; the `feeds` category follows each updater's own
+  vendor feed (JSON/YAML manifest, redirect filename, fixed-URL Last-Modified)
+  so a package whose spec URL is not github.com is still version-checked; 401
+  is UNVERIFIED, never clean.
 - `python3 tools/artifact-prune.py [--package P] [--apply]` - OBS source
   hygiene: keep-set from the local recipe, DELETE verdicts for superseded
   artifacts, dry-run by default; `--self-test` runs the 9 fixtures.
