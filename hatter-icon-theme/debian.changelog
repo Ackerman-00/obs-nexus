@@ -1,3 +1,9 @@
+hatter-icon-theme (4.3-1) unstable; urgency=medium
+
+  * New upstream release 4.3.
+
+ -- Ackerman-00 <noreply@example.com>  Tue, 08 Dec 2026 19:19:30 +0000
+
 hatter-icon-theme (4.2-2) unstable; urgency=medium
 
   * Describe the shipped V4.2 build in the package description.

@@ -1,3 +1,9 @@
+lazyvim-git (16.0.3+git20261208173445.855de22-1) unstable; urgency=medium
+
+  * New upstream snapshot 855de22 (base 16.0.3).
+
+ -- Ackerman-00 <noreply@example.com>  Tue, 08 Dec 2026 19:19:33 +0000
+
 lazyvim-git (16.0.2+git20261108202129.5c26fac-1) unstable; urgency=medium
 
   * Recommends: add fd-find and ripgrep (LazyVim's search/navigation depend on both).

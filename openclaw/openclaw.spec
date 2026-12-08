@@ -3,14 +3,14 @@
 %global debug_package %{nil}
 
 Name:           openclaw
-Version:        2026.12.4
+Version:        2026.12.5
 Release:        0
 Summary:        Your AI assistant, running on your own devices and chats
 License:        MIT
 Group:          Applications/Utility
 URL:            https://github.com/openclaw/openclaw
-Source0:        %{url}/releases/download/v2026.12.4/OpenClaw-2026.12.4-amd64.deb
-# sha256:  58c9d5ad7a90606c42f0a8fd947450aafb791c08ab12953d5b846f0ed3e9ca68
+Source0:        %{url}/releases/download/v2026.12.5/OpenClaw-2026.12.5-amd64.deb
+# sha256:  d321e046f255abd0034a3e79afeb86d42993c0497aede853b7c147850579ba57
 Source1:        openclaw-rpmlintrc
 Source2:        openclaw-LICENSE
 ExclusiveArch:  x86_64
