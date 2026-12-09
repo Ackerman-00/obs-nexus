@@ -1,3 +1,9 @@
+koharu (0.117.2-1) unstable; urgency=medium
+
+  * New upstream release 0.117.2.
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 09 Dec 2026 21:55:20 +0000
+
 koharu (0.117.1-1) unstable; urgency=medium
 
   * New upstream release 0.117.1.
