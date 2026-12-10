@@ -2,8 +2,8 @@ Format: 3.0 (quilt)
 Source: concat-unstable
 Binary: concat-unstable
 Architecture: amd64
-Version: 0.2.13+git20261207153925.ef21b15
+Version: 0.2.14+git20261210094644.22fdea9
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), cargo, rustc, gcc, g++, cmake, make, pkgconf, libclang-dev, libfontconfig1-dev, libasound2-dev, libssl-dev, desktop-file-utils
 DEBTRANSFORM-RELEASE: 9
-Debtransform-Tar: concat-unstable-0.2.13+git20261207153925.ef21b15.tar.gz
+Debtransform-Tar: concat-unstable-0.2.14+git20261210094644.22fdea9.tar.gz
