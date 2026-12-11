@@ -85,6 +85,21 @@ PY
 echo "== skills parity =="
 bash tools/check-skills.sh || FAIL=1
 
+echo "== no bare pkg-dir paths (packages/ restructure guard) =="
+python3 - <<'PY' || FAIL=1
+import glob, re, sys
+pats = [r'"\$pkg/\$pkg\.(spec|dsc)"', r'ls "\$pkg"/', r'for pkg_dir in \*/', r'for rules in \*/debian\.rules', r'(?<!\.\./)\.\./tools/upstream-guard\.sh']
+bad = []
+for f in sorted(glob.glob("tools/*.sh") + glob.glob("tools/*.py") + glob.glob(".github/workflows/*.yml") + glob.glob("packages/*/update.sh")):
+    for i, l in enumerate(open(f, errors="ignore"), 1):
+        if any(re.search(p, l) for p in pats):
+            bad.append(f"{f}:{i}: {l.strip()}")
+for b in bad:
+    print("FAIL bare pkg-dir path:", b)
+print("OK   no bare pkg-dir paths in tools/workflows/updaters" if not bad else "FAIL bare pkg-dir path(s)")
+sys.exit(1 if bad else 0)
+PY
+
 echo "== update.sh sourced paths resolve =="
 python3 - <<'PY' || FAIL=1
 import glob, os, re, sys
