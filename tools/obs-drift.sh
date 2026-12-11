@@ -6,7 +6,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 : "${OBS_PASS:?OBS_PASS unset}"
 API=https://api.opensuse.org/source/home:ackerman
 bad=0
-for spec in */*.spec; do
+for spec in packages/*/*.spec; do
   [ -f "$spec" ] || continue
   pkg=$(basename "$(dirname "$spec")")
   remote=$(curl -sS -u "$OBS_USER:$OBS_PASS" "$API/$pkg/$(basename "$spec")" 2>/dev/null)

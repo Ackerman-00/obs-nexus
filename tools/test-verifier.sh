@@ -4,8 +4,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 GOOD="$TMP/relay.md"
-expected=$(ls */*.spec 2>/dev/null | wc -l)
-demo=$(basename "$(dirname "$(ls */*.spec | head -1)")")
+expected=$(ls packages/*/*.spec 2>/dev/null | wc -l)
+demo=$(basename "$(dirname "$(ls packages/*/*.spec | head -1)")")
 today=$(date -u +%F)
 
 make_good() {
@@ -16,7 +16,7 @@ status: complete
 | package | upstream deps evidence | in spec (BR/Req) | missing | status |
 |---|---|---|---|---|
 EOF
-  for spec in */*.spec; do
+  for spec in packages/*/*.spec; do
     pkg=$(basename "$(dirname "$spec")")
     printf '| %s | resolved live | BR=1 | none | deps-verified — unproven: not exercised |\n' "$pkg" >> "$GOOD"
   done
@@ -31,7 +31,7 @@ install-test table
 | package | version tested | Tumbleweed | Debian_Testing | Debian_Unstable | markers | ldd |
 |---|---|---|---|---|---|---|
 EOF
-  for spec in */*.spec; do
+  for spec in packages/*/*.spec; do
     printf '| %s | 1.0 | PASS | PASS | PASS | 0 | 0 |\n' "$(basename "$(dirname "$spec")")" >> "$GOOD"
   done
   cat >> "$GOOD" <<EOF
@@ -71,7 +71,7 @@ FAILED=0
 make_good
 run_case "well-formed relay" pass
 
-first_pkg=$(basename "$(dirname "$(ls */*.spec | head -1)")")
+first_pkg=$(basename "$(dirname "$(ls packages/*/*.spec | head -1)")")
 make_good; sed -i "s/^| $first_pkg | 1.0 | PASS/| $first_pkg | 1.0 | FAIL/" "$GOOD"
 run_case "FAIL verdict cell" fail
 
@@ -104,7 +104,7 @@ run_case "actionable gap" fail
 make_good; echo 'GAP: external - upstream 404' >> "$GOOD"
 run_case "external gap without probe" fail
 
-make_good; first_pkg=$(basename "$(dirname "$(ls */*.spec | head -1)")"); grep -v "^| $first_pkg |" "$GOOD" > "$TMP/g" && mv "$TMP/g" "$GOOD"
+make_good; first_pkg=$(basename "$(dirname "$(ls packages/*/*.spec | head -1)")"); grep -v "^| $first_pkg |" "$GOOD" > "$TMP/g" && mv "$TMP/g" "$GOOD"
 run_case "dependency row count short" fail
 
 make_good; sed -i '/^defects-found:/d' "$GOOD"

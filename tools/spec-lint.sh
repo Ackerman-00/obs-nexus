@@ -16,7 +16,7 @@ docker run --rm -v "$PWD":/work -w /work "$IMG" bash -lc '
   command -v rpmspec >/dev/null 2>&1 || { echo "SETUP_NO_RPMSPEC"; exit 2; }
   echo "zypper install PASS: rpm-build rpmlint spec-cleaner rpmdevtools (container toolchain)"
   total=0; bad=0; sc_ok=0; rl_ok=0; rs_ok=0
-  for spec in */*.spec; do
+  for spec in packages/*/*.spec; do
     total=$((total+1))
     if rpmspec -P "$spec" >/dev/null 2>&1; then rs_ok=$((rs_ok+1)); else echo "RPMSPEC_FAIL $spec"; bad=$((bad+1)); fi
     rpmlint -i "$spec" >/tmp/rl 2>&1; r=$?

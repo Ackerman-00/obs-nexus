@@ -248,7 +248,7 @@ def main():
         return 2
     auth = "%s:%s" % (user, pw)
     pkgs = args.package or sorted(
-        os.path.basename(os.path.dirname(sp)) for sp in glob.glob(os.path.join(args.root, "*", "*.spec")))
+        os.path.basename(os.path.dirname(sp)) for sp in glob.glob(os.path.join(args.root, "*", "*.spec")) + glob.glob(os.path.join(args.root, "packages", "*", "*.spec")))
     report, deletes, errors = [], 0, 0
     for pkg in pkgs:
         pkgdir = os.path.join(args.root, pkg)

@@ -130,7 +130,7 @@ jobs:
           import re, sys
           from pathlib import Path
           bad = []
-          for dsc in sorted(Path('.').glob('*/*.dsc')):
+          for dsc in sorted(Path('.').glob('packages/*/*.dsc')):
               txt = dsc.read_text(encoding='utf-8')
               v = re.search(r'^Version:\s*(\S+)', txt, re.M)
               t = re.search(r'^Debtransform-Tar:\s*(\S+)', txt, re.M)
@@ -205,7 +205,7 @@ jobs:
           import glob, os, re, subprocess, sys, tempfile
           from pathlib import Path
           missing, skipped = [], []
-          for spec in sorted(Path('.').glob('*/*.spec')):
+          for spec in sorted(Path('.').glob('packages/*/*.spec')):
               pkgdir = spec.parent
               rules = pkgdir / 'debian.rules'
               if not rules.exists():

@@ -56,13 +56,14 @@ SKILL REGISTRY: at the start of every run load these with the skill tool
 @web-research @linux-packaging @rpm-copr @security-audit @code-review
 @systematic-debugging @verification-before-completion @github-ops
 @container-validation @python-tooling @writing-for-agents @fedora-triage
-@repo-improvement @why-from-record
+@repo-improvement @why-from-record @senior-review @root-cause-foresight
+@test-driven-development
 Never work on a package, build failure, issue or workflow change without
 them. Load a skill again after a compacted or handed-off run.
 
 MANDATORY RUN TOKENS (the inline gate AND tools/verify-opensuse.sh read these;
 a missing or stale token fails the run - write them into .opencode-relay.md):
-skills: <all fourteen ids from the registry above>
+skills: <all seventeen ids from the registry above>
 websearch: <N live queries, M primary-source URLs, YYYY-MM-DD - include at least one https:// URL on this line>
 why: <subject> - source: <commit | AGENTS.md#section | issue #N | relay run_id> - inference: <none | what you inferred>
 improve: <N candidates, >= 5> - <top pick> - landed: <commit or issue #>
@@ -77,7 +78,7 @@ Install every changed package, write a row into the install-test table with a
 verdict of PASS, FAIL or EXTERNAL. FAIL means the run fails. EXTERNAL needs a
 GAP: external line naming that package. A same-run install PASS next to a FAIL
 row is a contradiction and fails the run. The table must name only packages
-from the spec inventory and cover at least 80% of it (count via `ls */*.spec`);
+from the spec inventory and cover at least 80% of it (count via `ls packages/*/*.spec`);
 an invented package name or a sample-only table fails the run. Record at least 8 distinct hunt
 categories; a run with no hunt lines is incomplete. Run
 `python3 tools/obs-api-check.py` for the builds, published-nvr and sources
@@ -756,7 +757,7 @@ from upstream, then reconcile - never trust either alone.
      (high/medium/low) for any package you could not fully verify,
      and why.
   h. 2026 AUTOMATED EXCELLENCE CHECKS (MANDATORY - August 2026 openSUSE - excellent .spec aka excellent specfile):
-     For EVERY spec you touched (and for at least a 5-sample of the full STEP A inventory - derive the count via `ls */*.spec`, NEVER hardcode the number), run the modern openSUSE toolchain locally and paste output. This is how an "excellent spec" (openSUSE:Specfile_guidelines Aug 2026) is proven:
+     For EVERY spec you touched (and for at least a 5-sample of the full STEP A inventory - derive the count via `ls packages/*/*.spec`, NEVER hardcode the number), run the modern openSUSE toolchain locally and paste output. This is how an "excellent spec" (openSUSE:Specfile_guidelines Aug 2026) is proven:
      - `spec-cleaner` (openSUSE:Tools, Factory dos/donts) -- run `spec-cleaner <spec>`; must be clean or diff justified (one BuildRequires per line, macros not hard-coded `/usr/bin` etc.)
      - `rpmlint <spec>` + `rpmlint <rpm>` + `brp-check-suse`/`post-build-checks` -- fix E: errors, handle badness score; OBS runs these as `rpmlint.log` after build -- must be clean. See `openSUSE:Packaging_checks` for suppressing false positives via `*rpmlintrc`
      - `rpmspec -P --define "_topdir /tmp" <spec>` -- macro expansion must exit 0; `rpmbuild -bs` must produce SRPM
@@ -1025,9 +1026,9 @@ get broken installs. You must CATCH this before users do.
      `deb-deps: <pkg> <ver> | upstream sonames: <n> |
      unmapped: <list/none> | testing+sid-resolves: yes/no`.
   g. DOCKER BATTLE TEST + ALL CONTENT (MANDATORY - every binary + repo itself in a clean Tumbleweed container, not just OBS "succeeded"). This is not optional:
-     1. FOR EVERY .rpm in OBS home:ackerman (all of them - derive the count via `ls */*.spec`, never hardcode): download via `osc getbinaries` or `zypper --plus-content` + resolve AND install in the TW container per the INSTALL-VERIFICATION SWEEP above (`zypper in` for at least 5 diverse per run, oldest-uncovered first, plus every touched) AND test every built .deb in clean debian:testing and debian:sid containers per the DEBIAN FAMILY clause above + FLEET REBUILD ROTATION per UPSTREAM INTELLIGENCE SWEEP above (rebuild oldest slice from CURRENT specs, full fleet within 3 runs). No manual `rpm -qp --requires` fallback is a battle test.
-     2. ALL CONTENT: `ls -R`/`find . -type f | sort` -- every `*/*.spec`, `*/*.changes`, `*/_service`, `*/update.sh`, `.github/workflows/*.yml` (`yaml.safe_load` valid), `README.md` install (`zypper addrepo` URL must match Docker path or fix README; the 3-target table must match the CONTEXT matrix) must be checked; any file not checked = gap.
-     3. REPO ITSELF: inside clean `opensuse/tumbleweed` container, `zypper addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ home:ackerman` (baseurl form per README - the old `home:ackerman.repo` file-URL form no longer works) + `zypper refresh` + `zypper se --repo home_ackerman` must list every package (count via `ls -d */`, never hardcode); `osc` `co`/`build` dry-run if available. Think like new openSUSE user who just added the repo -- if they would hit it, you must hit it first.
+     1. FOR EVERY .rpm in OBS home:ackerman (all of them - derive the count via `ls packages/*/*.spec`, never hardcode): download via `osc getbinaries` or `zypper --plus-content` + resolve AND install in the TW container per the INSTALL-VERIFICATION SWEEP above (`zypper in` for at least 5 diverse per run, oldest-uncovered first, plus every touched) AND test every built .deb in clean debian:testing and debian:sid containers per the DEBIAN FAMILY clause above + FLEET REBUILD ROTATION per UPSTREAM INTELLIGENCE SWEEP above (rebuild oldest slice from CURRENT specs, full fleet within 3 runs). No manual `rpm -qp --requires` fallback is a battle test.
+     2. ALL CONTENT: `ls -R`/`find . -type f | sort` -- every `packages/*/*.spec`, `packages/*/*.changes`, `packages/*/_service`, `packages/*/update.sh`, `.github/workflows/*.yml` (`yaml.safe_load` valid), `README.md` install (`zypper addrepo` URL must match Docker path or fix README; the 3-target table must match the CONTEXT matrix) must be checked; any file not checked = gap.
+     3. REPO ITSELF: inside clean `opensuse/tumbleweed` container, `zypper addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ home:ackerman` (baseurl form per README - the old `home:ackerman.repo` file-URL form no longer works) + `zypper refresh` + `zypper se --repo home_ackerman` must list every package (count via `ls -d packages/*/`, never hardcode); `osc` `co`/`build` dry-run if available. Think like new openSUSE user who just added the repo -- if they would hit it, you must hit it first.
 
 OPTIMIZATION DISCIPLINE (MANDATORY for every source-built
 package you touch; skip only for prebuilt/repackaged binaries,
@@ -1151,7 +1152,7 @@ against our %files:
  parallel `docker run` jobs), installs the result with zypper,
  and smoke-tests it. A failure here enters the priority-1 loop
  exactly like a failed OBS build. The full fleet (count via
- `ls -d */`, never hardcode) must
+ `ls -d packages/*/`, never hardcode) must
  rotate through within 3 runs; record slice + next-start in the
  relay. Fan out with parallel subagents (one per batch); serialize
  only pushes and OBS syncs. Time-box the SLICE, never the rigor:
@@ -1285,7 +1286,7 @@ Then work autonomously, in this priority order:
    stale or outright WRONG (see below) is the top priority after failed builds.
 
    STEP A - BUILD THE COMPLETE PACKAGE INVENTORY.
-   - List every package directory: `ls -d */` at the repo root. That list
+   - List every package directory: `ls -d packages/*/` at the repo root. That list
      is your master checklist. You must verify every entry.
    - Read README.md's package table and flag ANY discrepancy: a package in
      the README but missing as a directory, or a directory missing from the
@@ -1727,7 +1728,7 @@ invent a version, URL or checksum. Fix the package, never the
 check. A red you cannot fix honestly must stay red and be named.
 
 ORCHESTRATION - PARALLEL SUBAGENT DELEGATION (MANDATORY).
-This run is a full-fleet sweep (count via `ls -d */`, never hardcode
+This run is a full-fleet sweep (count via `ls -d packages/*/`, never hardcode
 it) on a 355-minute budget, so
 DELEGATE instead of grinding: prefer many narrow concurrent
 subagents over one wide serial loop. Batch independent work into a
@@ -1873,7 +1874,7 @@ HARD RULES:
   service outage), never for something you have not understood
   yet. No human is watching this repo - see OWNERSHIP AND
   AUTHORITY. There is nobody to hand it to.
-- VERIFICATION LOOP (MANDATORY - battle-tested 2026: pre-completion checklist + external verifier, agentpatterns.ai 2026-07-19 / contextOS 2026-08-14): Before declaring `status: complete`, you MUST run `bash tools/verify-opensuse.sh` and paste its `----- VERIFICATION REPORT -----` output. It checks numerical completion (one row per STEP A inventory package with `deps-verified`/`deps-fixed` -- derive the expected count from `ls */*.spec`, post-grep count must reach it, not 0), evidence strings (`spec-cleaner` / `rpmlint` / `zypper` from 2026 h. checks), and install-test + battle test table. Exit 1 = NOT COMPLETE -- keep working until exit 0. Do NOT write `status: complete` if verifier fails. Prompt 70-90%, verifier+gate near-100%.
+- VERIFICATION LOOP (MANDATORY - battle-tested 2026: pre-completion checklist + external verifier, agentpatterns.ai 2026-07-19 / contextOS 2026-08-14): Before updating packages run `bash tools/check-opensuse-release.sh` and `bash tools/check-fresh-install.sh` (live probe + static invariants) and fix every FAIL. Before declaring `status: complete`, you MUST run `bash tools/verify-opensuse.sh` and paste its `----- VERIFICATION REPORT -----` output. It checks numerical completion (one row per STEP A inventory package with `deps-verified`/`deps-fixed` -- derive the expected count from `ls packages/*/*.spec`, post-grep count must reach it, not 0), evidence strings (`spec-cleaner` / `rpmlint` / `zypper` from 2026 h. checks), and install-test + battle test table. Exit 1 = NOT COMPLETE -- keep working until exit 0. Do NOT write `status: complete` if verifier fails. Prompt 70-90%, verifier+gate near-100%.
 - End every run with a concise final summary: what you fixed, which issues you
   closed, which PRs you merged/rejected, which OBS builds you verified and their
   result, and what remains. Include the pre-completion gate checklist

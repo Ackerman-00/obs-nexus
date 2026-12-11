@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Install the exact OBS-built artifact (not the published index head) in a clean container.
-# Usage: tools/fresh-verify.sh <package> [package ...] | --selftest
-# Env: OBS_USER, OBS_PASS (OBS API), OUTDIR (default /tmp/opencode/fresh)
+# Usage: tools/fresh-verify.sh <pkg> [...] | --selftest; Env: OBS_USER, OBS_PASS, OUTDIR
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 [ $# -ge 1 ] || { echo "usage: $0 <package> [package ...] | --selftest" >&2; exit 2; }

@@ -5,7 +5,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT" || exit 1
 [ $# -ge 1 ] || { echo "usage: $0 \"<pkg> ...\" | all" >&2; exit 2; }
 if [ "$1" = all ]; then
-  PKGS=$(ls -d */ | sed 's#/##' | while read -r d; do [ -f "$d/$d.spec" ] && echo "$d"; done | tr '\n' ' ')
+  PKGS=$(ls -d packages/*/ | sed 's#.*/##; s#/##' | while read -r d; do [ -f "packages/$d/$d.spec" ] && echo "$d"; done | tr '\n' ' ')
 else
   PKGS="$1"
 fi
@@ -14,10 +14,10 @@ mkdir -p /tmp/rot/src /tmp/rot/out
 fail=0
 for pkg in $PKGS; do
   echo "=== ROTATE $pkg ==="
-  [ -f "$pkg/$pkg.spec" ] || { echo "$pkg: no spec in repo"; fail=1; continue; }
+  [ -f "packages/$pkg/$pkg.spec" ] || { echo "$pkg: no spec in repo"; fail=1; continue; }
   sd=/tmp/rot/src/$pkg
   rm -rf "$sd"; mkdir -p "$sd"
-  cp "$pkg/$pkg.spec" "$sd/"
+  cp "packages/$pkg/$pkg.spec" "$sd/"
   files=$(curl -s -u "$OBS_USER:$OBS_PASS" "https://api.opensuse.org/source/home:ackerman/$pkg" | grep -oE '<entry name="[^"]+"' | sed 's/.*name="//;s/"//' | grep -v '^_')
   for f in $files; do
     case "$f" in

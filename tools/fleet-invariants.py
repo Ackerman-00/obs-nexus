@@ -23,7 +23,7 @@ SKIP_DIRS = {".git", "__pycache__", "node_modules"}
 
 def packages(root):
     out = []
-    for spec in sorted(glob.glob(os.path.join(root, "*", "*.spec"))):
+    for spec in sorted(glob.glob(os.path.join(root, "*", "*.spec")) + glob.glob(os.path.join(root, "packages", "*", "*.spec"))):
         out.append(os.path.dirname(spec))
     return out
 
@@ -331,7 +331,7 @@ CHECKS = [
 def run(root):
     pkgs = packages(root)
     if not pkgs:
-        return 1, ["no */*.spec found under " + root]
+        return 1, ["no packages/*/*.spec found under " + root]
     findings = []
     for _name, fn in CHECKS:
         findings.extend(fn(root, pkgs))

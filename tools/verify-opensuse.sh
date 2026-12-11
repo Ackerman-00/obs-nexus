@@ -16,10 +16,10 @@ else
 fi
 grep -qix "status: complete" <<< "$content" && pass "status: complete" || fail "no anchored status: complete in this run"
 
-expected=$(ls */*.spec 2>/dev/null | wc -l)
-[[ "$expected" -gt 0 ]] || fail "no */*.spec found (run from repo root)"
+expected=$(ls packages/*/*.spec 2>/dev/null | wc -l)
+[[ "$expected" -gt 0 ]] || fail "no packages/*/*.spec found (run from repo root)"
 grep -q "| package | upstream deps evidence |" <<< "$content" && pass "dependency audit table header" || fail "dependency audit table header missing"
-inventory=$(ls */*.spec 2>/dev/null | sed 's#.*/##; s#\.spec$##' | sort -u)
+inventory=$(ls packages/*/*.spec 2>/dev/null | sed 's#.*/##; s#\.spec$##' | sort -u)
 dep_names=$(printf '%s' "$content" | grep -oE "^\| [a-zA-Z0-9._+-]+ \|.*\| (deps-verified|deps-fixed|version-checked|retired-stub)\b" | awk -F'|' '{gsub(/ /,"",$2); print $2}' | sort -u || true)
 dep_rows=$(printf '%s\n' "$dep_names" | grep -c . || true)
 unproven_rows=$(printf '%s' "$content" | grep -oE "^\| [a-zA-Z0-9._+-]+ \|.*unproven:" | awk -F'|' '{gsub(/ /,"",$2); print $2}' | sort -u | wc -l || true)
@@ -33,7 +33,7 @@ grep -q "| package | packaged version |" <<< "$content" && pass "version accurac
 grep -qi "debian updater markers: 0" <<< "$content" && pass "Debian updater markers: 0" || fail "missing 'Debian updater markers: 0'"
 grep -qi "DOCKER BATTLE TEST\|opensuse/tumbleweed\|zypper.*in" <<< "$content" && pass "Docker battle test evidence" || fail "missing Docker battle test evidence"
 
-spec_missing=$( { grep -L "resources/app-update\.yml" */*.spec 2>/dev/null || true; } | wc -l )
+spec_missing=$( { grep -L "resources/app-update\.yml" packages/*/*.spec 2>/dev/null || true; } | wc -l )
 [[ "$spec_missing" -eq 0 ]] && pass "in-app updater strip present in all specs" || fail "$spec_missing specs lack the in-app updater strip"
 rules_gap=""
 for rules in */debian.rules; do
@@ -110,8 +110,10 @@ web_line=$(grep -m1 -E "^[[:space:]]*websearch: .*($today|$yest)" <<< "$content"
 [[ -n "$web_line" ]] && grep -qiE 'https?://' <<< "$web_line" && pass "websearch receipt dated $today/$yest with URL" || fail "websearch: token missing, stale or URL-less"
 skills_line=$(grep -m1 -E "^[[:space:]]*skills:" <<< "$content" || true)
 [[ -n "$skills_line" ]] || fail "skills: token missing"
-skills_n=$(printf '%s\n' "$skills_line" | grep -oE '\b(web-research|linux-packaging|rpm-copr|security-audit|code-review|systematic-debugging|verification-before-completion|github-ops|container-validation|python-tooling|writing-for-agents|fedora-triage|repo-improvement|why-from-record)\b' | sort -u | wc -l || true)
-[[ "$skills_n" -ge 14 ]] || fail "skills: names only $skills_n of 14 ids"
+skills_n=$(printf '%s\n' "$skills_line" | grep -oE '\b(web-research|linux-packaging|rpm-copr|security-audit|code-review|systematic-debugging|verification-before-completion|github-ops|container-validation|python-tooling|writing-for-agents|fedora-triage|repo-improvement|why-from-record|senior-review|root-cause-foresight|test-driven-development)\b' | sort -u | wc -l || true)
+[[ "$skills_n" -ge 14 ]] || fail "skills: names only $skills_n ids, need >= 14 of the registry"
+bash tools/check-fresh-install.sh || fail "check-fresh-install failed (see above)"
+bash tools/check-skills.sh || fail "check-skills failed (see above)"
 for cpkg in $changed_pkgs; do
   grep -qE "^[[:space:]]*plan: $cpkg " <<< "$content" || fail "changed package $cpkg missing plan: line"
   grep -qE "^[[:space:]]*deps: $cpkg " <<< "$content" || fail "changed package $cpkg missing deps: line"
@@ -134,7 +136,7 @@ owner_ask=$(grep -im1 -E 'needs[[:space:]]*-?[[:space:]]*owner|wait(ing)? for (t
 [[ -z "$owner_ask" ]] || fail "owner-approval ask language present"
 
 bad=0
-for spec in */*.spec; do
+for spec in packages/*/*.spec; do
   [[ -f "$spec" ]] || continue
   if ! grep -q "^Name:" "$spec" 2>/dev/null; then echo "FAIL: $spec missing Name:"; bad=$((bad+1)); fi
 done
@@ -161,7 +163,7 @@ def field(text, name):
 def toks(s):
     return [t.strip() for t in s.replace('\n', ' ').split(',') if t.strip()]
 bad = []
-for dsc in sorted(glob.glob('*/*.dsc')):
+for dsc in sorted(glob.glob('packages/*/*.dsc')):
     pkg = os.path.dirname(dsc)
     ctl = os.path.join(pkg, 'debian.control')
     spec = os.path.join(pkg, os.path.basename(pkg) + '.spec')

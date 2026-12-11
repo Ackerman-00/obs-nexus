@@ -95,7 +95,7 @@ else
 fi
 
 echo "== docker refs float (latest/distro tags only, never pinned) =="
-if grep -rnE "(archlinux|opensuse/tumbleweed|debian|nixos/nix|nixpkgs/nix[a-z-]*):[0-9]|@sha256:" .github/workflows/ AGENTS.md tools/*.sh 2>/dev/null | grep -v "tools/check-workflows.sh"; then
+if grep -rnE "(archlinux|opensuse/tumbleweed|debian|nixos/nix|nixpkgs/nix[a-z-]*):[0-9]|@sha256:" .github/workflows/ AGENTS.md tools/*.sh 2>/dev/null | grep -vE "tools/(check-workflows|check-fresh-install)\.sh"; then
   echo "FAIL pinned docker image ref found - use a floating latest/distro tag"
   FAIL=1
 else

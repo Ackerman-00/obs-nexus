@@ -10,12 +10,12 @@ fail=0
 PLAN="${OBS_SYNC_PLAN:-0}"
 for pkg in "$@"; do
   echo "=== SYNC $pkg ==="
-  [ -d "$pkg" ] || { echo "  no such dir"; fail=1; continue; }
+  [ -d "packages/$pkg" ] || { echo "  no such dir"; fail=1; continue; }
   remote=$(curl -s -u "$OBS_USER:$OBS_PASS" "$API/$pkg" | grep -oE '<entry name="[^"]+"' | sed 's/.*name="//;s/"$//' | grep -v '^_')
-  referenced=$(python3 tools/recipe-artifacts.py "$pkg" | tr "\n" " ")
+  referenced=$(python3 tools/recipe-artifacts.py "packages/$pkg" | tr "\n" " ")
   export REFERENCED_ARTIFACTS="$referenced"
   uploaded=""
-  for f in "$pkg"/*; do
+  for f in "packages/$pkg"/*; do
     [ -f "$f" ] || continue
     bn=$(basename "$f")
     [ "$bn" = "update.sh" ] && continue

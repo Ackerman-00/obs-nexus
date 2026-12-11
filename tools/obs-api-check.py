@@ -50,7 +50,7 @@ def get(url, auth=False):
 
 def specs():
     out = {}
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         txt = open(sp, encoding="utf-8", errors="replace").read()
         mac = {}
         for m in re.finditer(r"^%(?:global|define)\s+(\w+)\s+(\S+)", txt, re.M):
@@ -127,7 +127,7 @@ def drift():
         return False
     print("hunt: sources - OBS source API HTTP 200")
     gaps, unverified, checked = [], [], 0
-    for dsc in sorted(glob.glob("*/*.dsc")):
+    for dsc in sorted(glob.glob("packages/*/*.dsc")):
         pkg = os.path.dirname(dsc)
         tar = dsc_tar(open(dsc, encoding="utf-8", errors="replace").read())
         if not tar:
@@ -198,7 +198,7 @@ def upstream_versions():
     bad = []
     held = []
     checked = 0
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         txt = open(sp, encoding="utf-8", errors="replace").read()
         m = re.search(r"(?m)^URL:\s*https?://github\.com/([^/\s]+)/([^/\s]+)", txt)
         if not m:
@@ -365,7 +365,7 @@ def feeds():
     notes = []
     unver = []
     checked = 0
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         d = os.path.dirname(sp)
         txt = open(sp, encoding="utf-8", errors="replace").read()
         url = re.search(r"(?m)^URL:\s*(\S+)", txt)
@@ -566,13 +566,13 @@ def cves():
     known = specs()
     published = published_versions()
     names = {}
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         d = os.path.dirname(sp)
         n = re.search(r"(?m)^Name:\s*(\S+)", open(sp, encoding="utf-8", errors="replace").read())
         names[d] = n.group(1) if n else d
     queries = []
     basis = {}
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         d = os.path.dirname(sp)
         ver, how = cve_version(names[d], known, published)
         if not ver:
@@ -635,7 +635,7 @@ def cves():
 def pins():
     bad = []
     checked = 0
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         txt = open(sp, encoding="utf-8", errors="replace").read()
         for m in re.finditer(r"(?m)#\s*sha256:\s*([0-9a-f]{64})", txt):
             checked += 1
@@ -679,7 +679,7 @@ def probes():
 
 def release_discipline():
     bad = []
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         d = os.path.dirname(sp)
         ch = os.path.join(d, os.path.basename(d) + ".changes")
         if not os.path.isfile(ch):

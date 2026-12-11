@@ -140,3 +140,20 @@ Automated OBS builds are triggered by the `update-packages.yml` pipeline (runs e
 | Project | Status |
 |---|---|
 | `home:ackerman` | [View builds](https://build.opensuse.org/project/show/home:ackerman) |
+
+---
+
+## Repository layout
+
+```
+packages/<pkg>/        one directory per package: *.spec + *.changes + _service
+                       (+ debian.* recipe where the package ships a DEB build)
+tools/                 teardown/hunt/sweep tooling and the verifier
+.opencode/skills/      scheduler skills (loaded by tools/sweep-prompt.md)
+.github/workflows/     opencode-schedule (maintainer), opencode (/oc),
+                       update-packages (OBS sync), verify-install (daily slice)
+docs/                  research notes
+```
+
+Builds happen on OBS (`home:ackerman`) from these recipes; the scheduler
+syncs, battle-tests in clean containers, and repairs - see `AGENTS.md`.

@@ -75,7 +75,7 @@ def attrs(text):
 def specs():
     """spec directory -> name/version/release plus the unexpanded Version."""
     out = {}
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         d = os.path.dirname(sp)
         txt = open(sp, encoding="utf-8", errors="replace").read()
         mac = {}
@@ -102,7 +102,7 @@ def specs():
 def deb_binaries():
     """spec directory -> Debian binary package name from its .dsc."""
     out = {}
-    for dsc in sorted(glob.glob("*/*.dsc")):
+    for dsc in sorted(glob.glob("packages/*/*.dsc")):
         txt = open(dsc, encoding="utf-8", errors="replace").read()
         m = re.search(r"(?m)^Binary:\s*(\S+)", txt)
         if m:
@@ -374,7 +374,7 @@ def latest_prefixed_tag(owner, repo, prefix):
 def upstream_versions():
     bad, unverified = [], []
     checked = 0
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         d = os.path.dirname(sp)
         txt = open(sp, encoding="utf-8", errors="replace").read()
         m = re.search(r"(?m)^URL:\s*https?://github\.com/([^/\s]+)/([^/\s]+)", txt)
@@ -539,7 +539,7 @@ def cna_ceiling(vid):
 
 def cves():
     queries = []
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         txt = open(sp, encoding="utf-8", errors="replace").read()
         v = re.search(r"(?m)^Version:\s*(\S+)", txt)
         if not v:
@@ -622,7 +622,7 @@ def cves():
 def pins():
     bad = []
     checked = 0
-    for sp in sorted(glob.glob("*/*.spec")):
+    for sp in sorted(glob.glob("packages/*/*.spec")):
         txt = open(sp, encoding="utf-8", errors="replace").read()
         found = re.findall(r"(?m)^#\s*sha256:\s*(\S+)", txt)
         has_source = bool(re.search(r"(?m)^Source\d*:\s*\S+", txt))
@@ -808,9 +808,9 @@ def selftest():
         (install_match("0.116.2-1+3.1", "0.116.3"), False, "stale index serving the previous version"),
         (install_match("1:0.116.3-1", "0.116.3"), False, "epoch must be stripped before the match"),
         (install_match("", "0.116.3"), False, "unreadable installed version is not a pass"),
-        (recipe_version("scenefx"), ("0.5", "0.5"), "no .dsc falls back to the spec version"),
+        (recipe_version("packages/scenefx"), ("0.5", "0.5"), "no .dsc falls back to the spec version"),
         (recipe_version("no-such-package"), None, "unknown directory has no recipe version"),
-        ("%" in recipe_version("concat-unstable")[0], False, "macro version expanded from the spec"),
+        ("%" in recipe_version("packages/concat-unstable")[0], False, "macro version expanded from the spec"),
     ]
     for got, want, label in cases:
         if got != want:

@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# check-fresh-install.sh - static invariants for a sudden fresh-container build
+# Pure bash + python3, no docker/OBS creds: the three-target battle test is docker-sweep.py
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
+FAIL=0
+fail() { echo "FAIL $1"; FAIL=1; }
+ok() { echo "OK   $1"; }
+
+echo "== packages present under packages/ =="
+n=$(ls packages/*/*.spec 2>/dev/null | wc -l)
+[ "$n" -gt 0 ] && ok "$n specs under packages/" || fail "no packages/*/*.spec found"
+
+echo "== docker refs float (distro/latest tags only, never pinned) =="
+if grep -rnE "(opensuse/tumbleweed|debian|archlinux|nixos/nix|nixpkgs/nix[a-z-]*):[0-9]|@sha256:" .github/workflows/ AGENTS.md tools/*.sh tools/*.py 2>/dev/null | grep -vE "tools/(check-workflows|check-fresh-install)\.sh" | grep -v "tools/sweep-prompt.md"; then
+  fail "pinned docker image ref found - use a floating latest/distro tag"
+else
+  ok "no pinned docker refs"
+fi
+
+echo "== opencode model pins are live =="
+python3 - <<'PY' || FAIL=1
+import json, re, sys
+rank = set()
+for line in open("tools/model-rank.txt"):
+    line = line.split("#", 1)[0].strip()
+    if line:
+        rank.add(line)
+cfg = json.load(open("opencode.json"))
+found = {}
+def add(mid, where):
+    if mid:
+        found.setdefault(mid, []).append(where)
+add(cfg.get("model", "").removeprefix("opencode/"), "opencode.json model")
+for name, a in (cfg.get("agents") or {}).items():
+    add((a.get("model") or "").removeprefix("opencode/"), f"opencode.json agents.{name}")
+for mid in ((cfg.get("providers") or {}).get("opencode") or {}).get("models") or {}:
+    add(mid, "opencode.json providers.opencode.models")
+for path in (".github/workflows/opencode-schedule.yml", ".github/workflows/opencode.yml"):
+    for m in re.finditer(r"opencode/([a-z0-9._-]+)", open(path).read()):
+        if m.group(1) in rank:
+            add(m.group(1), path)
+bad = {k: v for k, v in found.items() if k not in rank}
+for k, where in bad.items():
+    print(f"FAIL model '{k}' not in tools/model-rank.txt (retired/vetoed?): {sorted(set(where))}")
+print(f"OK   {len(found)} model ids pinned, all live" if not bad else f"FAIL {len(bad)} stale model id(s)")
+sys.exit(1 if bad else 0)
+PY
+
+echo "== comment policy (short labels, no multi-line blocks) =="
+python3 - <<'PY' || FAIL=1
+import glob, sys
+bad = []
+files = [f for pat in ("packages/*/*.spec", "tools/*.sh") for f in glob.glob(pat)]
+for f in sorted(set(files)):
+    run = []
+    for i, l in enumerate(open(f, errors="ignore").read().splitlines() + [""], 1):
+        s = l.strip()
+        if s.startswith("#") and not s.startswith("#!"):
+            run.append(i)
+        else:
+            if len(run) > 2:
+                bad.append(f"{f}:{run[0]} ({len(run)} lines)")
+            run = []
+for b in bad:
+    print("FAIL comment block over 2 lines:", b)
+print("OK   no comment block over 2 lines in specs/tools" if not bad else f"FAIL {len(bad)} comment block(s) - trim to a one-line label")
+sys.exit(1 if bad else 0)
+PY
+
+echo "== model-rank benchmark re-read freshness =="
+python3 - <<'PY' || FAIL=1
+import datetime, re, sys
+dates = [datetime.date.fromisoformat(d) for d in re.findall(r"re-read (\d{4}-\d{2}-\d{2})", open("tools/model-rank.txt").read())]
+if not dates:
+    print("FAIL no dated leader re-read line in tools/model-rank.txt")
+    sys.exit(1)
+age = (datetime.date.today() - max(dates)).days
+if age > 45:
+    print(f"FAIL newest model re-read is {age}d old (>45d) - websearch live benchmarks and re-rank")
+    sys.exit(1)
+print(f"OK   model re-read {max(dates)} ({age}d old)")
+PY
+
+echo "== skills parity =="
+bash tools/check-skills.sh || FAIL=1
+
+if [ "$FAIL" -ne 0 ]; then
+  echo "FRESH-INSTALL CHECK FAILED"
+  exit 1
+fi
+echo "FRESH-INSTALL CHECK PASSED"

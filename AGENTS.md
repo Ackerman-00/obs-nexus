@@ -62,7 +62,7 @@ run (`opensuse/tumbleweed`; `debian:testing`, `debian:sid`):
 4. Reports `| package | zypper install | ldd | status |` — any fail = fix spec/README
 5. DEB family (`--type debian --debdist both`; `debian:testing` and
    `debian:sid` images): for specs whose
-   Source0 is an upstream .deb (derived via `grep -l '\.deb' */*.spec`),
+   Source0 is an upstream .deb (derived via `grep -l '\.deb' packages/*/*.spec`),
    apt/dpkg-install the payload + ldd on BOTH — Forky (testing) +
    Sid; ONE `.dsc` recipe
    builds both (both post-t64, no per-distro forks)
@@ -84,7 +84,7 @@ YOU are the sweep. The PROMPT's TEAR-APART + DOCKER BATTLE TEST is NOT optional.
 It must:
 
 1. Tear every `*.spec`/`*.changes`/`_service` apart itself (Source0 → extract → Cargo.toml/meson.build vs BuildRequires), run 2026 toolchain: `spec-cleaner` + `rpmlint`/`brp-check-suse` (openSUSE:Specfile_guidelines Aug 2026), `rpmspec -P`, `osc build` — log output
-2. Produce mandatory `| package | upstream deps | in spec | missing | status |` for ALL packages in the repo (count via `ls -d */`, never hardcode)
+2. Produce mandatory `| package | upstream deps | in spec | missing | status |` for ALL packages in the repo (count via `ls -d packages/*/`, never hardcode)
    - OSV.dev vulnerability scan (CVEs on pinned version)
    - Repology freshness (outdated vs 120+ repos)
    - Libyear drift (years behind upstream, budget=20yr)
@@ -162,7 +162,7 @@ only counts strings, so the gate parses instead:
 - Every package named on the `changed:` line needs a PASS row in the
   install-test table. A fix you did not install-test is a fix you did not prove.
 - Every install-test row names a package that exists in the spec inventory,
-  and the table covers at least 80% of it (`ls */*.spec`); an invented name or
+  and the table covers at least 80% of it (`ls packages/*/*.spec`); an invented name or
   a sample-only table fails the run.
 - Every run carries at least 8 distinct `hunt: <category> - <what you ran>`
   lines. A category you did not run is a category you did not check.
@@ -282,6 +282,11 @@ not ship as a PROBE-BUG rather than a package failure.
 - `bash tools/check-workflows.sh` - YAML parse, actionlint, permission scopes,
   embedded-PROMPT sync, gate/verifier drift, argv guard and the 15-case
   verifier self-test. Run before pushing any workflow or contract change.
+- `bash tools/check-fresh-install.sh` - static invariants (packages under `packages/`,
+  floating docker refs, live model pins, comment policy, benchmark re-read freshness,
+  skills parity). `tools/verify-opensuse.sh` runs it every run.
+- `bash tools/check-opensuse-release.sh` - live Tumbleweed/Leap probe (rolling first).
+- `bash tools/check-skills.sh` - `.opencode/skills` registry vs directories parity.
 - `bash tools/verify-opensuse.sh` - external completion verifier; exit 1 means
   the relay is not done. Reads the current run's section only.
 - `python3 tools/obs-api-check.py` - live OBS build state and published NVRs
