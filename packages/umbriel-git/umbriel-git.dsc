@@ -15,7 +15,7 @@ Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkg-config,
  libxcb-randr0-dev, libxcb-render0-dev, libxcb-xfixes0-dev,
  libxcb-xtest0-dev, libegl-dev, libgles-dev, libgbm-dev,
  liblcms2-dev, libjemalloc-dev, systemd-dev
-DEBTRANSFORM-RELEASE: 2
+DEBTRANSFORM-RELEASE: 3
 Debtransform-Tar: umbriel-3dbed23.tar.gz
 Checksums-Sha256:
  e0d76470be95b8800f27bd0abdaa6ff75976bdd2477dadc5bec026c44dfff716 5059893 umbriel-3dbed23.tar.gz

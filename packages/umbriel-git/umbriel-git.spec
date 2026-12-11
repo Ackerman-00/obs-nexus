@@ -4,7 +4,7 @@
 %global base_version    1.0.0
 Name:           umbriel-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        0
+Release:        1
 Summary:        Wayland compositor with scrolling and dwindle layouts
 License:        MIT
 Group:          System/GUI/Other
@@ -72,7 +72,7 @@ Compiled specifically for the Nexus repository via automated Git snapshot.
 %autosetup -n umbriel-%{commit}
 
 %build
-%meson -Db_lto=true -Dtests=disabled -Dharness=disabled -Dlocaled=enabled -Dtracy=disabled
+%meson -Db_lto=true -Dtests=disabled -Dharness=disabled -Dtracy=disabled
 %meson_build
 
 %install

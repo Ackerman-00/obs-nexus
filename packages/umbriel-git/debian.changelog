@@ -1,3 +1,9 @@
+umbriel-git (1.0.0+git20261210111826.3dbed23-2) unstable; urgency=medium
+
+  * Drop removed meson option localed (OBS: Unknown option "localed").
+
+ -- Ackerman-00 <noreply@example.com>  Fri, 11 Dec 2026 02:16:13 +0000
+
 umbriel-git (1.0.0+git20261210111826.3dbed23-1) unstable; urgency=medium
 
   * New upstream snapshot 3dbed23 (base 1.0.0).

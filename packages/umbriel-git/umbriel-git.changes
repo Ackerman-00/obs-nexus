@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 02:16:13 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.0.0+git20261210111826.3dbed23-1
+- Drop removed meson option localed (upstream meson_options.txt has no such option; OBS failed Unknown option on all targets)
+
+-------------------------------------------------------------------
 Thu Dec 10 11:40:45 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 1.0.0+git20261210111826.3dbed23-0
