@@ -168,7 +168,7 @@ run_pkg() {
   row="$(grep -E "^$pkg\|" tools/probes.txt)"
   [ -n "$row" ] || { echo "| $pkg | - | - | - | - | UNKNOWN-PACKAGE |"; return; }
   smoke="$(printf '%s' "$row" | cut -d'|' -f4)"
-  EXPECT_VER="$(expect_ver "$pkg/$pkg.spec")"
+  EXPECT_VER="$(expect_ver "packages/$pkg/$pkg.spec")"
   ART="$OUT/$pkg"; mkdir -p "$ART"
   : > "$ART/rows.txt"
 

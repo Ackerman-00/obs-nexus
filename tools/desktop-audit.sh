@@ -21,8 +21,8 @@ case "$tgt" in
   *) echo "unknown target $tgt" >&2; exit 2 ;;
 esac
 deb="$pkg"
-if [ -f "$pkg/$pkg.dsc" ]; then
-  deb=$(awk '/^Binary:/{print $2; exit}' "$pkg/$pkg.dsc")
+if [ -f "packages/$pkg/$pkg.dsc" ]; then
+  deb=$(awk '/^Binary:/{print $2; exit}' "packages/$pkg/$pkg.dsc")
 fi
 PKG="$pkg" DEB="$deb" REPO="$repo" TGT="$tgt" timeout "${TMO:-900}" docker run --rm -i --network host \
   -e PKG -e DEB -e REPO -e TGT "$img" bash -s <<'EOS'

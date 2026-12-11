@@ -121,7 +121,7 @@ probe() {
 run_one() {
   local pkg="$1" repo="$2" out="$3" deb raw verdict detail
   deb="$pkg"
-  [ -f "$pkg/$pkg.dsc" ] && deb=$(awk '/^Binary:/{print $2; exit}' "$pkg/$pkg.dsc")
+  [ -f "packages/$pkg/$pkg.dsc" ] && deb=$(awk '/^Binary:/{print $2; exit}' "packages/$pkg/$pkg.dsc")
   PIKA_DEB_FILE=""
   if [ -n "${ARTIFACT_DIR:-}" ]; then
     PIKA_DEB_FILE=$(ls -t "$ARTIFACT_DIR/$pkg"/*_amd64.deb "$ARTIFACT_DIR/$pkg"/*_all.deb 2>/dev/null | head -1 | xargs -r basename)
