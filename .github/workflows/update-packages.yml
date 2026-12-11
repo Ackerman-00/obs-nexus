@@ -245,9 +245,47 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -m "auto-update: sync spec files to latest upstream versions"
-          git fetch origin
-          git pull --rebase origin main
-          git push
+          pushed=0
+          for attempt in 1 2 3; do
+            git fetch origin
+            if ! git pull --rebase origin main; then
+              echo "rebase conflict on attempt $attempt; union-resolving changelogs"
+              if python3 - <<'PY' && GIT_EDITOR=true git rebase --continue; then
+          import subprocess, sys
+          files = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"], capture_output=True, text=True).stdout.split()
+          todo = [f for f in files if f.endswith(".changes") or f.endswith("debian.changelog")]
+          for path in todo:
+              out, state = [], None
+              for line in open(path, encoding="utf-8", errors="replace"):
+                  if line.startswith("<<<<<<<"):
+                      state = "ours"; continue
+                  if line.startswith("|||||||"):
+                      state = "base"; continue
+                  if line.startswith("=======") and state in ("ours", "base"):
+                      state = "theirs"; continue
+                  if line.startswith(">>>>>>>"):
+                      state = None; continue
+                  if state == "base":
+                      continue
+                  out.append(line)
+              open(path, "w", encoding="utf-8").write("".join(out))
+              subprocess.run(["git", "add", path], check=True)
+              print(f"union-resolved {path}")
+          left = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"], capture_output=True, text=True).stdout.strip()
+          print("unresolved:", left or "none")
+          sys.exit(1 if left else 0)
+          PY
+                :
+              else
+                git rebase --abort || true
+                echo "unresolvable rebase conflict; aborting loud"
+                exit 1
+              fi
+            fi
+            if git push; then pushed=1; break; fi
+            echo "push rejected on attempt $attempt; retrying"
+          done
+          [ "$pushed" = 1 ] || { echo "push retries exhausted"; exit 1; }
 
       - name: Check OBS Build Status
         id: obs_check
