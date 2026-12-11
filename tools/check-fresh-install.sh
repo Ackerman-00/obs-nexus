@@ -85,6 +85,21 @@ PY
 echo "== skills parity =="
 bash tools/check-skills.sh || FAIL=1
 
+echo "== update.sh sourced paths resolve =="
+python3 - <<'PY' || FAIL=1
+import glob, os, re, sys
+bad = []
+for f in sorted(glob.glob("packages/*/update.sh")):
+    pkg = os.path.dirname(f)
+    for m in re.finditer(r'(?:\.\s+|source\s+)"?((?:\.\./)+[A-Za-z0-9_./-]+)', open(f, errors="ignore").read()):
+        if not os.path.exists(os.path.normpath(os.path.join(pkg, m.group(1)))):
+            bad.append(f"{f}: {m.group(1)}")
+for b in bad:
+    print("FAIL unresolved sourced path:", b)
+print(f"OK   {len(glob.glob('packages/*/update.sh'))} update.sh sourced paths resolve" if not bad else "FAIL unresolved sourced path(s)")
+sys.exit(1 if bad else 0)
+PY
+
 if [ "$FAIL" -ne 0 ]; then
   echo "FRESH-INSTALL CHECK FAILED"
   exit 1

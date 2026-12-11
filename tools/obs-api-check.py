@@ -128,7 +128,7 @@ def drift():
     print("hunt: sources - OBS source API HTTP 200")
     gaps, unverified, checked = [], [], 0
     for dsc in sorted(glob.glob("packages/*/*.dsc")):
-        pkg = os.path.dirname(dsc)
+        pkg = os.path.basename(os.path.dirname(dsc))
         tar = dsc_tar(open(dsc, encoding="utf-8", errors="replace").read())
         if not tar:
             continue
@@ -187,6 +187,8 @@ def release_asset_missing(tag, spec_text, body):
         return False
     ver = tag.lstrip("v")
     src_base = src.group(1).rsplit("/", 1)[-1]
+    if "%" not in src_base:
+        return src_base not in assets
     exts = (".tar.gz", ".tar.xz", ".tar.zst", ".tar.bz2", ".tgz", ".zip", ".deb", ".rpm",
             ".AppImage", ".dmg", ".exe")
     ext = next((e for e in exts if src_base.endswith(e)), "")
@@ -750,6 +752,14 @@ def selftest():
         (release_asset_missing("v4.2", "Source0: https://github.com/Mibea/Hatter/archive/refs/tags/V4.2.tar.gz",
                                json.dumps({"assets": []})), False,
          "archive tag source is not a release asset"),
+        (release_asset_missing("1.26b",
+                               "Source0: %{url}/releases/download/%{version}/zen.linux-x86_64.tar.xz",
+                               json.dumps({"assets": [{"name": "zen.linux-x86_64.tar.xz"}]})), False,
+         "generic asset name without the version still satisfies the source"),
+        (release_asset_missing("1.26b",
+                               "Source0: %{url}/releases/download/%{version}/zen.linux-x86_64.tar.xz",
+                               json.dumps({"assets": [{"name": "zen.aarch64.AppImage"}]})), True,
+         "generic asset name absent is missing"),
         (cve_version("ghostty", {"ghostty": ("1.4.0", "0")}, {"ghostty": "1.4.0-96.3"}),
          ("1.4.0-96.3", "published"), "published NVR is the advisory basis"),
         (cve_version("ghostty", {"ghostty": ("1.4.0", "0")}, {}),

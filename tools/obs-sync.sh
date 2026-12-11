@@ -38,19 +38,19 @@ for pkg in "$@"; do
     continue
   fi
   if [ -n "${uploaded// /}" ]; then
-    receipt=$(python3 tools/obs-receipt.py --only "$uploaded" "$pkg")
+    receipt=$(python3 tools/obs-receipt.py --only "$uploaded" "packages/$pkg")
     rc=$?
     echo "$receipt" | sed 's/^/  /'
     [ "$rc" = 0 ] || fail=1
   fi
   # debtransform orig tarball: gitignored, must exist on OBS for the DEB targets
-  for dsc in "$pkg"/*.dsc; do
+  for dsc in "packages/$pkg"/*.dsc; do
     [ -f "$dsc" ] || continue
     tar=$(grep -E '^Debtransform-Tar:[[:space:]]*' "$dsc" | awk '{print $2}')
     [ -n "$tar" ] || continue
-    if [ -f "$pkg/$tar" ]; then
+    if [ -f "packages/$pkg/$tar" ]; then
       case " $remote " in *" $tar "*) ;; *)
-        code=$(curl -s -o /dev/null -w '%{http_code}' -u "$OBS_USER:$OBS_PASS" -T "$pkg/$tar" "$API/$pkg/$tar")
+        code=$(curl -s -o /dev/null -w '%{http_code}' -u "$OBS_USER:$OBS_PASS" -T "packages/$pkg/$tar" "$API/$pkg/$tar")
         echo "  PUT orig $tar -> HTTP $code"
         [ "$code" = "200" ] || fail=1
       ;; esac
@@ -58,7 +58,7 @@ for pkg in "$@"; do
   done
   # superseded source artifacts: unreferenced remote name whose stem a kept artifact owns
   export REMOTE_ARTIFACTS="$remote"
-  verdicts=$(python3 - "$pkg" <<'PY'
+  verdicts=$(python3 - "packages/$pkg" <<'PY'
 import os, re, sys
 pkg = sys.argv[1]
 ART = ('.tar.gz', '.tar.xz', '.tar.bz2', '.tar.zst', '.tgz', '.appimage', '.deb', '.rpm', '.zip')
@@ -89,7 +89,7 @@ PY
     esac
   done <<< "$verdicts"
   for f in $remote; do
-    [ -f "$pkg/$f" ] && continue
+    [ -f "packages/$pkg/$f" ] && continue
     case "$f" in
       *.spec|*.changes|*.dsc|debian.*|_service|*.rpmlintrc|*.desktop|*.patch|*.py) ;;
       *) continue ;;
@@ -98,7 +98,7 @@ PY
     echo "  DELETE stale $f -> HTTP $code"
     [ "$code" = "200" ] || fail=1
   done
-  if [ -f "$pkg/_service" ]; then
+  if [ -f "packages/$pkg/_service" ]; then
     code=$(curl -s -o /dev/null -w '%{http_code}' -u "$OBS_USER:$OBS_PASS" -X POST "$API/$pkg?cmd=runservice")
     echo "  runservice -> HTTP $code"
   else

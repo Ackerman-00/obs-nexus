@@ -66,7 +66,7 @@ def parse(body):
 
 
 def check(pkg, only=None):
-    code, body = fetch(pkg)
+    code, body = fetch(os.path.basename(os.path.normpath(pkg)))
     if code == 401:
         print(f"obs-receipt: {pkg} UNVERIFIED HTTP 401 (no credentials)")
         return 2
