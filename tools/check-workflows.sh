@@ -84,6 +84,24 @@ PY
 echo "== permission scopes =="
 python3 tools/workflow-valid.py .github/workflows/*.yml || FAIL=1
 
+echo "== keyless opencode auth =="
+# No stored credential to expire: a stale OPENCODE_AUTH_JSON hard-fails every
+# free model with "Reconnect OpenCode Console to continue" (fedora-nexus, 2026-12-09).
+if grep -rnE 'secrets\.OPENCODE_AUTH_JSON|opencode auth import' .github/workflows/; then
+  echo "FAIL workflows must run keyless - no OPENCODE_AUTH_JSON import"
+  FAIL=1
+else
+  echo "OK   no opencode credential import"
+fi
+
+echo "== docker refs float (latest/distro tags only, never pinned) =="
+if grep -rnE "(archlinux|opensuse/tumbleweed|debian|nixos/nix|nixpkgs/nix[a-z-]*):[0-9]|@sha256:" .github/workflows/ AGENTS.md tools/*.sh 2>/dev/null | grep -v "tools/check-workflows.sh"; then
+  echo "FAIL pinned docker image ref found - use a floating latest/distro tag"
+  FAIL=1
+else
+  echo "OK   no pinned docker refs"
+fi
+
 echo "== gate-verifier drift =="
 python3 tools/contract-drift.py || FAIL=1
 

@@ -74,8 +74,13 @@ jobs:
           NOTES="$RUNNER_TEMP/cascade-notes.txt"
           mapfile -t CASCADE < <(bash tools/model-cascade.sh 2>"$NOTES") || true
           if [ "${#CASCADE[@]}" -eq 0 ]; then
-            CASCADE=(opencode/deepseek-v4.1-flash-free)
+            mapfile -t CASCADE < <(awk 'NF && $0 !~ /^#/ {print "opencode/" $1}' tools/model-rank.txt | head -n 3)
           fi
+          if [ "${#CASCADE[@]}" -eq 0 ]; then
+            CASCADE=(opencode/muse-ember-1.1-free opencode/deepseek-v4.1-flash-free opencode/mimo-v2.6-flash-free)
+          fi
+          export MODEL="${CASCADE[0]}"
+          export OPENCODE_CONFIG_CONTENT="{\"agents\":{\"title\":{\"model\":\"${CASCADE[0]}\"}},\"websearch\":{\"provider\":\"random\"}}"
           MODEL_NOTES="$(cat "$NOTES" 2>/dev/null || true)"
           echo "free-model cascade: ${CASCADE[*]}"
           [ -n "$MODEL_NOTES" ] && echo "$MODEL_NOTES"
@@ -130,8 +135,6 @@ jobs:
           done
           exit 1
         env:
-          MODEL: opencode/deepseek-v4.1-flash-free
-          OPENCODE_CONFIG_CONTENT: '{"agents":{"title":{"model":"opencode/deepseek-v4.1-flash-free"}},"websearch":{"provider":"random"}}'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OBS_USER: ${{ secrets.OBS_USER }}

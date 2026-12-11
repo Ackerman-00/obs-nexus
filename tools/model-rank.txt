@@ -1,35 +1,31 @@
 # free-model cascade ranking - strongest first, in tiers
 # authority: opencode curated list > live catalog > published independent scores > vendor claims
-# order is set by the per-run web check in tools/sweep-prompt.md, not by hand
+# order synced from fedora-nexus 2026-12-11 (owner directive: muse-ember main, deepseek second)
 
-# tier 1 - independently scored leaders (re-checked 2026-12-05)
-# Terminal-Bench 2.1 90.6% highest open-weight score, ArtificialWatch open-weight coding index 70.8 (#13 overall) - sources: https://ai-tldr.dev/models/best/open-source-agentic-coding/ and https://artificialwatch.com/coding, read 2026-12-04
+# tier 1 - independently scored leaders
+# benchleader coding 2026-12-09: Muse Ember 1.1 71.3 vs DeepSeek 70.7; upcurrent.dev 2026-12-10 picks Muse Ember 1.1 Free for coding agents
+muse-ember-1.1-free
+# LiveBench 2.0 coding 80.4, highest open-weight model (deepinfra.com/blog/best-open-source-models-for-coding, 2026-11-17)
 deepseek-v4.1-flash-free
-# SiliconReport coding average 16 at #28, below DeepSeek's 25 at #18 - sources: https://www.siliconreport.com/benchmarks/best-ai-for-coding and https://artificialwatch.com/coding, read 2026-12-04
+# llmbenchmark.ai coding 54.8; fallback when the leader stalls
 mimo-v2.6-flash-free
 
 # tier 2 - scored, lower index or single-source
-# AA Intelligence Index 14 - source: artificialanalysis.ai/leaderboards/models fetched 2026-11-18
 nemotron-3.5-super-vl-free
-# AA Coding Index 48.3 estimated, medium confidence; SWE-bench Verified 74.2 vendor - source: Benchgap
-flint-40b-free
-
-# tier 3 - no independent coding score (live catalog re-verified 2026-12-04)
-# AA Intelligence Index 6 - source: artificialanalysis.ai/leaderboards/models fetched 2026-11-18
-nemotron-3.5-lightning-free
-# no independent score for the Flash variant (only base Hy4 scored, AA 35) - source: datalearner.com hy4-flash
-hy4-flash-free
-# no independent score; stealth model - source: OpenCode Zen catalog
-iceman-free
-# no independent score; anonymous stealth id - source: OpenCode Zen catalog
+# successor id for the retired flint-40b-free; 262K ctx, no re-confirmed independent score yet - source: https://opencode.ai/inference/v1/models 2026-12-09
+flint-v1.1-free
+# stealth id, 200K ctx, slowest median of the free roster - last resort for long edits
 big-pickle
-# no independent score; stealth id absent from the console table - sources: opencode.ai/docs/console/models and the live catalog
-seaglass-alpha-free
-# vendor-only DeepSWE 66.4 (Subquadratic's own table, no independent run yet); long-context specialist - sources: https://felloai.com/subq-savant/ and https://subq.ai/introducing-subq-savant, read 2026-12-04
-subq-savant-1.4-free
-# stealth preview, intelligence and coding index not yet scored, 1.05M context; small-model role only - source: https://commandcode.ai/models/tinsel-alpha-free, read 2026-12-05
-tinsel-alpha-free
 
-# vetoed by owner: glm-5.3-flash-free, jev-1.13-free
-# retired: beam-free (2026-12-02, live catalog)
-# leader re-checked 2026-12-06: live catalog 110 ids, 11 free ids, every ranked id resolves, only jev-1.13-free is unranked (owner veto), DeepSeek V4.1 Flash still leads on independent scores while SubQ Savant 1.4 and Tinsel Alpha have no independent coding run yet
+# tier 3 - no independent coding score (live catalog re-verified 2026-12-11)
+nemotron-3.5-lightning-free
+iceman-free
+seaglass-alpha-free
+# Hy4 flash launch 2026-11-16 (Tencent): long-horizon coding regressed vs Hy4
+hy4-flash-free
+# 4M-token reasoning chat model, tools + PDF input, no independent coding score - source: https://opencode.ai/inference/v1/models 2026-12-05
+subq-savant-1.4-free
+
+# vetoed by owner: glm-5.3-flash-free, jev-1.13-free (see EXCLUDE in tools/model-cascade.sh)
+# retired from the live catalog (cascade script, 2026-12-11): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free
+# live re-read 2026-12-11: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the 11 ids above and no unranked free id
