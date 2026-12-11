@@ -1,6 +1,6 @@
 #!/bin/bash
 SELF_DIR=$(cd "$(dirname "$0")" && pwd) || exit 1
-. "$SELF_DIR/../tools/upstream-guard.sh"
+. "$SELF_DIR/../../tools/upstream-guard.sh"
 cd "$SELF_DIR" || exit 1
 curl() { command curl --connect-timeout 20 --max-time 900 "$@"; }
 SPEC_FILE="omnirush-desktop.spec"

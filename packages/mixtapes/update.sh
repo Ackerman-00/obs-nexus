@@ -1,6 +1,6 @@
 #!/bin/bash
 cd "$(dirname "$0")" || exit 1
-. ../tools/upstream-guard.sh
+. ../../tools/upstream-guard.sh
 curl() { command curl --connect-timeout 20 --max-time 900 "$@"; }
 
 SPEC_FILE="mixtapes.spec"

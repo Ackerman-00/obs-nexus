@@ -1,6 +1,6 @@
 #!/bin/bash
 cd "$(dirname "$0")" || exit 1
-. ../tools/upstream-guard.sh
+. ../../tools/upstream-guard.sh
 curl() { command curl --connect-timeout 20 --max-time 900 "$@"; }
 
 SPEC_FILE="hermes-agent-desktop.spec"
@@ -20,10 +20,10 @@ TAGS_RAW=$(git ls-remote --tags "https://github.com/$GITHUB_REPO.git" 2>/dev/nul
 
 LATEST_TAG=$(echo "$TAGS_RAW" | awk '{print $2}' \
     | sed 's|refs/tags/||;s/\^{}//' \
-    | grep -E '^v0\.[0-9]+\.[0-9]+(\+canary\.[0-9]{8}T[0-9]{6}Z)?$' \
+    | grep -E '^v[0-9]{1,2}\.[0-9]+\.[0-9]+(\+canary\.[0-9]{8}T[0-9]{6}Z)?$' \
     | sort -uV | tail -1)
 if [ -z "$LATEST_TAG" ]; then
-    echo "Error: no stable v0.x.y tag found upstream."
+    echo "Error: no stable vX.Y.Z tag found upstream."
     exit 1
 fi
 

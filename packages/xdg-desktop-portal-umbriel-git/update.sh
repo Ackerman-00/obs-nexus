@@ -1,6 +1,6 @@
 #!/bin/bash
 cd "$(dirname "$0")" || exit 1
-. ../tools/upstream-guard.sh
+. ../../tools/upstream-guard.sh
 curl() { command curl --connect-timeout 20 --max-time 900 "$@"; }
 
 SPEC_FILE="xdg-desktop-portal-umbriel-git.spec"
@@ -28,8 +28,12 @@ fi
 SHORT_COMMIT=${LATEST_COMMIT:0:7}
 GITDATE=$(echo "$LATEST_DATE_RAW" | sed 's/[-T:Z]//g')
 CURRENT_COMMIT=$(grep -E "^%global commit" "$SPEC_FILE" | awk '{print $3}')
-BASE_VER=$(curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPO/$LATEST_COMMIT/meson.build" \
-    | grep -oP "^\s*version:\s*'\K[^']+" | head -1)
+BASE_VER=$(curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPO/$LATEST_COMMIT/VERSION" | tr -d '[:space:]' \
+    | grep -E '^[0-9]+\.[0-9]+' | head -1)
+if [ -z "$BASE_VER" ]; then
+    BASE_VER=$(curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPO/$LATEST_COMMIT/meson.build" \
+        | grep -oP "^\s*version:\s*'\K[^']+" | head -1)
+fi
 
 if [ -z "$BASE_VER" ]; then
     echo "Error: Failed to read base version from meson.build."
