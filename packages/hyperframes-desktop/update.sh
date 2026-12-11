@@ -20,6 +20,17 @@ if [ -z "$NEW_VERSION" ]; then echo "Could not read version."; exit 1; fi
 CURRENT_VERSION=$(grep -E "^Version:" "$SPEC_FILE" | awk '{print $2}')
 CURRENT_SHA=$(grep -E "^# sha256:" "$SPEC_FILE" | head -1 | awk '{print $3}')
 
+if ! python3 - "$CURRENT_VERSION" "$NEW_VERSION" <<'PY'
+import re, sys
+def key(v):
+    return [int(x) for x in re.findall(r"\d+", v)]
+sys.exit(0 if key(sys.argv[2]) > key(sys.argv[1]) else 1)
+PY
+then
+    echo "Feed serves $NEW_VERSION, not newer than packaged $CURRENT_VERSION; holding (no downgrade)."
+    exit 0
+fi
+
 if [ "$CURRENT_VERSION" = "$NEW_VERSION" ]; then
   if [ -z "$CURRENT_SHA" ] || [ "$NEW_SHA" = "$CURRENT_SHA" ]; then
     echo "Already up to date ($CURRENT_VERSION)."
