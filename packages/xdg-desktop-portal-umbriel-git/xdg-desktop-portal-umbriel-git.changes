@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 02:22:17 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.0.0+git20261208133744.605ae52-0
+- Port from fedora-nexus; portal built for Tumbleweed and Debian Forky/Sid
+
+-------------------------------------------------------------------
 Sun Dec 06 22:10:00 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - Package the upstream umbriel-global-shortcuts-editor binary (bindir), which
