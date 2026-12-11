@@ -642,6 +642,12 @@ def pins():
     return "ok"
 
 
+def probe_mismatch(rows, dirs):
+    # probes.txt keys are bare names; specs() keys are packages/<name> dirs
+    names = {os.path.basename(d) for d in dirs}
+    return sorted(names - set(rows)), sorted(set(rows) - names)
+
+
 def probes():
     path = "tools/probes.txt"
     if not os.path.isfile(path):
@@ -661,10 +667,9 @@ def probes():
             bad.append("%s listed twice (line %d)" % (pkg, n))
         if len(parts) < 2 or not parts[1]:
             bad.append("%s (line %d) has no install name" % (pkg, n))
-        rows[pkg] = parts[2] if len(parts) > 2 else ""
+        rows[pkg] = parts[3] if len(parts) > 3 else ""
     dirs = set(specs())
-    missing = sorted(dirs - set(rows))
-    unknown = sorted(set(rows) - dirs)
+    missing, unknown = probe_mismatch(rows, dirs)
     if missing or unknown or bad:
         print("hunt: probes - DEFECT %d rows for %d specs: %d missing, %d unknown, %d malformed"
               % (len(rows), len(dirs), len(missing), len(unknown), len(bad)))
@@ -811,6 +816,12 @@ def selftest():
         (recipe_version("packages/scenefx"), ("0.5", "0.5"), "no .dsc falls back to the spec version"),
         (recipe_version("no-such-package"), None, "unknown directory has no recipe version"),
         ("%" in recipe_version("packages/concat-unstable")[0], False, "macro version expanded from the spec"),
+        (probe_mismatch({"a", "b"}, {"packages/a", "packages/b"}), ([], []),
+         "probe rows match packages/ dirs by basename"),
+        (probe_mismatch({"a"}, {"packages/a", "packages/b"}), (["b"], []),
+         "missing probe row detected"),
+        (probe_mismatch({"a", "z"}, {"packages/a"}), ([], ["z"]),
+         "stale probe row detected"),
     ]
     for got, want, label in cases:
         if got != want:
