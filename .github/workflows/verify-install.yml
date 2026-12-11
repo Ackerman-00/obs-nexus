@@ -35,13 +35,15 @@ jobs:
         run: |
           python3 - "${{ github.event.inputs.packages }}" <<'PY'
           import glob, json, os, re, subprocess, sys
-          explicit = (sys.argv[1] if len(sys.argv) > 1 else "").split()
-          specs = sorted(os.path.dirname(p) for p in glob.glob("packages/*/*.spec"))
-          dsc = set(os.path.dirname(p) for p in glob.glob("packages/*/*.dsc"))
+          explicit = [os.path.basename(t.rstrip("/")) for t in (sys.argv[1] if len(sys.argv) > 1 else "").split()]
+          spec_dirs = sorted(os.path.dirname(p) for p in glob.glob("packages/*/*.spec"))
+          dirs = {os.path.basename(d): d for d in spec_dirs}
+          specs = sorted(dirs)
+          dsc = {os.path.basename(os.path.dirname(p)) for p in glob.glob("packages/*/*.dsc")}
           if not explicit and os.environ.get("EVENT_NAME") == "workflow_run":
               diff = subprocess.run(["git", "diff", "--name-only", "HEAD^", "HEAD"],
                                     capture_output=True, text=True)
-              touched = {p.split("/")[0] for p in diff.stdout.split() if "/" in p}
+              touched = {p.split("/")[1] for p in diff.stdout.split() if p.startswith("packages/") and len(p.split("/")) > 1}
               explicit = sorted(p for p in touched if p in specs)
               print("changed packages from the updater commit:", explicit)
 
@@ -61,7 +63,7 @@ jobs:
           def deb_binary(pkg):
               if pkg in probes and probes[pkg][1]:
                   return probes[pkg][1]
-              path = os.path.join(pkg, pkg + ".dsc")
+              path = os.path.join(dirs.get(pkg, pkg), pkg + ".dsc")
               if os.path.exists(path):
                   text = open(path, encoding="utf-8", errors="replace").read()
                   m = re.search(r"^Binary:\s*(\S+)", text, re.M)
@@ -79,8 +81,8 @@ jobs:
               deb = [p for p in specs if p in dsc]
               deb = [p for i, p in enumerate(deb) if i % shards == day % shards]
               rpm = [p for i, p in enumerate(specs) if i % shards == day % shards]
-          out["deb_matrix"] = json.dumps([{"dir": p, "bin": deb_binary(p)} for p in deb])
-          out["rpm_matrix"] = json.dumps([{"dir": p, "bin": rpm_name(p)} for p in rpm])
+          out["deb_matrix"] = json.dumps([{"dir": dirs[p], "bin": deb_binary(p)} for p in deb])
+          out["rpm_matrix"] = json.dumps([{"dir": dirs[p], "bin": rpm_name(p)} for p in rpm])
           for k, v in out.items():
               print(f"{k}={v}")
               with open(os.environ["GITHUB_OUTPUT"], "a") as fh:

@@ -94,6 +94,8 @@ for f in sorted(glob.glob("tools/*.sh") + glob.glob("tools/*.py") + glob.glob(".
     for i, l in enumerate(open(f, errors="ignore"), 1):
         if any(re.search(p, l) for p in pats):
             bad.append(f"{f}:{i}: {l.strip()}")
+        if f.startswith(".github/") and re.search(r'split\("/"\)\[0\]', l):
+            bad.append(f"{f}:{i}: {l.strip()}")
 for b in bad:
     print("FAIL bare pkg-dir path:", b)
 print("OK   no bare pkg-dir paths in tools/workflows/updaters" if not bad else "FAIL bare pkg-dir path(s)")
