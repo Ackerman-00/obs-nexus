@@ -218,7 +218,7 @@ one() {
   IFS='|' read -r pkg dnf_name deb_name smoke <<< "$row"
   [ -n "$pkg" ] || return 0
   [ -n "$dnf_name" ] || dnf_name="$pkg"
-  dsc=$(ls "$pkg"/*.dsc 2>/dev/null | head -1)
+  dsc=$(ls "packages/$pkg"/*.dsc 2>/dev/null | head -1)
   if [ -z "$deb_name" ] && [ -n "$dsc" ]; then
     deb_name=$(awk '/^Binary:/{print $2; exit}' "$dsc")
   fi

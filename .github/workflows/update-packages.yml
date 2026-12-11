@@ -295,7 +295,7 @@ jobs:
           collect_pkgs() {
             PKGS=""
             if [ -f .git_modified_files.txt ]; then
-              PKGS="$PKGS $(grep '/' .git_modified_files.txt | cut -d/ -f1 | sort -u)"
+              PKGS="$PKGS $(grep '^packages/' .git_modified_files.txt | cut -d/ -f2 | sort -u)"
             fi
             if [ -f .rebuild_packages.txt ]; then
               PKGS="$PKGS $(cat .rebuild_packages.txt)"
@@ -444,7 +444,7 @@ jobs:
 
           artifact_referenced() {
             local pkg="$1" name="$2" entry body
-            if grep -rqF --exclude='*.changes' --exclude='debian.changelog' -- "$name" "$pkg" 2>/dev/null; then
+            if grep -rqF --exclude='*.changes' --exclude='debian.changelog' -- "$name" "packages/$pkg" 2>/dev/null; then
               return 0
             fi
             for entry in $(curl -s -u "$OBS_USER:$OBS_PASS" "https://api.opensuse.org/source/home:ackerman/$pkg" \
@@ -479,7 +479,7 @@ jobs:
           trigger_build() {
             local pkg="$1" rc=0
             local enabled=0
-            if [ -f "$pkg/_service" ] && grep -oP '<service\b[^>]*>' "$pkg/_service" | grep -qv 'mode="disabled"'; then
+            if [ -f "packages/$pkg/_service" ] && grep -oP '<service\b[^>]*>' "packages/$pkg/_service" | grep -qv 'mode="disabled"'; then
               enabled=1
             fi
             if [ "$enabled" = "1" ]; then
@@ -528,22 +528,22 @@ jobs:
                 echo "    Uploading $filename to OBS..."
                 obs_mutate PUT "https://api.opensuse.org/source/home:ackerman/$pkg/$filename" -T "$filepath" \
                   || { echo "ERROR: upload of $pkg/$filename failed; OBS left as-is, next run's drift sync retries (job red on purpose)."; exit 1; }
-              done < <(find "$pkg" -maxdepth 1 -type f ! -name "update.sh" ! -name ".*")
+              done < <(find "packages/$pkg" -maxdepth 1 -type f ! -name "update.sh" ! -name ".*")
             done
 
             KEEP_FILE=$(mktemp)
-            keep_artifact_names "$pkg" > "$KEEP_FILE"
+            keep_artifact_names "packages/$pkg" > "$KEEP_FILE"
             for remote_file in $OBS_FILES; do
               case "$remote_file" in
                 *.tar.gz|*.tar.xz|*.tar.bz2|*.tar.zst|*.tgz|*.AppImage|*.appimage|*.rpm|*.deb|*.zip|cargo_config|vendor*|*.keyring)
-                  if [ ! -f "$pkg/$remote_file" ]; then
+                  if [ ! -f "packages/$pkg/$remote_file" ]; then
                     case "$remote_file" in
                       cargo_config|vendor*|*.keyring)
                         echo "    Keeping remote source artifact (no local copy to re-upload): $remote_file"
                         continue
                         ;;
                     esac
-                    verdict=$(artifact_verdict "$pkg" "$remote_file" "$KEEP_FILE")
+                    verdict=$(artifact_verdict "packages/$pkg" "$remote_file" "$KEEP_FILE")
                     if [ "${verdict%%:*}" = "DELETE" ]; then
                       if artifact_referenced "$pkg" "$remote_file"; then
                         echo "    Keeping $remote_file (still referenced by the OBS recipe)"
@@ -559,13 +559,13 @@ jobs:
                   fi
                   ;;
               esac
-              dsc_file=$(ls "$pkg"/*.dsc 2>/dev/null | head -1)
+              dsc_file=$(ls "packages/$pkg"/*.dsc 2>/dev/null | head -1)
               if [ -n "$dsc_file" ] && grep -qE "^Debtransform-Tar:[[:space:]]*$remote_file[[:space:]]*$" "$dsc_file" \
-                 && [ ! -f "$pkg/$remote_file" ]; then
+                 && [ ! -f "packages/$pkg/$remote_file" ]; then
                 echo "    Keeping Debtransform-Tar named by $(basename "$dsc_file") (no local copy): $remote_file"
                 continue
               fi
-              if [ ! -f "$pkg/$remote_file" ] || [ "$remote_file" == "update.sh" ]; then
+              if [ ! -f "packages/$pkg/$remote_file" ] || [ "$remote_file" == "update.sh" ]; then
                 echo "    Deleting obsolete file from OBS: $remote_file"
                 obs_mutate DELETE "https://api.opensuse.org/source/home:ackerman/$pkg/$remote_file" \
                   || { echo "ERROR: delete of $pkg/$remote_file failed (stale weight only, retried next run)."; exit 1; }
@@ -576,16 +576,16 @@ jobs:
           }
 
           echo "==> Pruning superseded source artifacts on OBS..."
-          for pkg_dir in */; do
-            pkg="${pkg_dir%/}"
+          for pkg_dir in packages/*/; do
+            pkg=$(basename "$pkg_dir")
             ls "$pkg_dir"*.spec >/dev/null 2>&1 || continue
             KEEP_FILE=$(mktemp)
-            keep_artifact_names "$pkg" > "$KEEP_FILE"
+            keep_artifact_names "packages/$pkg" > "$KEEP_FILE"
             [ -s "$KEEP_FILE" ] || { rm -f "$KEEP_FILE"; continue; }
             echo " -> $pkg keep-set: $(tr '\n' ' ' < "$KEEP_FILE")"
             OBS_PRUNE=$(curl -s -u "$OBS_USER:$OBS_PASS" "https://api.opensuse.org/source/home:ackerman/$pkg" | grep -oP '(?<=<entry name=")[^"]+' || true)
             for remote_file in $OBS_PRUNE; do
-              verdict=$(artifact_verdict "$pkg" "$remote_file" "$KEEP_FILE")
+              verdict=$(artifact_verdict "packages/$pkg" "$remote_file" "$KEEP_FILE")
               [ "${verdict%%:*}" = "DELETE" ] || continue
               if artifact_referenced "$pkg" "$remote_file"; then
                 echo " -> Keeping $remote_file (still referenced by the OBS recipe)"
@@ -616,8 +616,8 @@ jobs:
               printf '%s' ""
             fi
           }
-          for pkg_dir in */; do
-            pkg="${pkg_dir%/}"
+          for pkg_dir in packages/*/; do
+            pkg=$(basename "$pkg_dir")
             ls "$pkg_dir"*.spec >/dev/null 2>&1 || continue
             spec_file=$(ls "$pkg_dir"*.spec | head -1)
             OBS_XML=$(curl -s -u "$OBS_USER:$OBS_PASS" "https://api.opensuse.org/source/home:ackerman/$pkg" || true)
@@ -636,11 +636,11 @@ jobs:
                 DRIFT=1
                 break
               fi
-            done < <(git ls-files "$pkg")
+            done < <(git ls-files "packages/$pkg")
             if [ "$DRIFT" != "1" ]; then
               continue
             fi
-            if [ ! -f "$pkg/_service" ]; then
+            if [ ! -f "packages/$pkg/_service" ]; then
               ART_OK=1
               while IFS= read -r srcline; do
                 srcval=$(printf '%s' "$srcline" | sed 's/^[[:space:]]*Source[0-9]*:[[:space:]]*//')
@@ -651,7 +651,7 @@ jobs:
                   srcval="$expanded"
                 done
                 base=$(basename "$srcval")
-                if [ -n "$base" ] && [ ! -f "$pkg/$base" ]; then
+                if [ -n "$base" ] && [ ! -f "packages/$pkg/$base" ]; then
                   echo " -> $pkg: source artifact '$base' not in local tree; deferring drift-sync"
                   ART_OK=0
                   break
@@ -665,7 +665,7 @@ jobs:
           done
 
           for pkg in $(printf '%s\n' $PKGS_TO_SYNC | sort -u); do
-            if [ -z "$pkg" ] || [ ! -d "$pkg" ]; then
+            if [ -z "$pkg" ] || [ ! -d "packages/$pkg" ]; then
               continue
             fi
             echo " -> Syncing package: $pkg"
@@ -673,7 +673,7 @@ jobs:
           done
 
           OBS_ALL_PKGS=$(curl -s -u "$OBS_USER:$OBS_PASS" "https://api.opensuse.org/source/home:ackerman" | grep -oP '(?<=<entry name=")[^"]+' || true)
-          for pkg_dir in */; do
+          for pkg_dir in packages/*/; do
             pkg=$(basename "$pkg_dir")
             if [ ! -f "$pkg_dir"*.spec ] 2>/dev/null; then
               continue
