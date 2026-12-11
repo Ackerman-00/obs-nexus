@@ -71,10 +71,15 @@ def fetch(url: str, timeout: int = 60) -> bytes:
     raise last
 
 
+def pkg_root() -> str:
+    base = os.path.join(REPO_ROOT, "packages")
+    return base if os.path.isdir(base) else REPO_ROOT
+
 def local_packages() -> list[str]:
     out = []
-    for entry in sorted(os.listdir(REPO_ROOT)):
-        path = os.path.join(REPO_ROOT, entry)
+    base = pkg_root()
+    for entry in sorted(os.listdir(base)):
+        path = os.path.join(base, entry)
         if not os.path.isdir(path):
             continue
         if any(f.endswith(".spec") for f in os.listdir(path)):
@@ -133,7 +138,7 @@ def debian_packages(url: str) -> dict[str, str]:
 
 
 def spec_version(pkg: str) -> str:
-    spec = os.path.join(REPO_ROOT, pkg, pkg + ".spec")
+    spec = os.path.join(pkg_root(), pkg, pkg + ".spec")
     with open(spec, encoding="utf-8") as handle:
         for line in handle:
             if line.startswith("Version:"):
@@ -142,7 +147,7 @@ def spec_version(pkg: str) -> str:
 
 
 def deb_name(pkg: str) -> str | None:
-    control = os.path.join(REPO_ROOT, pkg, "debian.control")
+    control = os.path.join(pkg_root(), pkg, "debian.control")
     if not os.path.isfile(control):
         return None
     with open(control, encoding="utf-8") as handle:
@@ -228,7 +233,7 @@ def pika_versions(term: str, timeout: int = 60) -> dict[str, list[tuple[str, str
 
 def declares_replacement(pkg: str, distro_name: str) -> bool:
     """Both fields are required: Provides alone keeps the file conflict."""
-    spec = os.path.join(REPO_ROOT, pkg, pkg + ".spec")
+    spec = os.path.join(pkg_root(), pkg, pkg + ".spec")
     try:
         text = open(spec, encoding="utf-8").read()
     except OSError:
@@ -303,15 +308,15 @@ def main() -> int:
     for pkg in packages:
         if pkg in FORBIDDEN:
             fails.append(f"{pkg}: forbidden package present (owner order: distro ships it, never repackage)")
-        spec_path = os.path.join(REPO_ROOT, pkg, pkg + ".spec")
+        spec_path = os.path.join(pkg_root(), pkg, pkg + ".spec")
         with open(spec_path, encoding="utf-8") as handle:
             spec = handle.read()
         if not re.search(r"^ExclusiveArch:\s*x86_64\s*$", spec, re.M):
             fails.append(f"{pkg}: spec missing 'ExclusiveArch: x86_64'")
-        has_dsc = os.path.isfile(os.path.join(REPO_ROOT, pkg, pkg + ".dsc"))
+        has_dsc = os.path.isfile(os.path.join(pkg_root(), pkg, pkg + ".dsc"))
         if pkg in RPM_ONLY and has_dsc:
             fails.append(f"{pkg}: RPM-only package still carries a Debian recipe ({pkg}.dsc)")
-        control = os.path.join(REPO_ROOT, pkg, "debian.control")
+        control = os.path.join(pkg_root(), pkg, "debian.control")
         if has_dsc and os.path.isfile(control):
             with open(control, encoding="utf-8") as handle:
                 arch = re.search(r"^Architecture:\s*(\S+)", handle.read(), re.M)
