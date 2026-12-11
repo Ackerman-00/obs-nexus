@@ -36,7 +36,7 @@ grep -qi "DOCKER BATTLE TEST\|opensuse/tumbleweed\|zypper.*in" <<< "$content" &&
 spec_missing=$( { grep -L "resources/app-update\.yml" packages/*/*.spec 2>/dev/null || true; } | wc -l )
 [[ "$spec_missing" -eq 0 ]] && pass "in-app updater strip present in all specs" || fail "$spec_missing specs lack the in-app updater strip"
 rules_gap=""
-for rules in */debian.rules; do
+for rules in packages/*/debian.rules; do
   [[ -f "$rules" ]] || continue
   if grep -qE 'payload/opt/|squashfs-root|linux-unpacked' "$rules" && ! grep -q "app-update\.yml" "$rules"; then rules_gap="$rules_gap $rules"; fi
 done

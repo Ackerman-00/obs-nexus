@@ -25,7 +25,7 @@ docker run --rm -v "$PWD":/work -w /work "$IMG" bash -lc '
       if spec-cleaner -d "$spec" >/tmp/sc 2>&1; then sc_ok=$((sc_ok+1)); else echo "SPEC_CLEANER_FAIL $spec"; bad=$((bad+1)); fi
     fi
   done
-  for rules in */debian.rules; do
+  for rules in packages/*/debian.rules; do
     make -n -f "$rules" >/dev/null 2>&1 || { echo "RULES_FAIL $rules"; bad=$((bad+1)); }
     grep -q "^#!/usr/bin/make -f" "$rules" || { echo "RULES_SHEBANG_MISSING $rules"; bad=$((bad+1)); }
   done
