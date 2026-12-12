@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sat Dec 12 00:22:16 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.2.14+git20261211225748.1fe16cc-0
+- Update concat-unstable to base 0.2.14 + main 1fe16cc
+
+-------------------------------------------------------------------
 Thu Dec 10 11:51:54 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.2.14+git20261210094644.22fdea9-0
