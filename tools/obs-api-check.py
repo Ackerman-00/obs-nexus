@@ -188,11 +188,13 @@ def release_asset_missing(tag, spec_text, body):
     ver = tag.lstrip("v")
     src_base = src.group(1).rsplit("/", 1)[-1]
     if "%" not in src_base:
-        return src_base not in assets
+        cur = spec_version(spec_text) or ""
+        cand = src_base.replace(cur, ver) if cur else src_base
+        return cand.lower() not in {a.lower() for a in assets}
     exts = (".tar.gz", ".tar.xz", ".tar.zst", ".tar.bz2", ".tgz", ".zip", ".deb", ".rpm",
             ".AppImage", ".dmg", ".exe")
-    ext = next((e for e in exts if src_base.endswith(e)), "")
-    return not any(ver in a and a.endswith(ext) for a in assets)
+    ext = next((e for e in exts if src_base.lower().endswith(e.lower())), "")
+    return not any(ver in a and a.lower().endswith(ext.lower()) for a in assets)
 
 
 def upstream_versions():
@@ -760,6 +762,14 @@ def selftest():
                                "Source0: %{url}/releases/download/%{version}/zen.linux-x86_64.tar.xz",
                                json.dumps({"assets": [{"name": "zen.aarch64.AppImage"}]})), True,
          "generic asset name absent is missing"),
+        (release_asset_missing("0.121.3",
+                               "Version:        0.121.0\nSource0: https://github.com/koharu-rs/koharu/releases/download/0.121.0/koharu_0.121.0_amd64.deb",
+                               json.dumps({"assets": [{"name": "Koharu_0.121.3_amd64.deb"}]})), False,
+         "literal old version substituted, asset case differs"),
+        (release_asset_missing("0.121.3",
+                               "Version:        0.121.0\nSource0: https://github.com/koharu-rs/koharu/releases/download/0.121.0/koharu_0.121.0_amd64.deb",
+                               json.dumps({"assets": [{"name": "Koharu_0.121.3_aarch64.deb"}]})), True,
+         "literal old version substituted, amd64 asset absent"),
         (cve_version("ghostty", {"ghostty": ("1.4.0", "0")}, {"ghostty": "1.4.0-96.3"}),
          ("1.4.0-96.3", "published"), "published NVR is the advisory basis"),
         (cve_version("ghostty", {"ghostty": ("1.4.0", "0")}, {}),
