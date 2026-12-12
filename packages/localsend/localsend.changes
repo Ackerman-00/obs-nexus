@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sat Dec 12 13:29:54 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.19.1-0
+- Update localsend to v1.19.1
+
+-------------------------------------------------------------------
 Tue Nov 24 19:05:00 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - %files: match the desktop entry by glob. Upstream 1.19.0 renamed it
