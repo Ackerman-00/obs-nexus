@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 12 07:19:20 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.1.0.b1673-4
+- Fix usr/bin link: upstream renamed usr/bin/hyperframes to
+  hyperframes-desktop in b1673, symlink now keyed on the payload
+  binary so the RPM builds and the DEB ships the command again
+
+-------------------------------------------------------------------
 Sat Dec 12 07:14:40 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.1.0.b1673-3

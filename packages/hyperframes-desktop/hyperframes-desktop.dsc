@@ -5,5 +5,5 @@ Architecture: amd64
 Version: 0.1.0.b1673
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), binutils, xz-utils, zstd
-DEBTRANSFORM-RELEASE: 3
+DEBTRANSFORM-RELEASE: 4
 Debtransform-Tar: hyperframes-desktop-0.1.0.b1673.tar.gz

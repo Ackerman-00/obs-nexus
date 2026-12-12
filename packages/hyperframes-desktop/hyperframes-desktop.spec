@@ -4,7 +4,7 @@
 Name:           hyperframes-desktop
 Version:        0.1.0.b1673
 # sha256:  6c5aef268ffd40dadc7c1c14305758cc44d429cf72f91255120b5710729c642a
-Release:        3
+Release:        4
 Summary:        HyperFrames Studio (Electron)
 License:        Apache-2.0 AND MIT AND BSD-3-Clause
 Group:          Productivity/Multimedia/Video/Editors and Convertors
@@ -75,7 +75,7 @@ else echo "ERROR: unexpected data.tar compression" >&2; exit 1; fi
 install -d %{buildroot}/opt %{buildroot}%{_datadir} %{buildroot}%{_bindir} %{buildroot}%{_datadir}/applications
 if [ -d opt/hyperframes ]; then cp -a opt/hyperframes %{buildroot}/opt/; fi
 if [ -d usr/share ]; then cp -a usr/share/* %{buildroot}%{_datadir}/; fi
-if [ -L usr/bin/hyperframes ] || [ -e usr/bin/hyperframes ]; then ln -sf /opt/hyperframes/HyperFrames %{buildroot}%{_bindir}/hyperframes; fi
+if [ -e opt/hyperframes/HyperFrames ]; then ln -sf /opt/hyperframes/HyperFrames %{buildroot}%{_bindir}/hyperframes; fi
 find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/package-type' -o -path '*/resources/build.json' \) -delete 2>/dev/null || true
 
 %files
