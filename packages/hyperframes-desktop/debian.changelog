@@ -1,5 +1,12 @@
 hyperframes-desktop (0.1.0.b1673-1) unstable; urgency=medium
 
+  * Ship hyperframes-desktop symlink too: upstream b1673 desktop
+    entry Execs /usr/bin/hyperframes-desktop.
+
+ -- Ackerman-00 <noreply@example.com>  Sat, 12 Dec 2026 07:37:46 +0000
+
+hyperframes-desktop (0.1.0.b1673-1) unstable; urgency=medium
+
   * Fix usr/bin link: upstream renamed usr/bin/hyperframes to
     hyperframes-desktop in b1673; link now keyed on the payload
     binary, so the DEB ships the command again.

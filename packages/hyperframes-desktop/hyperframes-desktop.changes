@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 07:37:46 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.1.0.b1673-5
+- Ship hyperframes-desktop symlink too: upstream b1673 desktop
+  entry Execs /usr/bin/hyperframes-desktop (desktop-audit catch)
+
+-------------------------------------------------------------------
 Sat Dec 12 07:19:20 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.1.0.b1673-4
