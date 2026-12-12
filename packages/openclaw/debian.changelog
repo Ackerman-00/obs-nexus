@@ -1,3 +1,9 @@
+openclaw (2026.12.10-1) unstable; urgency=medium
+
+  * New upstream release 2026.12.10.
+
+ -- Ackerman-00 <noreply@example.com>  Sat, 12 Dec 2026 07:13:10 +0000
+
 openclaw (2026.12.8-1) unstable; urgency=medium
 
   * New upstream release 2026.12.8.
