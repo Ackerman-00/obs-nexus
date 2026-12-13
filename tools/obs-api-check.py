@@ -169,6 +169,11 @@ def spec_behind(tag, text):
     return not rev_seen(tag, text)
 
 
+def head_tracked(update_sh_text):
+    # updater reads branch HEAD, so a commit pin must match HEAD even when tags exist
+    return "commits/main" in update_sh_text or "commits/HEAD" in update_sh_text
+
+
 def commit_behind(pin, head):
     """A -git pin matches HEAD by commit prefix; any other commit is behind."""
     if not pin or not head:
@@ -208,6 +213,25 @@ def upstream_versions():
         if not m:
             continue
         owner, repo = m.group(1), m.group(2)
+        head_done = False
+        pin0 = re.search(r"(?m)^%global commit\s+([0-9a-f]{7,40})", txt)
+        upd = os.path.join(os.path.dirname(sp), "update.sh")
+        if pin0 and os.path.isfile(upd) and head_tracked(open(upd, encoding="utf-8", errors="replace").read()):
+            code_h, body_h = get(f"https://api.github.com/repos/{owner}/{repo}/commits/HEAD")
+            head = ""
+            if code_h == 200:
+                try:
+                    head = json.loads(body_h).get("sha", "")
+                except Exception:
+                    head = ""
+            if head:
+                checked += 1
+                head_done = True
+                if commit_behind(pin0.group(1), head):
+                    bad.append(f"{os.path.dirname(sp)} pinned commit {pin0.group(1)[:7]} != HEAD {head[:7]}")
+            else:
+                print(f"hunt: upstream-versions - UNVERIFIED {owner}/{repo} commits HTTP {code_h}")
+            time.sleep(1)
         code, body = get(f"https://api.github.com/repos/{owner}/{repo}/releases/latest")
         if code != 200:
             code_t, body_t = get(f"https://api.github.com/repos/{owner}/{repo}/tags?per_page=100")
@@ -228,7 +252,7 @@ def upstream_versions():
                     time.sleep(1)
                     continue
                 pin = re.search(r"(?m)^%global commit\s+([0-9a-f]{7,40})", txt)
-                if pin:
+                if pin and not head_done:
                     code_h, body_h = get(f"https://api.github.com/repos/{owner}/{repo}/commits/HEAD")
                     head = ""
                     if code_h == 200:
@@ -742,6 +766,9 @@ def selftest():
         (commit_behind("fb94dc1f137ea0bc37d7a484ab9860c28c7b7462",
                        "fb94dc1f137ea0bc37d7a484ab9860c28c7b7462"), False, "git pin equal to HEAD"),
         (commit_behind("fb94dc1", "fb94dc1f137ea0bc37d7a484ab9860c28c7b7462"), False, "short pin is a HEAD prefix"),
+        (head_tracked('API=$(curl -sL "https://api.github.com/repos/x/y/commits/main")'), True, "updater reads commits/main"),
+        (head_tracked('API=$(curl -sL "https://api.github.com/repos/x/y/commits/HEAD")'), True, "updater reads commits/HEAD"),
+        (head_tracked('git ls-remote --tags https://github.com/x/y.git'), False, "tag-tracked updater is not HEAD-tracked"),
         (release_asset_missing("v2026.11.7",
                                "Source0: %{url}/releases/download/v2026.11.7/OpenClaw-2026.11.7-amd64.deb",
                                json.dumps({"assets": [{"name": "latest.json"},
