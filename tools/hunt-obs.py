@@ -196,6 +196,15 @@ def published_verdict(pub, spec, info):
     return "behind"
 
 
+def pin_verdict(published, pinned, info):
+    """A snapshot pin is current only when the published NVR carries it verbatim."""
+    if published.startswith(pinned):
+        return "ok"
+    if info.get("busy") or (set(info.get("codes", ())) & INFLIGHT_STATES):
+        return "inflight"
+    return "behind"
+
+
 def published():
     local = specs()
     debs = deb_binaries()
@@ -248,7 +257,20 @@ def published():
                 missing.append("%s missing from %s" % (want, target))
                 continue
             if "%" in raw:
-                uncomparable += 1
+                expanded = meta["version"]
+                if "%" in expanded:
+                    uncomparable += 1
+                    continue
+                compared += 1
+                info = states.get(d, {})
+                if pin_verdict(names[want], expanded, info) == "ok":
+                    continue
+                if info.get("busy") or (set(info.get("codes", ())) & INFLIGHT_STATES):
+                    inflight.append("%s on %s serves %s while %s builds"
+                                    % (want, target, names[want], expanded))
+                else:
+                    behind.append("%s on %s serves %s, spec pins %s"
+                                  % (want, target, names[want], expanded))
                 continue
             pub, spec_v = vprefix(names[want]), vprefix(meta["version"])
             if not (pub and spec_v):
@@ -798,6 +820,15 @@ def selftest():
         (published_verdict("0.85.7", "0.86.0", {"busy": True, "codes": {"succeeded"}}), "inflight", "repo still publishing"),
         (published_verdict("0.85.7", "0.86.0", {"busy": False, "codes": {"succeeded"}}), "behind", "trailing index, repo finished"),
         (published_verdict("0.86.0", "0.86.0", {"busy": False, "codes": {"succeeded"}}), "ok", "index at the spec"),
+        (pin_verdict("1.0.0+git20261213204156.1fe24c1-3.1",
+                     "1.0.0+git20261213204156.1fe24c1", {}), "ok", "rpm NVR carries the pinned commit"),
+        (pin_verdict("1.0.0+git20261213183636.cec1474-1+3.1",
+                     "1.0.0+git20261213183636.cec1474", {}), "ok", "deb NVR carries the pinned commit"),
+        (pin_verdict("1.0.0+git20261213115244.ad1c249-3.1",
+                     "1.0.0+git20261213204156.1fe24c1", {}), "behind", "stale commit published"),
+        (pin_verdict("1.0.0+git20261213115244.ad1c249-3.1",
+                     "1.0.0+git20261213204156.1fe24c1",
+                     {"busy": True, "codes": {"building"}}), "inflight", "stale commit while rebuilding"),
         (cna_unaffected({"containers": {"cna": {"affected": [{"versions": [
             {"version": "1.3.0", "status": "affected"},
             {"version": "1.3.1", "status": "affected"},
