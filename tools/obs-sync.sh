@@ -101,10 +101,10 @@ PY
   if [ -f "packages/$pkg/_service" ]; then
     code=$(curl -s -o /dev/null -w '%{http_code}' -u "$OBS_USER:$OBS_PASS" -X POST "$API/$pkg?cmd=runservice")
     echo "  runservice -> HTTP $code"
-  else
-    code=$(curl -s -o /dev/null -w '%{http_code}' -u "$OBS_USER:$OBS_PASS" -X POST "$API/$pkg?cmd=rebuild")
-    echo "  rebuild -> HTTP $code"
+    [ "$code" = "200" ] || fail=1
   fi
+  code=$(curl -s -o /dev/null -w '%{http_code}' -u "$OBS_USER:$OBS_PASS" -X POST "$API/$pkg?cmd=rebuild")
+  echo "  rebuild -> HTTP $code"
   [ "$code" = "200" ] || fail=1
 done
 exit $fail
