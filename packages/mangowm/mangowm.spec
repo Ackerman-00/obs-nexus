@@ -3,14 +3,13 @@
 %global scenefx_ver    0.5
 Name:           mangowm
 Version:        0.19.15
-Release:        1
+Release:        2
 Summary:        Practical and powerful Wayland compositor (dwm-like, wlroots-based)
 License:        GPL-3.0-or-later
 Group:          System/GUI/Other
 URL:            https://github.com/mangowm/mango
 Source0:        mangowm-%{version}.tar.gz
 BuildRequires:  fdupes
-BuildRequires:  gcc-c++
 BuildRequires:  meson >= 1.0.0
 BuildRequires:  ninja
 BuildRequires:  pkgconfig

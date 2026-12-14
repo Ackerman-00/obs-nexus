@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 06:50:00 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.5-1
+- Drop the dead gcc-c++ BuildRequires: project() declares C only and the
+  tree has no C++ source
+
+-------------------------------------------------------------------
 Wed Oct 14 18:15:00 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.5-0

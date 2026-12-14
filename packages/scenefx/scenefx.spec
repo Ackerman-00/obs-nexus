@@ -1,13 +1,12 @@
 Name:           scenefx
 Version:        0.5
-Release:        0
+Release:        1
 Summary:        Wayland compositor effects library (for wlroots 0.20)
 License:        MIT
 Group:          Development/Libraries/Other
 URL:            https://github.com/wlrfx/scenefx
 Source0:        scenefx-%{version}.tar.gz
 BuildRequires:  fdupes
-BuildRequires:  gcc-c++
 BuildRequires:  meson >= 1.3.0
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
