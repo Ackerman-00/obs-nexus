@@ -10,7 +10,7 @@ Homepage: https://github.com/ghostty-org/ghostty
 Package: ghostty
 Architecture: amd64
 Depends: ${shlibs:Depends}, ${misc:Depends}, hicolor-icon-theme, ncurses-term
-Recommends: python3-nautilus
+Recommends: python3-nautilus, xdg-desktop-portal
 Description: Cross-platform terminal emulator
  Ghostty is a fast, feature-rich, and cross-platform terminal emulator
  that uses platform-native UI and GPU acceleration.

@@ -4,7 +4,7 @@
 
 Name:           ghostty
 Version:        1.4.0
-Release:        1
+Release:        2
 Summary:        Cross-platform terminal emulator
 License:        MIT AND OFL-1.1
 Group:          System/X11/Terminals
@@ -53,6 +53,7 @@ Requires:       hicolor-icon-theme
 Requires:       terminfo
 Requires:       terminfo-ghostty
 Recommends:     python3-nautilus
+Recommends:     xdg-desktop-portal
 
 %description
 Ghostty is a fast, feature-rich, and cross-platform terminal

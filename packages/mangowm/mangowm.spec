@@ -3,7 +3,7 @@
 %global scenefx_ver    0.5
 Name:           mangowm
 Version:        0.19.15
-Release:        0
+Release:        1
 Summary:        Practical and powerful Wayland compositor (dwm-like, wlroots-based)
 License:        GPL-3.0-or-later
 Group:          System/GUI/Other
@@ -37,6 +37,8 @@ Requires:       Mesa-dri
 Requires:       Mesa-libEGL1
 Requires:       hwdata
 Requires:       xwayland
+Recommends:     xdg-desktop-portal
+Recommends:     xdg-desktop-portal-wlr
 ExclusiveArch:  x86_64
 
 %description
