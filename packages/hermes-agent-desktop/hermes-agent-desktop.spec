@@ -2,10 +2,10 @@
 %global __requires_exclude_from ^/opt/HermesDesktop/.*$
 %global __provides_exclude_from ^/opt/HermesDesktop/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/HermesDesktop/.*$
-%global commit          0d1146454c1f98757ec420f14ab480c29dc8367e
-%global shortcommit     0d11464
-%global gitdate         20261212192407
-%global base_version    1.0.3
+%global commit          3158e0779add50282a6fa69e16e4eb2a26a9a623
+%global shortcommit     3158e07
+%global gitdate         20261214122636
+%global base_version    1.0.4
 Name:           hermes-agent-desktop
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
 Release:        0
