@@ -1,3 +1,9 @@
+noctalia-greeter (1.7.3+git20261215190603.6d716f5-2) unstable; urgency=medium
+
+  * Correct the stale Source0 sha256 pin to the OBS tarball hash.
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 16 Dec 2026 13:46:01 +0000
+
 noctalia-greeter (1.7.3+git20261215190603.6d716f5-1) unstable; urgency=medium
 
   * New upstream snapshot 6d716f5 (base 1.7.3).

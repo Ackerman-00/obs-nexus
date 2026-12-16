@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 16 13:46:01 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.7.3+git20261215190603.6d716f5-1
+- Correct the stale Source0 sha256 pin to the OBS tarball hash
+
+-------------------------------------------------------------------
 Wed Dec 16 03:08:00 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 1.7.3+git20261215190603.6d716f5-0

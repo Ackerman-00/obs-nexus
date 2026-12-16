@@ -14,5 +14,5 @@ Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, pkg-config,
  libxcb-randr0-dev, libxcb-render0-dev, libxcb-shape0-dev,
  libxcb-xfixes0-dev, libgles-dev, libegl-dev, libglib2.0-dev,
  libpango1.0-dev
-DEBTRANSFORM-RELEASE: 1
+DEBTRANSFORM-RELEASE: 2
 Debtransform-Tar: noctalia-greeter-6d716f5.tar.gz

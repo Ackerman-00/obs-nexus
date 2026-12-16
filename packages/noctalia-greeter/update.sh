@@ -61,6 +61,10 @@ if [ "$CURRENT_COMMIT" != "$LATEST_COMMIT" ] || ! [ -f "noctalia-greeter-$SHORT_
     fi
 fi
 
+if grep -q '^# sha256:' "$SPEC_FILE"; then
+    TAR_SHA=$(sha256sum "noctalia-greeter-$SHORT_COMMIT.tar.gz" | awk '{print $1}')
+    sed -i -E "0,/^# sha256:/s|^# sha256:.*|# sha256: $TAR_SHA|" "$SPEC_FILE"
+fi
 sed -i -E "s/^%global commit.*/%global commit          $LATEST_COMMIT/" "$SPEC_FILE"
 sed -i -E "s/^%global shortcommit.*/%global shortcommit     $SHORT_COMMIT/" "$SPEC_FILE"
 sed -i -E "s/^%global gitdate.*/%global gitdate         $GITDATE/" "$SPEC_FILE"
