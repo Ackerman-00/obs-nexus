@@ -94,7 +94,12 @@ rpm_script() {
     zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/tmp/r.log 2>&1 || { echo REPO_FAIL; exit 2; }
     ok=0; for i in 1 2 3 4 5; do zypper --non-interactive --gpg-auto-import-keys refresh nexus >/tmp/r.log 2>&1 && ok=1 && break; sleep 10; done
     [ "$ok" = 1 ] || { echo NEXUS_REFRESH_FAIL; tail -3 /tmp/r.log; exit 2; }
-    zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || true
+    if ! zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1; then
+      zypper --non-interactive removerepo repo-oss repo-update repo-non-oss repo-openh264 >/dev/null 2>&1
+      zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/tmp/d.log 2>&1 || { echo DISTRO_MIRROR_FAIL; tail -3 /tmp/d.log; exit 2; }
+      zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || true
+      echo "distro_repo=halifax-fallback"
+    fi
     zypper --non-interactive install --no-recommends "/art/$ART_FILE" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "Problem|nothing provides|not found|Error" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
     echo "installed_ver=$(rpm -q --qf "%{VERSION}" "$PKG" 2>/dev/null || echo NO_RPM)"
