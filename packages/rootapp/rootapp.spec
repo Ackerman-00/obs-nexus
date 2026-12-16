@@ -3,7 +3,7 @@
 %global __requires_exclude_from ^/opt/rootapp/.*$
 %global __provides_exclude_from ^/opt/rootapp/.*$
 Name:           rootapp
-Version:        0.9.173
+Version:        1.0.0
 Release:        0
 Summary:        Discord alternative for gaming communities and large groups
 License:        LicenseRef-SUSE-Freeware
@@ -67,7 +67,7 @@ Requires:       libva.so.2()(64bit)
 Requires:       libvulkan.so.1()(64bit)
 Requires:       libwayland-client.so.0()(64bit)
 Provides:       rootapp = %{version}-%{release}
-# sha256: f58f5bf4ba7ad341d855f7a756dc335a20376aa49a9b0aeb2e6fc16580c273ee
+# sha256: 805f4570858b6767b750774010b3b1ae84330c16bc34237fd20712981139a6fc
 ExclusiveArch:  x86_64
 
 %description
