@@ -1,6 +1,6 @@
-%global commit          b8bf7b67e4d7a0c121927866941a4a6dccc18f40
-%global shortcommit     b8bf7b6
-%global gitdate         20261214171418
+%global commit          6d716f5026b3144a5e2feeaa246008e8e10dcaa1
+%global shortcommit     6d716f5
+%global gitdate         20261215190603
 %global base_version    1.7.3
 Name:           noctalia-greeter
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
