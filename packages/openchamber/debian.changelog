@@ -1,3 +1,9 @@
+openchamber (2.10.2-1) unstable; urgency=medium
+
+  * New upstream release 2.10.2.
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 16 Dec 2026 13:45:45 +0000
+
 openchamber (2.10.1-1) unstable; urgency=medium
 
   * New upstream release 2.10.1.

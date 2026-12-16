@@ -2,14 +2,14 @@
 %global __requires_exclude_from ^/opt/OpenChamber/.*$
 %global __provides_exclude_from ^/opt/OpenChamber/.*$
 Name:           openchamber
-Version:        2.10.1
+Version:        2.10.2
 Release:        0
 Summary:        Agentic development environment boards for issues and pull requests
 License:        MIT
 Group:          Development/Tools/IDE
 URL:            https://github.com/openchamber/openchamber
 Source0:        %{url}/releases/download/v%{version}/OpenChamber-%{version}-linux-amd64.deb
-# sha256:  d991ee6ade4c203ff200c7314ff7e1f8ad50c6a1ddfd0d647a681cd1bd9aa28d
+# sha256:  f76f54500a9720af3f54f453e0790bd4db9292264a40ccac755801f8e650afb0
 Source1:        openchamber-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  desktop-file-utils

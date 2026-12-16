@@ -106,6 +106,9 @@ rm -rf "$DEB_TMP" "$PAYLOAD_TMP"
 echo "All guards passed; updating $SPEC_FILE..."
 sed -i "s|^Version:.*|Version:        $NEW_VER|" "$SPEC_FILE"
 sed -i "s|^Release:.*|Release:        0|" "$SPEC_FILE"
+if grep -q '^# sha256:' "$SPEC_FILE"; then
+    sed -i -E "s|^# sha256:.*|# sha256:  $(sha256sum "$X86_DEB" | awk '{print $1}')|" "$SPEC_FILE"
+fi
 
 build_orig_wrapper "$NEW_VER" "$X86_DEB"
 DSC_FILE="openchamber.dsc"
