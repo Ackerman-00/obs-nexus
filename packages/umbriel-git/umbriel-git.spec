@@ -1,6 +1,6 @@
-%global commit          d777933d732bfc7bbd47d99d52a9919cfb1c3079
-%global shortcommit     d777933
-%global gitdate         20261215011243
+%global commit          cb1073bddc9d0f3043e954751c61514d3534ce17
+%global shortcommit     cb1073b
+%global gitdate         20261216021810
 %global base_version    1.1.0
 Name:           umbriel-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
