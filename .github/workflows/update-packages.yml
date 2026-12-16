@@ -251,9 +251,11 @@ jobs:
             if ! git pull --rebase origin main; then
               echo "rebase conflict on attempt $attempt; union-resolving changelogs"
               if python3 - <<'PY' && GIT_EDITOR=true git rebase --continue; then
-          import subprocess, sys
+          import re, subprocess, sys
           files = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"], capture_output=True, text=True).stdout.split()
           todo = [f for f in files if f.endswith(".changes") or f.endswith("debian.changelog")]
+          heading = re.compile(r"^[-A-Za-z]{3} [A-Za-z]{3} [ 0-9]\d \d\d:\d\d:\d\d [A-Z]+ \d{4} - ")
+          trailer = re.compile(r"^ -- .*<[^>]+>\s+\S")
           for path in todo:
               out, state = [], None
               for line in open(path, encoding="utf-8", errors="replace"):
@@ -266,6 +268,9 @@ jobs:
                   if line.startswith(">>>>>>>"):
                       state = None; continue
                   if state == "base":
+                      continue
+                  pat = heading if path.endswith(".changes") else trailer
+                  if pat.match(line) and out and pat.match(out[-1]):
                       continue
                   out.append(line)
               open(path, "w", encoding="utf-8").write("".join(out))

@@ -313,10 +313,28 @@ def check_changelog_nvr(root, pkgs):
     return findings
 
 
+def check_changelog_dupes(root, pkgs):
+    # #dupe-trailer: union-resolver race kept both sides' date/trailer lines
+    findings = []
+    trailer = re.compile(r"^ -- .*<[^>]+>\s+\S")
+    for p in pkgs:
+        base = os.path.basename(p)
+        for fn, pat in ((base + ".changes", HEADING), ("debian.changelog", trailer)):
+            path = os.path.join(p, fn)
+            if not os.path.exists(path):
+                continue
+            lines = read(path).splitlines()
+            for i in range(1, len(lines)):
+                if pat.match(lines[i]) and pat.match(lines[i - 1]):
+                    findings.append(f"{base}: {fn}:{i + 1}: consecutive duplicate heading/trailer lines")
+    return findings
+
+
 CHECKS = [
     ("exclusive-arch", check_exclusive_arch),
     ("asset-guard", check_asset_guard),
     ("changelog-nvr", check_changelog_nvr),
+    ("changelog-dupes", check_changelog_dupes),
     ("updater-strip", check_updater_strip),
     ("sandbox-attr", check_sandbox_attr),
     ("sandbox-fixperms", check_sandbox_fixperms),
@@ -416,6 +434,8 @@ def self_test():
     case("changes without nvr bullet", mutate("demo/demo.changes", "-------------------------------------------------------------------\nMon Nov 19 00:00:00 UTC 2026 - Ackerman-00 <noreply@example.com>\n\n- Initial package\n"), False)
     case("real email", mutate("demo/debian.control", control_ok + "Maintainer: dev@real-domain.example\n"), True)
     case("placeholder email", mutate("demo/debian.control", control_ok + "Maintainer: Ackerman-00 <noreply@example.com>\n"), False)
+    case("duplicate debian trailer", mutate("demo/debian.changelog", "demo (1.0-1) unstable; urgency=medium\n\n -- Ackerman-00 <noreply@example.com>  Mon, 19 Nov 2026 00:00:00 +0000\n -- Ackerman-00 <noreply@example.com>  Mon, 19 Nov 2026 01:00:00 +0000\n"), True)
+    case("duplicate changes heading", mutate("demo/demo.changes", "Mon Nov 19 00:00:00 UTC 2026 - Ackerman-00 <noreply@example.com>\nMon Nov 19 01:00:00 UTC 2026 - Ackerman-00 <noreply@example.com>\n\n- version 1.0-0\n"), True)
 
     for label, layout, expect in (
         ("library package without dsc", {k: v for k, v in full_ok.items() if not k.startswith("demo/demo.d")}, False),
