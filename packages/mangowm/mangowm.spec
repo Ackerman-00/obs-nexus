@@ -1,9 +1,9 @@
-%global mango_ver      0.19.15
+%global mango_ver      0.19.16
 %global wlroots_ver    0.20.2
 %global scenefx_ver    0.5
 Name:           mangowm
-Version:        0.19.15
-Release:        2
+Version:        0.19.16
+Release:        0
 Summary:        Practical and powerful Wayland compositor (dwm-like, wlroots-based)
 License:        GPL-3.0-or-later
 Group:          System/GUI/Other
