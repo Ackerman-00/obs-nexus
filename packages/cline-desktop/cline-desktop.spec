@@ -2,14 +2,14 @@
 %global __requires_exclude_from ^%{_prefix}/lib/Cline/bin/remote-helpers/
 %global __provides_exclude_from ^%{_prefix}/lib/Cline/bin/remote-helpers/
 Name:           cline-desktop
-Version:        0.0.51
-# sha256:  f7d9e7043a6d87db491922475edc88ccdc15ecf19c8a65e990abcd40885629da
+Version:        0.0.52
+# sha256:  34205134c4afadd080b2d76857f8360860ae5d505e87ec86b205c560b813d38d
 Release:        0
 Summary:        The agentic coding-capable IDE desktop app (Tauri)
 License:        Apache-2.0
 Group:          Development/Tools/IDE
 URL:            https://cline.bot
-Source0:        https://github.com/cline/cline/releases/download/desktop-v0.0.51/Cline_0.0.51_amd64.deb
+Source0:        https://github.com/cline/cline/releases/download/desktop-v0.0.52/Cline_0.0.52_amd64.deb
 Source1:        cline-desktop-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  tar
