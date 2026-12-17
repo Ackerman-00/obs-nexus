@@ -2,14 +2,14 @@
 %global __requires_exclude_from ^/opt/Freebuff/.*$
 %global __provides_exclude_from ^/opt/Freebuff/.*$
 Name:           freebuff-desktop
-Version:        0.0.211
-# sha256:  3567965d91bcf2a0160cfac603a0c07197316200b11d89f4f569dcaeb8d26f59
+Version:        0.0.212
+# sha256:  5fb9917956cf5d3aae9066c914435695b4c282c844b75743e7032b06a822ce57
 Release:        3
 Summary:        Freebuff Desktop (Electron)
 License:        LicenseRef-SUSE-Freeware
 Group:          Development/Tools/IDE
 URL:            https://freebuff.com
-Source0:        https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v0.0.211/Freebuff-0.0.211-linux-amd64.deb
+Source0:        https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v0.0.212/Freebuff-0.0.212-linux-amd64.deb
 Source1:        freebuff-desktop-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  tar
