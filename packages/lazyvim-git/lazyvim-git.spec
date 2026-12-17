@@ -1,6 +1,6 @@
-%global commit          4cec06a1cf232ce1bdc37518c804f94ccc523b17
-%global shortcommit     4cec06a
-%global gitdate         20261217001011
+%global commit          e2208579f588bc8070114e7d283e91217a6b8524
+%global shortcommit     e220857
+%global gitdate         20261217153117
 %global base_version    16.0.3
 Name:           lazyvim-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
