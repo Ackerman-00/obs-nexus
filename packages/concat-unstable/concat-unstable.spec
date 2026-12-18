@@ -1,9 +1,9 @@
 %global debug_package %{nil}
 %global __requires_exclude_from ^/opt/concat-unstable/.*$
 %global __provides_exclude_from ^/opt/concat-unstable/.*$
-%global commit          89a88f7bdb19fda43c32f4790b79d505e9cad68c
-%global shortcommit     89a88f7
-%global gitdate         20261217225512
+%global commit          08b59d72020972f5a4b31b2aa9c2ca268c5fdb25
+%global shortcommit     08b59d7
+%global gitdate         20261218200816
 %global base_version    0.2.14
 Name:           concat-unstable
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
