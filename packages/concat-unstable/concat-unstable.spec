@@ -7,7 +7,7 @@
 %global base_version    0.2.14
 Name:           concat-unstable
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        0
+Release:        1
 Summary:        Free and open source video editor (main-branch snapshot)
 License:        AGPL-3.0-or-later
 Group:          Productivity/Multimedia/Video/Editors and Convertors
@@ -24,7 +24,8 @@ BuildRequires:  libclang13
 BuildRequires:  make
 BuildRequires:  pkgconf
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(openssl)
+# pin OpenSSL provider (libressl breaks openssl-sys)
+BuildRequires:  libopenssl-3-devel
 Requires:       Mesa-libEGL1
 Requires:       Mesa-libGL1
 Requires:       fontconfig
