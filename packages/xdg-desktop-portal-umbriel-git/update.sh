@@ -41,6 +41,11 @@ if [ -z "$BASE_VER" ]; then
 fi
 
 if [ "$CURRENT_COMMIT" = "$LATEST_COMMIT" ] && [ "$(grep -E "^%global base_version" "$SPEC_FILE" | awk '{print $3}')" = "$BASE_VER" ]; then
+    if ! [ -f "xdg-desktop-portal-umbriel-$SHORT_COMMIT.tar.gz" ]; then
+        echo "Pin current but tarball missing; downloading for OBS sync..."
+        curl -fsSL --retry 3 --connect-timeout 30 "https://github.com/$GITHUB_REPO/archive/$LATEST_COMMIT.tar.gz" -o "xdg-desktop-portal-umbriel-$SHORT_COMMIT.tar.gz" \
+            || { echo "❌ Download failed; tarball still missing."; exit 1; }
+    fi
     echo "Package is already at the latest commit ($SHORT_COMMIT, base $BASE_VER). No update needed."
     exit 0
 fi

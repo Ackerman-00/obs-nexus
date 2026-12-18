@@ -43,6 +43,11 @@ if [ "$CURRENT_COMMIT" == "$LATEST_COMMIT" ] && [ "$CURRENT_BASE" == "$LATEST_BA
 fi
 
 if [ "$UP_TO_DATE" -eq 1 ]; then
+    if ! [ -f "lazyvim-$SHORT_COMMIT.tar.gz" ]; then
+        echo "Pin current but tarball missing; downloading for OBS sync..."
+        curl -fsSL --retry 3 --connect-timeout 20 "https://github.com/$GITHUB_REPO/archive/$LATEST_COMMIT.tar.gz" -o "lazyvim-$SHORT_COMMIT.tar.gz" \
+            || { echo "❌ Download failed; tarball still missing."; exit 1; }
+    fi
     echo "Package is already at the latest commit ($SHORT_COMMIT) and base version ($LATEST_BASE). No update needed."
     exit 0
 fi

@@ -292,8 +292,10 @@ jobs:
           done
           [ "$pushed" = 1 ] || { echo "push retries exhausted"; exit 1; }
 
+      # sync must not depend on this read
       - name: Check OBS Build Status
         id: obs_check
+        continue-on-error: true
         env:
           OBS_USER: ${{ secrets.OBS_USER }}
           OBS_PASS: ${{ secrets.OBS_PASS }}

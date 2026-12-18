@@ -44,6 +44,11 @@ COMMIT_CHANGED=$([ "$CURRENT_COMMIT" != "$LATEST_COMMIT" ] && echo true || echo 
 BASE_VER_CHANGED=$([ "$CURRENT_BASE" != "$BASE_VER" ] && echo true || echo false)
 
 if [ "$COMMIT_CHANGED" == "false" ] && [ "$BASE_VER_CHANGED" == "false" ]; then
+    if ! [ -f "noctalia-greeter-$SHORT_COMMIT.tar.gz" ]; then
+        echo "Pin current but tarball missing; downloading for OBS sync..."
+        curl -fsSL --retry 3 --connect-timeout 30 "https://github.com/$GITHUB_REPO/archive/$LATEST_COMMIT.tar.gz" -o "noctalia-greeter-$SHORT_COMMIT.tar.gz" \
+            || { echo "❌ Download failed; tarball still missing."; exit 1; }
+    fi
     echo "Package is already at the latest commit ($SHORT_COMMIT, base $BASE_VER). No update needed."
     exit 0
 fi
