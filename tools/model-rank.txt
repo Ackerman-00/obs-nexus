@@ -27,4 +27,4 @@ subq-savant-1.4-free
 
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free (see EXCLUDE in tools/model-cascade.sh)
 # retired from the live catalog (cascade script, 2026-12-12): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free, seaglass-alpha-free
-# live re-read 2026-12-17: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the same 10 ids, no NEW/RETIRED; llmperks.com AA re-read 2026-12-16 (fetched 2026-12-17): Ember 40.8/54.0% vs DeepSeek V4.1 Flash 40.6/53%, Ember stays first
+# live re-read 2026-12-18: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the same 10 ids, no NEW/RETIRED; llmperks.com AA re-read 2026-12-17 (fetched 2026-12-18): Ember 40.8/54.0% vs DeepSeek V4.1 Flash 40.6/53%, Ember stays first
