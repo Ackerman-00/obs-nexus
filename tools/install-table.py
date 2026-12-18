@@ -82,7 +82,7 @@ def table(rows, logdir):
         else:
             smoke = "PASS" if facts["smoke_rc"] == 0 else "FAIL"
         cells = [v.get(t, "not-run") for t in TARGETS]
-        has_dsc = os.path.exists(os.path.join(pkg, pkg + ".dsc"))
+        has_dsc = os.path.exists(os.path.join(pkg, pkg + ".dsc")) or os.path.exists(os.path.join("packages", pkg, pkg + ".dsc"))
         if not has_dsc:
             cells[1] = cells[2] = "n/a"
         out.append("| %s | succeeded | %s | %s | %s | %s | %s |"
