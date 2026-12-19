@@ -32,9 +32,10 @@ for pkg in $PKGS; do
   docker run --rm -v "$sd:/src:ro" -v /tmp/rot/out:/out -e pkg="$pkg" "$IMG" bash -lc '
     set -u
     sed -i "s|http://download.opensuse.org|https://download.opensuse.org|g" /etc/zypp/repos.d/*.repo
+    if zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1; then zypper --non-interactive removerepo repo-oss repo-non-oss >/dev/null 2>&1 || true; fi
     zypper --non-interactive addrepo --refresh https://download.opensuse.org/repositories/home:/ackerman/openSUSE_Tumbleweed/ home_ackerman >/dev/null 2>&1
     zypper --non-interactive --gpg-auto-import-keys refresh >/dev/null 2>&1
-    zypper --non-interactive --no-gpg-checks in -y rpm-build >/dev/null 2>&1
+    command -v rpmbuild >/dev/null 2>&1 || zypper --non-interactive --no-gpg-checks in -y rpm-build >/dev/null 2>&1
     mkdir -p /usr/src/packages/{SOURCES,SPECS,BUILD,BUILDROOT,RPMS,SRPMS}
     cp /src/*.spec /usr/src/packages/SPECS/ 2>/dev/null
     for f in /src/*; do case "$f" in *.spec) ;; *) cp "$f" /usr/src/packages/SOURCES/ ;; esac; done
