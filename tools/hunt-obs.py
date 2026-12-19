@@ -154,6 +154,8 @@ def install_match(installed, expected):
 
 def recipe_version(pkgdir):
     """Recipe versions for the two families: spec (RPM) and .dsc (DEB)."""
+    if pkgdir not in specs():
+        pkgdir = os.path.join("packages", pkgdir)
     info = specs().get(pkgdir)
     if not info:
         return None
