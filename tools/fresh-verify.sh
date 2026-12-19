@@ -91,6 +91,7 @@ rpm_script() {
   cat <<'EOS'
     set -u
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
+    zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1 && zypper --non-interactive removerepo repo-oss repo-non-oss repo-update repo-openh264 >/dev/null 2>&1 || true
     zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/tmp/r.log 2>&1 || { echo REPO_FAIL; exit 2; }
     ok=0; for i in 1 2 3 4 5; do zypper --non-interactive --gpg-auto-import-keys refresh nexus >/tmp/r.log 2>&1 && ok=1 && break; sleep 10; done
     [ "$ok" = 1 ] || { echo NEXUS_REFRESH_FAIL; tail -3 /tmp/r.log; exit 2; }

@@ -31,7 +31,8 @@ set -u
 printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
 if [ "$TGT" = tumbleweed ]; then
   zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/tmp/r.log 2>&1 || { echo SETUP_REPO_FAIL; tail -3 /tmp/r.log; exit 2; }
-  zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss >/tmp/r.log 2>&1 || { echo SETUP_DISTRO_REPO_FAIL; tail -3 /tmp/r.log; exit 2; }
+  zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss >/tmp/r.log 2>&1 || { echo SETUP_DISTRO_REPO_FAIL; tail -3 /tmp/r.log; exit 2; }
+  zypper --non-interactive removerepo repo-oss repo-non-oss repo-update repo-openh264 >/dev/null 2>&1 || true
   ok=0
   for i in 1 2 3; do zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 && ok=1 && break; sleep 3; done
   if [ "$ok" != 1 ]; then

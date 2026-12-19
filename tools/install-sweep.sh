@@ -41,6 +41,7 @@ tw_probe() {
     set -u
     # ipv4-first: the runner has no global IPv6 route, AAAA answers hang
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
+    zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1 && zypper --non-interactive removerepo repo-oss repo-non-oss repo-update repo-openh264 >/dev/null 2>&1 || true
     ok=0
     for attempt in 1 2 3; do
       zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/tmp/r.log 2>&1 && ok=1 && break

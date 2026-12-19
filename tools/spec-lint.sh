@@ -5,6 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 IMG="${1:-registry.opensuse.org/opensuse/tumbleweed:latest}"
 docker run --rm -v "$PWD":/work -w /work "$IMG" bash -lc '
   set -uo pipefail
+  zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1 && zypper --non-interactive removerepo repo-oss repo-non-oss repo-update repo-openh264 >/dev/null 2>&1 || true
   ok=0
   for i in 1 2 3; do zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/zr 2>&1 && ok=1 && break; sleep 3; done
   if [ "$ok" != 1 ]; then
