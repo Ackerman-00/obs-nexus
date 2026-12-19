@@ -86,9 +86,9 @@ OLD=$(ls omnirush-desktop-*.tar.gz 2>/dev/null | grep -v "$LATEST_VERSION")
 [ -n "$OLD" ] && rm -f $OLD
 
 D=$(date -R -u)
-printf 'omnirush-desktop (%s-1) unstable; urgency=medium\n\n  * New upstream release %s.\n\n -- %s <noreply@example.com>  %s\n\n' "$LATEST_VERSION" "$LATEST_VERSION" "$PACKAGER" "$D" > /tmp/_debcl.tmp
-[ -f debian.changelog ] && cat debian.changelog >> /tmp/_debcl.tmp
-mv /tmp/_debcl.tmp debian.changelog
+printf 'omnirush-desktop (%s-1) unstable; urgency=medium\n\n  * New upstream release %s.\n\n -- %s <noreply@example.com>  %s\n\n' "$LATEST_VERSION" "$LATEST_VERSION" "$PACKAGER" "$D" > debian.changelog.new
+[ -f debian.changelog ] && cat debian.changelog >> debian.changelog.new
+mv debian.changelog.new debian.changelog
 
 C=$(LC_ALL=C date -u +"%a %b %d %T UTC %Y")
 NEWENTRY="-------------------------------------------------------------------\n$C - $PACKAGER_ADDR\n\n- version $LATEST_VERSION-$(spec_release "$SPEC_FILE")\n- Update omnirush-desktop to v$LATEST_VERSION\n\n"

@@ -117,6 +117,20 @@ print(f"OK   {len(glob.glob('packages/*/update.sh'))} update.sh sourced paths re
 sys.exit(1 if bad else 0)
 PY
 
+echo "== update.sh literal /tmp paths =="
+python3 - <<'PY' || FAIL=1
+import glob, re, sys
+bad = []
+for f in sorted(glob.glob("packages/*/update.sh")):
+    for i, l in enumerate(open(f, errors="ignore"), 1):
+        if re.search(r'/tmp/[A-Za-z0-9._${}-]', l):
+            bad.append(f"{f}:{i}: {l.strip()}")
+for b in bad:
+    print("FAIL fixed /tmp path in updater:", b)
+print("OK   no fixed /tmp paths in updaters" if not bad else "FAIL fixed /tmp path(s)")
+sys.exit(1 if bad else 0)
+PY
+
 if [ "$FAIL" -ne 0 ]; then
   echo "FRESH-INSTALL CHECK FAILED"
   exit 1

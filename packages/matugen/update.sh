@@ -51,12 +51,14 @@ build_vendor() {
     tar -xzf "matugen-$ver.tar.gz"
     cd "matugen-$ver" || return 1
     echo "⚙️  Vendoring cargo dependencies..."
-    if ! cargo vendor > ../cargo_config.tmp 2> /tmp/cargo-vendor.err; then
-        cat /tmp/cargo-vendor.err
+    if ! cargo vendor > ../cargo_config.tmp 2> ../cargo-vendor.err; then
+        cat ../cargo-vendor.err
+        rm -f ../cargo-vendor.err
         echo "❌ cargo vendor failed."
         cd .. && rm -rf "matugen-$ver"
         return 1
     fi
+    rm -f ../cargo-vendor.err
     if ! head -1 ../cargo_config.tmp | grep -q "^\[source"; then
         sed -n '/^\[source/,$p' ../cargo_config.tmp > ../cargo_config
     else

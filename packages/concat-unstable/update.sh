@@ -76,8 +76,8 @@ SRC="$TMPD/concat-$HEAD_SHA"
 
 (
     cd "$SRC/src" || exit 1
-    if ! cargo vendor > ../cargo_config.tmp 2> /tmp/cargo-vendor.err; then
-        cat /tmp/cargo-vendor.err
+    if ! cargo vendor > ../cargo_config.tmp 2> ../cargo-vendor.err; then
+        cat ../cargo-vendor.err
         echo "cargo vendor failed; spec left untouched."
         exit 1
     fi

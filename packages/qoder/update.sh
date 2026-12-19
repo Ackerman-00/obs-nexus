@@ -124,9 +124,9 @@ sed -i -E "s|^Debtransform-Tar:.*|Debtransform-Tar: qoder-$NEW_VER.tar.gz|" "$DS
 
 D=$(date -R -u)
 printf 'qoder (%s-1) unstable; urgency=medium\n\n  * New upstream release %s.\n\n -- %s <noreply@example.com>  %s\n\n' \
-  "$NEW_VER" "$NEW_VER" "$PACKAGER" "$D" > /tmp/_qoder_cl.tmp
-[ -f debian.changelog ] && cat debian.changelog >> /tmp/_qoder_cl.tmp
-mv /tmp/_qoder_cl.tmp debian.changelog
+  "$NEW_VER" "$NEW_VER" "$PACKAGER" "$D" > debian.changelog.new
+[ -f debian.changelog ] && cat debian.changelog >> debian.changelog.new
+mv debian.changelog.new debian.changelog
 
 C=$(LC_ALL=C date -u +"%a %b %d %T UTC %Y")
 NEWENTRY="-------------------------------------------------------------------\n$C - $PACKAGER_ADDR\n\n- version $NEW_VER-$(spec_release "$SPEC_FILE")\n- Update qoder to $NEW_VER\n\n"

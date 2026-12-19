@@ -60,7 +60,9 @@ fi
 
 echo "Update found: $CURRENT_VERSION -> $LATEST_VERSION"
 
-NEW_SHA=$(curl -fsSL --retry 3 --connect-timeout 60 "$DEB_URL" -o /tmp/openclaw-check.deb && sha256sum /tmp/openclaw-check.deb | awk '{print $1}')
+CHECK_DEB=$(mktemp)
+NEW_SHA=$(curl -fsSL --retry 3 --connect-timeout 60 "$DEB_URL" -o "$CHECK_DEB" && sha256sum "$CHECK_DEB" | awk '{print $1}')
+rm -f "$CHECK_DEB"
 if [ -z "$NEW_SHA" ]; then
     echo "Error: could not download $DEB_URL to compute its sha256; aborting bump."
     exit 1
