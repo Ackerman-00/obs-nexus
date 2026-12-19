@@ -3,10 +3,10 @@
 # order re-read 2026-12-15 (owner directive: muse-ember main, deepseek second)
 
 # tier 1 - independently scored leaders
-# AA Intelligence v5.0.2 re-read 2026-12-15 via llmperks.com (AA Dec 14): Ember 40.8 vs DeepSeek 32.4; Terminal-Bench 4.1: Ember 54.0% vs DeepSeek 32.3%
-muse-ember-1.1-free
-# LiveBench 2.0 coding 80.4, highest open-weight model (deepinfra.com/blog/best-open-source-models-for-coding, 2026-11-17)
+# AA re-read 2026-12-19 via llmperks.com (AA Dec 19, page updated 2026-12-19): DeepSeek V4.1 Flash 37.7/53% vs Ember 37.1/54%, DeepSeek ahead on AA index
 deepseek-v4.1-flash-free
+# LiveBench 2.0 coding 80.4; Terminal-Bench 54% still leads DeepSeek 53% - source: https://llmperks.com/for/coding 2026-12-19
+muse-ember-1.1-free
 # llmbenchmark.ai coding 54.8; fallback when the leader stalls
 mimo-v2.6-flash-free
 
@@ -27,4 +27,4 @@ subq-savant-1.4-free
 
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free (see EXCLUDE in tools/model-cascade.sh)
 # retired from the live catalog (cascade script, 2026-12-12): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free, seaglass-alpha-free
-# live re-read 2026-12-18: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the same 10 ids, no NEW/RETIRED; llmperks.com AA re-read 2026-12-17 (fetched 2026-12-18): Ember 40.8/54.0% vs DeepSeek V4.1 Flash 40.6/53%, Ember stays first
+# live re-read 2026-12-19: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the same 10 ids, no NEW/RETIRED; llmperks.com AA re-read 2026-12-19 (page updated 2026-12-19 09:59Z): DeepSeek V4.1 Flash 37.7/53% vs Muse Ember 1.1 37.1/54%, DeepSeek takes first
