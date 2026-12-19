@@ -14,7 +14,7 @@ Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkg-config,
  libxcb-icccm4-dev, libxcb-ewmh-dev, libxcb-shape0-dev,
  libxcb-randr0-dev, libxcb-render0-dev, libxcb-xfixes0-dev,
  libxcb-xtest0-dev, libegl-dev, libgles-dev, libgbm-dev,
- liblcms2-dev, libjemalloc-dev, systemd-dev
+ liblcms2-dev, libjemalloc-dev, libpng-dev, systemd-dev
 DEBTRANSFORM-RELEASE: 3
 Debtransform-Tar: umbriel-920f4fb.tar.gz
 Checksums-Sha256:
