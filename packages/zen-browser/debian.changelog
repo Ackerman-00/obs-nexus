@@ -1,3 +1,9 @@
+zen-browser (1.27.1b-1) unstable; urgency=medium
+
+  * New upstream release 1.27.1b.
+
+ -- Ackerman-00 <noreply@example.com>  Sat, 19 Dec 2026 12:52:46 +0000
+
 zen-browser (1.27b-1) unstable; urgency=medium
 
   * New upstream release 1.27b.
