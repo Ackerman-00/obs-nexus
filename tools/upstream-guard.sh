@@ -9,6 +9,25 @@ spec_release() {
     printf '%s\n' "${rel:-0}"
 }
 
+# #release-floor: same-version artifact changes need a higher Release to publish
+bump_release() {
+    local spec="${1:-}" dsc="${2:-}" rel=""
+    [ -n "$spec" ] && [ -f "$spec" ] || return 1
+    rel=$(sed -n 's/^Release:[[:space:]]*//p' "$spec" | head -1)
+    case "$rel" in ''|*[!0-9]*) rel=0 ;; esac
+    sed -i -E "s/^Release:.*/Release:        $(( rel + 1 ))/" "$spec"
+    if [ -n "$dsc" ] && [ -f "$dsc" ]; then
+        rel=$(sed -n 's/^DEBTRANSFORM-RELEASE:[[:space:]]*//p' "$dsc" | head -1)
+        case "$rel" in ''|*[!0-9]*) rel=0 ;; esac
+        rel=$(( rel + 1 ))
+        if grep -q '^DEBTRANSFORM-RELEASE:' "$dsc"; then
+            sed -i -E "s/^DEBTRANSFORM-RELEASE:.*/DEBTRANSFORM-RELEASE: $rel/" "$dsc"
+        else
+            sed -i "/^Version:/a DEBTRANSFORM-RELEASE: $rel" "$dsc"
+        fi
+    fi
+}
+
 # #tag-asset: a tag can exist without a GitHub release (no downloadable asset).
 pick_tag_with_asset() {
     local tags="$1" tpl="$2" t v url

@@ -78,7 +78,15 @@ else
 fi
 
 if [ "$CURRENT_VERSION" = "$VERSION" ]; then
-    echo "Version unchanged but RPM refreshed; only the artifact needs re-syncing to OBS."
+    echo "Version unchanged but RPM refreshed; bumping release for OBS republish."
+    bump_release "$SPEC_FILE" "fluxer.dsc"
+    D=$(date -R -u)
+    printf 'fluxer (%s-1) unstable; urgency=medium\n\n  * Upstream respin %s (payload refreshed).\n\n -- %s <noreply@example.com>  %s\n\n' "$VERSION" "$VERSION" "$PACKAGER" "$D" > debian.changelog.new
+    [ -f "debian.changelog" ] && cat debian.changelog >> debian.changelog.new
+    mv debian.changelog.new debian.changelog
+    C=$(LC_ALL=C date -u +"%a %b %d %T UTC %Y")
+    ENTRY="-------------------------------------------------------------------\n$C - $PACKAGER_ADDR\n\n- version $VERSION-$(spec_release "$SPEC_FILE")\n- Upstream respin of fluxer v$VERSION\n\n"
+    [ -f "$CHANGES_FILE" ] && printf "%b%s" "$ENTRY" "$(cat "$CHANGES_FILE")" > "$CHANGES_FILE" || printf "%b" "$ENTRY" > "$CHANGES_FILE"
     exit 0
 fi
 

@@ -28,12 +28,17 @@ if [ "$CURRENT_VERSION" = "$NEW_VERSION" ]; then
       || tar -czf "hyperframes-desktop-${CURRENT_VERSION}.tar.gz" "hyperframes-desktop.deb"
     exit 0
   fi
-  echo "Upstream respinned $CURRENT_VERSION (sha256 $CURRENT_SHA -> $NEW_SHA); re-pinning, no debian.changelog entry."
+  echo "Upstream respinned $CURRENT_VERSION (sha256 $CURRENT_SHA -> $NEW_SHA); re-pinning with release bump."
   cp "$tmpd/up.deb" "hyperframes-desktop.deb"
   sed -i -E "s|^# sha256:.*|# sha256:  $NEW_SHA|" "$SPEC_FILE"
   tar -czf "hyperframes-desktop-${CURRENT_VERSION}.tar.gz" "hyperframes-desktop.deb"
+  bump_release "$SPEC_FILE" "hyperframes-desktop.dsc"
+  D=$(date -R -u)
+  printf 'hyperframes-desktop (%s-1) unstable; urgency=medium\n\n  * Upstream respin %s (payload refreshed).\n\n -- %s <noreply@example.com>  %s\n\n' "$CURRENT_VERSION" "$CURRENT_VERSION" "$PACKAGER" "$D" > debian.changelog.new
+  [ -f debian.changelog ] && cat debian.changelog >> debian.changelog.new
+  mv debian.changelog.new debian.changelog
   C=$(LC_ALL=C date -u +"%a %b %d %T UTC %Y")
-  NEWENTRY="-------------------------------------------------------------------\n$C - $PACKAGER_ADDR\n\n- upstream respin of $CURRENT_VERSION (sha256 $CURRENT_SHA ->\n  $NEW_SHA), payload + Debtransform tarball refreshed, version unchanged\n\n"
+  NEWENTRY="-------------------------------------------------------------------\n$C - $PACKAGER_ADDR\n\n- version $CURRENT_VERSION-$(spec_release "$SPEC_FILE")\n- Upstream respin of hyperframes-desktop $CURRENT_VERSION (payload + Debtransform tarball refreshed)\n\n"
   [ -f "$CHANGES_FILE" ] && printf "%b%s" "$NEWENTRY" "$(cat $CHANGES_FILE)" > "$CHANGES_FILE" || printf "%b" "$NEWENTRY" > "$CHANGES_FILE"
   echo "Respinned $CURRENT_VERSION."
   exit 0

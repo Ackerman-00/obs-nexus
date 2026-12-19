@@ -42,8 +42,16 @@ if [ "$CURRENT_VERSION" = "$LATEST_VERSION" ]; then
         NEW_SHA2=$(sha256sum "$LOCAL_FILE" | awk '{print $1}')
         CURRENT_SHA2=$(grep -E "^# sha256:" "$SPEC_FILE" | head -1 | awk '{print $3}')
         if [ -n "$CURRENT_SHA2" ] && [ "$NEW_SHA2" != "$CURRENT_SHA2" ]; then
-            echo "Upstream respinned $CURRENT_VERSION (sha256 $CURRENT_SHA2 -> $NEW_SHA2); re-pinning, no changelog entry (version unchanged)."
+            echo "Upstream respinned $CURRENT_VERSION (sha256 $CURRENT_SHA2 -> $NEW_SHA2); re-pinning with release bump."
             sed -i -E "s|^# sha256:.*|# sha256:  $NEW_SHA2|" "$SPEC_FILE"
+            bump_release "$SPEC_FILE" "cline-desktop.dsc"
+            D=$(date -R -u)
+            printf 'cline-desktop (%s-1) unstable; urgency=medium\n\n  * Upstream respin %s (payload refreshed).\n\n -- %s <noreply@example.com>  %s\n\n' "$CURRENT_VERSION" "$CURRENT_VERSION" "$PACKAGER" "$D" > debian.changelog.new
+            [ -f debian.changelog ] && cat debian.changelog >> debian.changelog.new
+            mv debian.changelog.new debian.changelog
+            C=$(LC_ALL=C date -u +"%a %b %d %T UTC %Y")
+            NEWENTRY="-------------------------------------------------------------------\n$C - $PACKAGER_ADDR\n\n- version $CURRENT_VERSION-$(spec_release "$SPEC_FILE")\n- Upstream respin of cline-desktop v$CURRENT_VERSION\n\n"
+            [ -f "$CHANGES_FILE" ] && printf "%b%s" "$NEWENTRY" "$(cat "$CHANGES_FILE")" > "$CHANGES_FILE" || printf "%b" "$NEWENTRY" > "$CHANGES_FILE"
         fi
         [ -f "cline-desktop-${CURRENT_VERSION}.tar.gz" ] || tar -czf "cline-desktop-${CURRENT_VERSION}.tar.gz" "$LOCAL_FILE"
         exit 0
@@ -64,6 +72,7 @@ sed -i -E "s|^# sha256:.*|# sha256:  $NEW_SHA|" "$SPEC_FILE"
 DSC_FILE="cline-desktop.dsc"
 sed -i -E "s/^Version: .*/Version: $LATEST_VERSION/" "$DSC_FILE"
 sed -i -E "s|^Debtransform-Tar:.*|Debtransform-Tar: cline-desktop-$LATEST_VERSION.tar.gz|" "$DSC_FILE"
+[ "$CURRENT_VERSION" = "$LATEST_VERSION" ] && bump_release "$SPEC_FILE" "$DSC_FILE"
 
 tar -czf "cline-desktop-${LATEST_VERSION}.tar.gz" "$LOCAL_FILE" 2>/dev/null
 OLD=$(ls cline-desktop-*.tar.gz 2>/dev/null | grep -v "$LATEST_VERSION")
