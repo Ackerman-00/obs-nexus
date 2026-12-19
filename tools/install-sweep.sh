@@ -5,6 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 LIST="${1:-tools/probes.txt}"
 JOBS="${2:-4}"
 [ -f "$LIST" ] || { echo "usage: $0 <listfile> [jobs]" >&2; exit 2; }
+case "$JOBS" in ''|*[!0-9]*|0) echo "usage: $0 <listfile> [jobs]" >&2; exit 2 ;; esac
 OUTDIR="${TD_OUTDIR:-/tmp/opencode/install-sweep}"
 mkdir -p "$OUTDIR"
 FINAL="$OUTDIR/rows.txt"
