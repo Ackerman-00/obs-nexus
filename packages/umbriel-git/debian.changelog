@@ -1,3 +1,9 @@
+umbriel-git (1.1.0+git20261219152007.920f4fb-1) unstable; urgency=medium
+
+  * New upstream snapshot 920f4fb (base 1.1.0).
+
+ -- Ackerman-00 <noreply@example.com>  Sat, 19 Dec 2026 16:01:11 +0000
+
 umbriel-git (1.1.0+git20261219051846.34c6ef0-1) unstable; urgency=medium
 
   * New upstream snapshot 34c6ef0 (base 1.1.0).

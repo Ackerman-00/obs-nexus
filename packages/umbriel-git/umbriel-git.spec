@@ -1,6 +1,6 @@
-%global commit          34c6ef0820ada24ad8127f545ea5168ee01b6edc
-%global shortcommit     34c6ef0
-%global gitdate         20261219051846
+%global commit          920f4fb27fb49f900dc3b89e8bef3b35304f47b0
+%global shortcommit     920f4fb
+%global gitdate         20261219152007
 %global base_version    1.1.0
 Name:           umbriel-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
@@ -47,6 +47,7 @@ BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(gbm)
 BuildRequires:  pkgconfig(lcms2)
 BuildRequires:  pkgconfig(jemalloc)
+BuildRequires:  pkgconfig(libpng)
 
 Requires:       xdg-desktop-portal-umbriel-git
 Requires:       xdg-desktop-portal-gnome
