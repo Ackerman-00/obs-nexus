@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 20 19:52:12 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 2026.09.10-1
+- Do not ship prebuilt icon-theme.cache files that the scriptlets
+  rewrite on install; run install.sh with a build-time no-op cache shim
+  and declare the gtk3-tools runtime dependency for %post/%postun
+
+-------------------------------------------------------------------
 Wed Nov 18 03:46:38 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - Drop the spelling filter rpmlint reports as unused.

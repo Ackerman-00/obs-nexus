@@ -2,7 +2,7 @@
 
 Name:           whitesur-icon-theme
 Version:        2026.09.10
-Release:        0
+Release:        1
 Summary:        WhiteSur macOS-like icon theme
 License:        GPL-3.0-or-later
 Group:          System/GUI/Other
@@ -14,10 +14,12 @@ BuildArch:      noarch
 BuildRequires:  bash
 BuildRequires:  coreutils
 BuildRequires:  fdupes
-BuildRequires:  gtk3-tools
+BuildRequires:  findutils
 BuildRequires:  sed
 ExclusiveArch:  x86_64
 Requires:       hicolor-icon-theme
+Requires(post):   gtk3-tools
+Requires(postun): gtk3-tools
 
 %description
 WhiteSur is a macOS-like icon theme for Linux desktops. This package ships the
@@ -29,14 +31,14 @@ and nord color themes).
 %setup -q -n WhiteSur-icon-theme-2026-09-10
 
 %build
+mkdir -p %{_builddir}/icon-cache-shim
+printf '#!/bin/sh\nexit 0\n' > %{_builddir}/icon-cache-shim/gtk-update-icon-cache
+chmod 755 %{_builddir}/icon-cache-shim/gtk-update-icon-cache
 
 %install
 install -d -m 0755 %{buildroot}%{_datadir}/icons
-bash ./install.sh --dest %{buildroot}%{_datadir}/icons --theme all
-
-for t in %{buildroot}%{_datadir}/icons/WhiteSur*; do
-    gtk-update-icon-cache -q "$t" 2>/dev/null || true
-done
+PATH="%{_builddir}/icon-cache-shim:$PATH" bash ./install.sh --dest %{buildroot}%{_datadir}/icons --theme all
+find %{buildroot}%{_datadir}/icons -name icon-theme.cache -delete
 %fdupes %{buildroot}%{_datadir}/icons
 find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/package-type' \) -delete 2>/dev/null || true
 
