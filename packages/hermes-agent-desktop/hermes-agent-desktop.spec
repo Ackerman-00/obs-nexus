@@ -8,7 +8,7 @@
 %global base_version    1.0.8
 Name:           hermes-agent-desktop
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        0
+Release:        1
 Summary:        Native desktop shell for Hermes Agent (git snapshot)
 License:        MIT
 Group:          Development/Tools/IDE
@@ -59,6 +59,7 @@ Requires:       libxcb.so.1()(64bit)
 Requires:       libxkbcommon.so.0()(64bit)
 Requires:       mozilla-nss
 Requires:       xdg-utils
+Requires(post): gtk3-tools
 Requires(posttrans): gtk3-tools
 Requires(postun): gtk3-tools
 Recommends:     ffmpeg

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 20 19:58:00 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.0.8+git20261220063343.a6a7059-1
+- Declare gtk3-tools as Requires(post): %post runs gtk-update-icon-cache
+  but only posttrans/postun carried the dependency
+
+-------------------------------------------------------------------
 Sun Dec 20 13:00:18 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 1.0.8+git20261220063343.a6a7059-0
