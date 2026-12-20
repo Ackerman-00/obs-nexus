@@ -31,7 +31,7 @@
 | rootapp | AppImage .desktop + sq.version | yes | none | none | deps-verified | 0 |
 | scenefx | meson.build (wlroots-0.20) - RPM only | yes | none | none | deps-verified | 0 |
 | stoat-desktop | upstream package.json + Electron payload | yes | none | none | deps-verified | 0 |
-| umbriel-git | meson.build at 2ccaa78 (wlroots-0.20 >=0.20.1, wayland-server >=1.24, libinput >=1.29, libdisplay-info >=0.3, toml++) | yes | none | none | deps-verified | 0 |
+| umbriel-git | meson.build at 6162a35 (wlroots-0.20 >=0.20.1, wayland-server >=1.24, libinput >=1.29, libdisplay-info >=0.3, toml++) | yes | none | none | deps-verified | 0 |
 | vesktop | upstream package.json + Electron payload ldd | yes | none | none | deps-verified | 0 |
 | whitesur-icon-theme | data-only icon theme | n/a | none | none | deps-verified | 0 |
 | xdg-desktop-portal-umbriel-git | meson.build at HEAD da68a43 | yes | none | none | deps-verified | 0 |

@@ -31,7 +31,7 @@
 | rootapp | 0.9.167 | 0.9.167 | up-to-date | AppImage sha256 90069e78 matches pin; sq.version 0.9.167 |
 | scenefx | 0.5 | 0.5 | up-to-date | obs-api-check 27 GitHub refs |
 | stoat-desktop | 1.5.4 | v1.5.4 | up-to-date | obs-api-check 27 GitHub refs |
-| umbriel-git | 0.1.0+git20261130015647.2ccaa78 | HEAD 2ccaa78 | UPDATED | git ls-remote HEAD == pin |
+| umbriel-git | 1.1.0+git20261220194647.6162a35 | HEAD 6162a35 | UPDATED | git ls-remote HEAD == pin |
 | vesktop | 1.7.2 | v1.7.2 | up-to-date | gh releases/latest fetched 2026-11-30 |
 | whitesur-icon-theme | 2026.09.10 | 2026-09-10 | up-to-date | obs-api-check 27 GitHub refs |
 | xdg-desktop-portal-umbriel-git | 0.1.0+git20261126235827.da68a43 | HEAD da68a43 | up-to-date | obs-api-check 27 GitHub refs |
