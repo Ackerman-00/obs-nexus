@@ -718,11 +718,15 @@ def changes_version(text):
     return ""
 
 
+def changes_path(pkgdir):
+    return os.path.join(pkgdir, os.path.basename(pkgdir) + ".changes")
+
+
 def release_discipline():
     local = specs()
     bad = []
     for d, meta in sorted(local.items()):
-        ch = os.path.join(d, d + ".changes")
+        ch = changes_path(d)
         if not os.path.isfile(ch):
             bad.append("%s has no .changes file" % d)
             continue
@@ -855,6 +859,10 @@ def selftest():
          "missing probe row detected"),
         (probe_mismatch({"a", "z"}, {"packages/a"}), ([], ["z"]),
          "stale probe row detected"),
+        (changes_path("packages/fluxer"), "packages/fluxer/fluxer.changes",
+         "changes path uses the package basename under packages/"),
+        (os.path.isfile(changes_path("packages/fluxer")), True,
+         "changes path resolves to the tracked file"),
     ]
     for got, want, label in cases:
         if got != want:
