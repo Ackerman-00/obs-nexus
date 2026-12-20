@@ -1,20 +1,8 @@
 -------------------------------------------------------------------
-Sun Dec 20 12:57:50 UTC 2026 - Ackerman-00 <noreply@example.com>
+Sun Dec 20 13:43:12 UTC 2026 - Ackerman-00 <noreply@example.com>
 
-- version 2026.1219.40327-3
-- Upstream respin of fluxer v2026.1219.40327
-
--------------------------------------------------------------------
-Sun Dec 20 02:31:43 UTC 2026 - Ackerman-00 <noreply@example.com>
-
-- version 2026.1219.40327-2
-- Upstream respin of fluxer v2026.1219.40327
-
--------------------------------------------------------------------
-Sat Dec 19 23:39:20 UTC 2026 - Ackerman-00 <noreply@example.com>
-
-- version 2026.1219.40327-1
-- Upstream respin of fluxer v2026.1219.40327
+- version 2026.1219.40327-4
+- Drop three no-op respin entries; skip release bump in update.sh when the payload sha256 is unchanged
 
 -------------------------------------------------------------------
 Sat Dec 19 12:54:12 UTC 2026 - Ackerman-00 <noreply@example.com>

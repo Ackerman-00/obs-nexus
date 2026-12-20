@@ -26,9 +26,9 @@ if [ -z "$VERSION" ]; then
 fi
 
 CURRENT_VERSION=$(grep "^Version:" "$SPEC_FILE" | awk '{print $2}')
+CURRENT_SHA=$(grep -E "^# sha256:" "$SPEC_FILE" | head -1 | awk '{print $3}')
 
 if [ -f "$RPM_FILE" ] && [ "$CURRENT_VERSION" = "$VERSION" ]; then
-    CURRENT_SHA=$(grep -E "^# sha256:" "$SPEC_FILE" | head -1 | awk '{print $3}')
     CACHED_SHA=$(sha256sum "$RPM_FILE" | awk '{print $1}')
     if [ -n "$CURRENT_SHA" ] && [ "$CACHED_SHA" != "$CURRENT_SHA" ]; then
         echo "Cached fluxer.rpm sha256 ($CACHED_SHA) != spec pin ($CURRENT_SHA); re-downloading."
@@ -71,6 +71,10 @@ for old in fluxer-*.tar fluxer-*.tar.gz; do
 done
 
 NEW_SHA=$(sha256sum "$RPM_FILE" | awk '{print $1}')
+if [ "$CURRENT_VERSION" = "$VERSION" ] && [ -n "$CURRENT_SHA" ] && [ "$NEW_SHA" = "$CURRENT_SHA" ]; then
+    echo "Payload unchanged at $VERSION (sha256: $NEW_SHA). No update needed."
+    exit 0
+fi
 if grep -q "^# sha256:" "$SPEC_FILE"; then
     sed -i "s/^# sha256:.*/# sha256:  $NEW_SHA/" "$SPEC_FILE"
 else
