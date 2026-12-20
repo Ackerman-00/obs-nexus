@@ -330,11 +330,41 @@ def check_changelog_dupes(root, pkgs):
     return findings
 
 
+def check_scriptlet_requires(root, pkgs):
+    # #scriptlet-requires: scriptlet binaries need their scriptlet-scoped package
+    findings = []
+    for p in pkgs:
+        base = os.path.basename(p)
+        txt = read(os.path.join(p, base + ".spec"))
+        sections = {}
+        cur = None
+        for ln in txt.splitlines():
+            m = re.match(r"^%(pre|post|postun|posttrans|pretrans|preun)\b", ln)
+            if m:
+                cur = m.group(1)
+                sections.setdefault(cur, [])
+                continue
+            if re.match(r"^%[A-Za-z]", ln):
+                cur = None
+                continue
+            if cur and not ln.strip().startswith("#"):
+                sections[cur].append(ln)
+        deps = {tag: set() for tag in sections}
+        for m in re.finditer(r"(?m)^Requires\((pre|post|postun|posttrans|pretrans|preun)\):\s*(.+)$", txt):
+            deps.setdefault(m.group(1), set()).update(
+                x for x in re.split(r"[,\s]+", m.group(2)) if x)
+        for tag, body_lines in sections.items():
+            if "gtk-update-icon-cache" in "\n".join(body_lines) and "gtk3-tools" not in deps.get(tag, set()):
+                findings.append(f"{base}: %{tag} calls gtk-update-icon-cache without Requires({tag}): gtk3-tools")
+    return findings
+
+
 CHECKS = [
     ("exclusive-arch", check_exclusive_arch),
     ("asset-guard", check_asset_guard),
     ("changelog-nvr", check_changelog_nvr),
     ("changelog-dupes", check_changelog_dupes),
+    ("scriptlet-requires", check_scriptlet_requires),
     ("updater-strip", check_updater_strip),
     ("sandbox-attr", check_sandbox_attr),
     ("sandbox-fixperms", check_sandbox_fixperms),
@@ -436,6 +466,12 @@ def self_test():
     case("placeholder email", mutate("demo/debian.control", control_ok + "Maintainer: Ackerman-00 <noreply@example.com>\n"), False)
     case("duplicate debian trailer", mutate("demo/debian.changelog", "demo (1.0-1) unstable; urgency=medium\n\n -- Ackerman-00 <noreply@example.com>  Mon, 19 Nov 2026 00:00:00 +0000\n -- Ackerman-00 <noreply@example.com>  Mon, 19 Nov 2026 01:00:00 +0000\n"), True)
     case("duplicate changes heading", mutate("demo/demo.changes", "Mon Nov 19 00:00:00 UTC 2026 - Ackerman-00 <noreply@example.com>\nMon Nov 19 01:00:00 UTC 2026 - Ackerman-00 <noreply@example.com>\n\n- version 1.0-0\n"), True)
+    post_spec = good_pkg + "\n    %post\n    gtk-update-icon-cache -q %{_datadir}/icons/demo 2>/dev/null || :\n"
+    case("scriptlet cache command without dependency", mutate("demo/demo.spec", post_spec), True)
+    post_spec_ok = post_spec.replace(
+        "ExclusiveArch:  x86_64",
+        "ExclusiveArch:  x86_64\n    Requires(post): gtk3-tools")
+    case("scriptlet cache dependency declared", mutate("demo/demo.spec", post_spec_ok), False)
 
     for label, layout, expect in (
         ("library package without dsc", {k: v for k, v in full_ok.items() if not k.startswith("demo/demo.d")}, False),

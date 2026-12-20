@@ -328,8 +328,10 @@ not ship as a PROBE-BUG rather than a package failure.
   `ExclusiveArch: x86_64`, the updater strip in every spec, `%attr(4755)` plus
   `override_dh_fixperms` wherever chrome-sandbox ships, `.dsc`/spec/control
   version+binary+Build-Depends+Debtransform-Tar agreement, a `.dsc` for every
-  non-library package, README coverage, and a placeholder-only packager address.
-  `--self-test` runs the 12 fixtures; `--root <dir>` scans another tree.
+  non-library package, README coverage, placeholder-only packager addresses,
+  and `Requires(<scriptlet>): gtk3-tools` wherever a scriptlet runs
+  gtk-update-icon-cache.
+  `--self-test` runs the fixture suite; `--root <dir>` scans another tree.
 
 ## Network-isolated OBS builds are an owned design decision
 
