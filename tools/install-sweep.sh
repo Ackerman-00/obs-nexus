@@ -58,6 +58,7 @@ tw_probe() {
     [ "$ok" = 1 ] || { echo HARNESS_NEXUS_REFRESH_FAIL; tail -3 /tmp/r.log; exit 2; }
     if ! zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1; then
       zypper --non-interactive removerepo repo-oss repo-update repo-non-oss repo-openh264 >/dev/null 2>&1
+      zypper --non-interactive removerepo oss-mirror >/dev/null 2>&1 || true
       zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/tmp/l.log 2>&1 || { echo HARNESS_DISTRO_MIRROR_FAIL; tail -3 /tmp/l.log; exit 2; }
       zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 || true
       echo "distro_repo=halifax-fallback"
@@ -186,7 +187,7 @@ verdict_of() {
   if printf '%s\n' "$out" | grep -q '^HARNESS_'; then echo HARNESS; return; fi
   if printf '%s\n' "$out" | grep -q '^EXTERNAL_DEP '; then echo EXTERNAL; return; fi
   if ! printf '%s\n' "$out" | grep -qE 'INSTALL_OK|INSTALL_FAIL'; then echo HARNESS; return; fi
-  if printf '%s\n' "$out" | grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file'; then echo HARNESS; return; fi
+  if printf '%s\n' "$out" | grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file|HTTP/2 stream|trying next mirror'; then echo HARNESS; return; fi
   if printf '%s\n' "$out" | grep -q INSTALL_OK \
      && printf '%s\n' "$out" | grep -q 'markers=0' \
      && printf '%s\n' "$out" | grep -q 'stamp_bad=0' \
@@ -211,7 +212,7 @@ installed_of() {
 
 flaked() {
   printf '%s\n' "$1" | grep -q '^HARNESS_' && return 0
-  printf '%s\n' "$1" | grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file' && return 0
+  printf '%s\n' "$1" | grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file|HTTP/2 stream|trying next mirror' && return 0
   return 1
 }
 

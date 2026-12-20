@@ -97,6 +97,7 @@ rpm_script() {
     [ "$ok" = 1 ] || { echo NEXUS_REFRESH_FAIL; tail -3 /tmp/r.log; exit 2; }
     if ! zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1; then
       zypper --non-interactive removerepo repo-oss repo-update repo-non-oss repo-openh264 >/dev/null 2>&1
+      zypper --non-interactive removerepo oss-mirror >/dev/null 2>&1 || true
       zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/tmp/d.log 2>&1 || { echo DISTRO_MIRROR_FAIL; tail -3 /tmp/d.log; exit 2; }
       zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || true
       echo "distro_repo=halifax-fallback"
