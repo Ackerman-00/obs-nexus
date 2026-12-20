@@ -189,6 +189,10 @@ def build_states():
     return states
 
 
+def state_for(states, pkgdir):
+    return states.get(os.path.basename(pkgdir), {})
+
+
 def published_verdict(pub, spec, info):
     """An index that trails the spec is only a defect when nothing is building or publishing."""
     if vcmp(pub, spec) >= 0:
@@ -264,7 +268,7 @@ def published():
                     uncomparable += 1
                     continue
                 compared += 1
-                info = states.get(d, {})
+                info = state_for(states, d)
                 if pin_verdict(names[want], expanded, info) == "ok":
                     continue
                 if info.get("busy") or (set(info.get("codes", ())) & INFLIGHT_STATES):
@@ -279,7 +283,7 @@ def published():
                 uncomparable += 1
                 continue
             compared += 1
-            verdict = published_verdict(pub, spec_v, states.get(d, {}))
+            verdict = published_verdict(pub, spec_v, state_for(states, d))
             if verdict == "behind":
                 behind.append("%s on %s serves %s, spec builds %s"
                               % (want, target, names[want], meta["version"]))
@@ -863,6 +867,9 @@ def selftest():
          "changes path uses the package basename under packages/"),
         (os.path.isfile(changes_path("packages/fluxer")), True,
          "changes path resolves to the tracked file"),
+        (state_for({"fluxer": {"busy": True, "codes": {"succeeded"}}}, "packages/fluxer")["busy"], True,
+         "build state lookup keys by package basename under packages/"),
+        (state_for({}, "packages/fluxer"), {}, "missing build state falls back to empty"),
     ]
     for got, want, label in cases:
         if got != want:
