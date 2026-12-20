@@ -121,7 +121,7 @@ jobs:
             fi
             zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || {
               zypper --non-interactive removerepo repo-oss repo-update repo-non-oss >/dev/null 2>&1
-              zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1
+              zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1
               zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || echo "distro refresh best-effort failed"
             }
             zypper --non-interactive install --no-recommends "$PKG" || exit 1

@@ -5,12 +5,12 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 IMG="${1:-registry.opensuse.org/opensuse/tumbleweed:latest}"
 docker run --rm -v "$PWD":/work -w /work "$IMG" bash -lc '
   set -uo pipefail
-  zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1 && zypper --non-interactive removerepo repo-oss repo-non-oss repo-update repo-openh264 >/dev/null 2>&1 || true
+  zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1 && zypper --non-interactive removerepo repo-oss repo-non-oss repo-update repo-openh264 >/dev/null 2>&1 || true
   ok=0
   for i in 1 2 3; do zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/zr 2>&1 && ok=1 && break; sleep 3; done
   if [ "$ok" != 1 ]; then
     zypper --non-interactive removerepo repo-oss repo-update repo-non-oss >/dev/null 2>&1
-    zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://ftp.halifax.rwth-aachen.de/opensuse/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1
+    zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1
     zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/zr 2>&1 || { echo "SETUP_REFRESH_FAIL"; tail -3 /tmp/zr; exit 2; }
   fi
   zypper --non-interactive --gpg-auto-import-keys install -y rpm-build rpmlint spec-cleaner rpmdevtools zypper vim diffutils make >/tmp/zi 2>&1 || { echo "SETUP_TOOLS_FAIL"; tail -3 /tmp/zi; exit 2; }
