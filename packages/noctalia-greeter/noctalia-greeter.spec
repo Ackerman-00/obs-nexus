@@ -1,6 +1,6 @@
-%global commit          2f6970713d29855a475afc2c8bf08bdaffe7288a
-%global shortcommit     2f69707
-%global gitdate         20261220034919
+%global commit          35e91145e3b5fe349024d955d279f7dfa859550c
+%global shortcommit     35e9114
+%global gitdate         20261220152214
 %global base_version    1.7.3
 Name:           noctalia-greeter
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
@@ -12,7 +12,7 @@ URL:            https://github.com/noctalia-dev/noctalia-greeter
 Source0:        noctalia-greeter-%{shortcommit}.tar.gz
 Source3:        stb_image_resize2-git-2026-11-01-703100c5f8a0.h
 ExclusiveArch:  x86_64
-# sha256: 7df687255dc51a9eb8df4c450a46450d9dee16e289a720be6483cd8bd9a43bb0
+# sha256: 0d1cf9f91e97afea9e2cfca4b46fa2ac720b4c7dd8e482a92d9b93ae29503ab9
 Source1:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-APACHE
 # sha256: 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
 Source2:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-MIT
