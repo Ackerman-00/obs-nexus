@@ -332,6 +332,18 @@ def spec_behind(tag, text):
     return not rev_seen(tag, text)
 
 
+def head_tracked_updater(update_sh_text):
+    # updater reads branch HEAD, so a commit pin must match HEAD even when tags exist
+    return "commits/main" in update_sh_text or "commits/HEAD" in update_sh_text
+
+
+def head_pin_behind(pin, head):
+    """A -git pin matches HEAD by commit prefix; any other commit is behind."""
+    if not pin or not head:
+        return False
+    return not (head.startswith(pin) or pin.startswith(head))
+
+
 def latest_tag(owner, repo):
     code, body = get("https://api.github.com/repos/%s/%s/releases/latest" % (owner, repo))
     if code == 200:
@@ -409,6 +421,26 @@ def upstream_versions():
         if m:
             owner = m.group(1)
             repo = re.sub(r"\.git$", "", m.group(2)).strip("/")
+            pin = re.search(r"(?m)^%global commit\s+([0-9a-f]{7,40})", txt)
+            upd = os.path.join(d, "update.sh")
+            if pin and os.path.isfile(upd) and head_tracked_updater(
+                    open(upd, encoding="utf-8", errors="replace").read()):
+                code_h, body_h = get("https://api.github.com/repos/%s/%s/commits/HEAD" % (owner, repo))
+                head = ""
+                if code_h == 200:
+                    try:
+                        head = json.loads(body_h).get("sha", "")
+                    except Exception:
+                        head = ""
+                if head:
+                    checked += 1
+                    if head_pin_behind(pin.group(1), head):
+                        bad.append("%s pinned commit %s != HEAD %s"
+                                   % (d, pin.group(1)[:7], head[:7]))
+                else:
+                    unverified.append("%s %s/%s (commits/HEAD HTTP %d)"
+                                      % (d, owner, repo, code_h))
+                time.sleep(1)
             tag, why = latest_tag(owner, repo)
             if not tag:
                 unverified.append("%s %s/%s (%s)" % (d, owner, repo, why))
@@ -870,6 +902,17 @@ def selftest():
         (state_for({"fluxer": {"busy": True, "codes": {"succeeded"}}}, "packages/fluxer")["busy"], True,
          "build state lookup keys by package basename under packages/"),
         (state_for({}, "packages/fluxer"), {}, "missing build state falls back to empty"),
+        (head_pin_behind("6d716f5", "2f6970713d29855a475afc2c8bf08bdaffe7288a"), True,
+         "pinned commit behind upstream HEAD"),
+        (head_pin_behind("2f69707", "2f6970713d29855a475afc2c8bf08bdaffe7288a"), False,
+         "pinned short commit matches upstream HEAD"),
+        (head_pin_behind("", "2f6970713d29855a475afc2c8bf08bdaffe7288a"), False,
+         "missing pin is not a behind finding"),
+        (head_pin_behind("6d716f5", ""), False, "missing HEAD is not a behind finding"),
+        (head_tracked_updater('API="https://api.github.com/repos/x/y/commits/main"'), True,
+         "updater reads commits/main"),
+        (head_tracked_updater('git ls-remote --tags https://github.com/x/y.git'), False,
+         "tag-only updater is not HEAD-tracked"),
     ]
     for got, want, label in cases:
         if got != want:
