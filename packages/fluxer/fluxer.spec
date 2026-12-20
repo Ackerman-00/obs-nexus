@@ -4,7 +4,7 @@
 %global __provides_exclude_from ^%{_libdir}/%{name}/.*$
 Name:           fluxer
 Version:        2026.1219.40327
-Release:        2
+Release:        3
 Summary:        Free and open source instant messaging and VoIP platform
 License:        AGPL-3.0-or-later AND BSD-3-Clause
 Group:          Productivity/Networking/Talk/Clients
