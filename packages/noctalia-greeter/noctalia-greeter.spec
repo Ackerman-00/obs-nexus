@@ -1,10 +1,10 @@
-%global commit          6d716f5026b3144a5e2feeaa246008e8e10dcaa1
-%global shortcommit     6d716f5
-%global gitdate         20261215190603
+%global commit          2f6970713d29855a475afc2c8bf08bdaffe7288a
+%global shortcommit     2f69707
+%global gitdate         20261220034919
 %global base_version    1.7.3
 Name:           noctalia-greeter
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        1
+Release:        0
 Summary:        Login greeter for greetd with the Noctalia Shell look and feel
 License:        MIT AND Apache-2.0
 Group:          System/Boot/Other
@@ -12,7 +12,7 @@ URL:            https://github.com/noctalia-dev/noctalia-greeter
 Source0:        noctalia-greeter-%{shortcommit}.tar.gz
 Source3:        stb_image_resize2-git-2026-11-01-703100c5f8a0.h
 ExclusiveArch:  x86_64
-# sha256: 0aaa9884edade651b37b63f6253ac11938fbee7c783582e0a549e0949ff89849
+# sha256: 7df687255dc51a9eb8df4c450a46450d9dee16e289a720be6483cd8bd9a43bb0
 Source1:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-APACHE
 # sha256: 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
 Source2:        https://raw.githubusercontent.com/google/wuffs/a14745aa458fd2b2785034efa04eab3c7b5b91e0/LICENSE-MIT
