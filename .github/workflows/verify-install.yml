@@ -71,6 +71,14 @@ jobs:
                       return m.group(1)
               return pkg
 
+          def recipe_versions(pkg):
+              r = subprocess.run(["python3", "tools/hunt-obs.py", "--recipe-version", dirs[pkg]],
+                                 capture_output=True, text=True)
+              parts = r.stdout.strip().split("\t")
+              if len(parts) < 2 or not parts[0]:
+                  raise SystemExit(f"no recipe version for {pkg}: {r.stderr.strip()}")
+              return parts[0], parts[1]
+
           shards = 6
           day = int(os.environ.get("DAY_OF_YEAR", "1"))
           out = {}
@@ -81,8 +89,8 @@ jobs:
               deb = [p for p in specs if p in dsc]
               deb = [p for i, p in enumerate(deb) if i % shards == day % shards]
               rpm = [p for i, p in enumerate(specs) if i % shards == day % shards]
-          out["deb_matrix"] = json.dumps([{"dir": dirs[p], "bin": deb_binary(p)} for p in deb])
-          out["rpm_matrix"] = json.dumps([{"dir": dirs[p], "bin": rpm_name(p)} for p in rpm])
+          out["deb_matrix"] = json.dumps([{"dir": dirs[p], "bin": deb_binary(p), "exp": recipe_versions(p)[1]} for p in deb])
+          out["rpm_matrix"] = json.dumps([{"dir": dirs[p], "bin": rpm_name(p), "exp": recipe_versions(p)[0]} for p in rpm])
           for k, v in out.items():
               print(f"{k}={v}")
               with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
@@ -102,42 +110,68 @@ jobs:
       matrix:
         package: ${{ fromJson(needs.select.outputs.rpm_matrix) }}
     steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Wait for the published Tumbleweed index to carry the recipe version
+        env:
+          DIR: ${{ matrix.package.dir }}
+          EXP: ${{ matrix.package.exp }}
+        run: |
+          ok=0
+          for wait in $(seq 1 60); do
+            pub=$(python3 tools/hunt-obs.py --published-version Tumbleweed "$DIR" 2>/dev/null || true)
+            if [ -n "$pub" ] && python3 tools/hunt-obs.py --version-match "$pub" "$EXP"; then
+              echo "published index serves $DIR $pub (recipe $EXP)"; ok=1; break
+            fi
+            echo "waiting for $DIR $EXP in the published index (serves: ${pub:-unreadable}), attempt $wait/60"
+            sleep 30
+          done
+          [ "$ok" = 1 ] || { echo "published index never served $DIR $EXP (OBS build failed or still running)"; exit 1; }
       - name: Install from the published Tumbleweed repository
         env:
           PKG: ${{ matrix.package.bin }}
           DIR: ${{ matrix.package.dir }}
+          EXP: ${{ matrix.package.exp }}
         run: |
-          docker run --rm -e PKG="$PKG" registry.opensuse.org/opensuse/tumbleweed:latest bash -lc '
-            set -eu
-            printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
-            zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/dev/null 2>&1
-            repo_ok=0
-            for attempt in 1 2 3 4 5; do
-              zypper --non-interactive --gpg-auto-import-keys refresh nexus >/tmp/r.log 2>&1 && repo_ok=1 && break
-              sleep 10
-            done
-            if [ "$repo_ok" != 1 ]; then
-              echo "nexus repo refresh failed"; tail -5 /tmp/r.log; exit 1
+          for attempt in 1 2 3; do
+            if docker run --rm -e PKG="$PKG" -e EXP="$EXP" registry.opensuse.org/opensuse/tumbleweed:latest bash -lc '
+              set -eu
+              printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
+              zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/dev/null 2>&1
+              repo_ok=0
+              for attempt in 1 2 3 4 5; do
+                zypper --non-interactive --gpg-auto-import-keys refresh nexus >/tmp/r.log 2>&1 && repo_ok=1 && break
+                sleep 10
+              done
+              if [ "$repo_ok" != 1 ]; then
+                echo "nexus repo refresh failed"; tail -5 /tmp/r.log; exit 1
+              fi
+              zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || {
+                zypper --non-interactive removerepo repo-oss repo-update repo-non-oss >/dev/null 2>&1
+                zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1
+                zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || echo "distro refresh best-effort failed"
+              }
+              zypper --non-interactive install --no-recommends "$PKG" || exit 1
+              iv=$(rpm -q --qf "%{VERSION}" "$PKG")
+              [ "$iv" = "$EXP" ] || { echo "installed version $iv != recipe version $EXP"; exit 1; }
+              echo "verified $PKG $iv"
+              n=$(find /opt /usr/share /usr/lib -maxdepth 6 \( -name app-update.yml -o -name package-type \) 2>/dev/null | wc -l)
+              echo "updater_markers=$n"
+              [ "$n" -eq 0 ] || { echo "in-app updater markers shipped: $n"; exit 1; }
+              s=0
+              for f in $(find /opt -maxdepth 6 -name install-stamp.json 2>/dev/null); do
+                grep -q "updateMechanism" "$f" || continue
+                grep -qE "updateMechanism\"[[:space:]]*:[[:space:]]*\"external\"" "$f" && continue
+                echo "self-updating stamp shipped in $f"; s=$((s + 1))
+              done
+              echo "self_update_stamps=$s"
+              [ "$s" -eq 0 ] || exit 1
+            '; then
+              exit 0
             fi
-            zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || {
-              zypper --non-interactive removerepo repo-oss repo-update repo-non-oss >/dev/null 2>&1
-              zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1
-              zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || echo "distro refresh best-effort failed"
-            }
-            zypper --non-interactive install --no-recommends "$PKG" || exit 1
-            rpm -q "$PKG"
-            n=$(find /opt /usr/share /usr/lib -maxdepth 6 \( -name app-update.yml -o -name package-type \) 2>/dev/null | wc -l)
-            echo "updater_markers=$n"
-            [ "$n" -eq 0 ] || { echo "in-app updater markers shipped: $n"; exit 1; }
-            s=0
-            for f in $(find /opt -maxdepth 6 -name install-stamp.json 2>/dev/null); do
-              grep -q "updateMechanism" "$f" || continue
-              grep -qE "updateMechanism\"[[:space:]]*:[[:space:]]*\"external\"" "$f" && continue
-              echo "self-updating stamp shipped in $f"; s=$((s + 1))
-            done
-            echo "self_update_stamps=$s"
-            [ "$s" -eq 0 ] || exit 1
-          '
+            echo "install attempt $attempt failed for $PKG $EXP"
+            sleep 30
+          done
+          exit 1
 
   deb:
     needs: select
@@ -150,34 +184,63 @@ jobs:
         package: ${{ fromJson(needs.select.outputs.deb_matrix) }}
         suite: [testing, sid]
     steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Wait for the published Debian index to carry the recipe version
+        env:
+          SUITE: ${{ matrix.suite }}
+          DIR: ${{ matrix.package.dir }}
+          EXP: ${{ matrix.package.exp }}
+        run: |
+          if [ "$SUITE" = "testing" ]; then REPO=Debian_Testing; else REPO=Debian_Unstable; fi
+          ok=0
+          for wait in $(seq 1 60); do
+            pub=$(python3 tools/hunt-obs.py --published-version "$REPO" "$DIR" 2>/dev/null || true)
+            if [ -n "$pub" ] && python3 tools/hunt-obs.py --version-match "$pub" "$EXP"; then
+              echo "published index serves $DIR $pub (recipe $EXP) on $REPO"; ok=1; break
+            fi
+            echo "waiting for $DIR $EXP in $REPO (serves: ${pub:-unreadable}), attempt $wait/60"
+            sleep 30
+          done
+          [ "$ok" = 1 ] || { echo "published index never served $DIR $EXP on $REPO (OBS build failed or still running)"; exit 1; }
       - name: Install from the published Debian repository
         env:
           SUITE: ${{ matrix.suite }}
           PKG: ${{ matrix.package.bin }}
           DIR: ${{ matrix.package.dir }}
+          EXP: ${{ matrix.package.exp }}
         run: |
           if [ "$SUITE" = "testing" ]; then REPO=Debian_Testing; else REPO=Debian_Unstable; fi
-          docker run --rm -e PKG="$PKG" -e REPO="$REPO" "debian:$SUITE" bash -lc '
-            set -eu
-            apt-get update -qq
-            apt-get install -y -qq ca-certificates curl gnupg
-            mkdir -p /etc/apt/keyrings
-            curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" | gpg --dearmor > /etc/apt/keyrings/obs-nexus.gpg
-            echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/nexus.list
-            apt-get update -qq
-            apt-get install -y --no-install-recommends "$PKG"
-            dpkg -s "$PKG" | grep -E "^(Status|Version)"
-            dpkg -s "$PKG" | grep -q '^Status: install ok installed' || { echo "$PKG is not installed"; exit 1; }
-            apt-cache policy "$PKG" | grep -q download.opensuse.org || { echo "installed from the wrong repository"; exit 1; }
-            n=$(find /opt /usr/share /usr/lib -maxdepth 6 \( -name app-update.yml -o -name package-type \) 2>/dev/null | wc -l)
-            echo "updater_markers=$n"
-            [ "$n" -eq 0 ] || { echo "in-app updater markers shipped: $n"; exit 1; }
-            s=0
-            for f in $(find /opt -maxdepth 6 -name install-stamp.json 2>/dev/null); do
-              grep -q "updateMechanism" "$f" || continue
-              grep -qE "updateMechanism\"[[:space:]]*:[[:space:]]*\"external\"" "$f" && continue
-              echo "self-updating stamp shipped in $f"; s=$((s + 1))
-            done
-            echo "self_update_stamps=$s"
-            [ "$s" -eq 0 ] || exit 1
-          '
+          for attempt in 1 2 3; do
+            if docker run --rm -e PKG="$PKG" -e REPO="$REPO" -e EXP="$EXP" "debian:$SUITE" bash -lc '
+              set -eu
+              apt-get update -qq
+              apt-get install -y -qq ca-certificates curl gnupg
+              mkdir -p /etc/apt/keyrings
+              curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" | gpg --dearmor > /etc/apt/keyrings/obs-nexus.gpg
+              echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/nexus.list
+              apt-get update -qq
+              apt-get install -y --no-install-recommends "$PKG"
+              dpkg -s "$PKG" | grep -E "^(Status|Version)"
+              dpkg -s "$PKG" | grep -q "^Status: install ok installed" || { echo "$PKG is not installed"; exit 1; }
+              apt-cache policy "$PKG" | grep -q download.opensuse.org || { echo "installed from the wrong repository"; exit 1; }
+              iv=$(dpkg-query -W -f="\${Version}" "$PKG")
+              case "$iv" in "$EXP"|"$EXP"-*|"$EXP"+*) ;; *) echo "installed version $iv != recipe version $EXP"; exit 1;; esac
+              echo "verified $PKG $iv"
+              n=$(find /opt /usr/share /usr/lib -maxdepth 6 \( -name app-update.yml -o -name package-type \) 2>/dev/null | wc -l)
+              echo "updater_markers=$n"
+              [ "$n" -eq 0 ] || { echo "in-app updater markers shipped: $n"; exit 1; }
+              s=0
+              for f in $(find /opt -maxdepth 6 -name install-stamp.json 2>/dev/null); do
+                grep -q "updateMechanism" "$f" || continue
+                grep -qE "updateMechanism\"[[:space:]]*:[[:space:]]*\"external\"" "$f" && continue
+                echo "self-updating stamp shipped in $f"; s=$((s + 1))
+              done
+              echo "self_update_stamps=$s"
+              [ "$s" -eq 0 ] || exit 1
+            '; then
+              exit 0
+            fi
+            echo "install attempt $attempt failed for $PKG $EXP"
+            sleep 30
+          done
+          exit 1

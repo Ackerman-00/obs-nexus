@@ -211,41 +211,65 @@ def pin_verdict(published, pinned, info):
     return "behind"
 
 
+def published_index(target):
+    """(name -> version map, error detail) from one published index."""
+    url = TARGETS[target]
+    code, body = get(url)
+    if code != 200:
+        return None, "HTTP %d" % code
+    if target == "Tumbleweed":
+        m = re.search(rb'href="([^"]*-primary\.xml\.gz)"', body)
+        if not m:
+            return None, "primary.xml.gz link absent"
+        primary = url.rsplit("/repodata/", 1)[0] + "/" + m.group(1).decode()
+        c2, raw = get(primary)
+        if c2 != 200:
+            return None, "primary HTTP %d" % c2
+        names = {}
+        for blk in re.findall(r"<package\b[^>]*>(.*?)</package>",
+                              gzip.decompress(raw).decode("utf-8", "replace"), re.S):
+            n = re.search(r"<name>([^<]+)</name>", blk)
+            v = re.search(r"<version\b([^/]*)/>", blk)
+            if n:
+                names[n.group(1)] = attrs(v.group(1)).get("ver", "") if v else ""
+        return names, None
+    names = {}
+    for blk in gzip.decompress(body).decode("utf-8", "replace").split("\n\n"):
+        n = re.search(r"(?m)^Package:\s*(\S+)", blk)
+        a = re.search(r"(?m)^Architecture:\s*(\S+)", blk)
+        v = re.search(r"(?m)^Version:\s*(\S+)", blk)
+        if n and not (a and a.group(1) == "source"):
+            names[n.group(1)] = v.group(1) if v else ""
+    return names, None
+
+
+def published_lookup(pkgdir, target, names):
+    """Published NVR for one recipe from an index name map."""
+    meta = specs().get(pkgdir)
+    if not meta or not names:
+        return None
+    want = deb_binaries().get(pkgdir, pkgdir) if target.startswith("Debian") else meta["name"]
+    return names.get(want) or None
+
+
+def published_nvr(pkgdir, target):
+    """Published NVR for one recipe on one target; None when absent or unreadable."""
+    if pkgdir not in specs():
+        pkgdir = os.path.join("packages", pkgdir)
+    names, _ = published_index(target)
+    return published_lookup(pkgdir, target, names)
+
+
 def published():
     local = specs()
     debs = deb_binaries()
     states = build_states()
     seen = {}
-    for target, url in TARGETS.items():
-        code, body = get(url)
-        if code != 200:
-            print("hunt: published-nvr - UNVERIFIED %s index HTTP %d" % (target, code))
+    for target in TARGETS:
+        names, err = published_index(target)
+        if names is None:
+            print("hunt: published-nvr - UNVERIFIED %s index %s" % (target, err))
             continue
-        if target == "Tumbleweed":
-            m = re.search(rb'href="([^"]*-primary\.xml\.gz)"', body)
-            if not m:
-                print("hunt: published-nvr - UNVERIFIED Tumbleweed primary.xml.gz link absent")
-                continue
-            primary = url.rsplit("/repodata/", 1)[0] + "/" + m.group(1).decode()
-            c2, raw = get(primary)
-            if c2 != 200:
-                print("hunt: published-nvr - UNVERIFIED Tumbleweed primary HTTP %d" % c2)
-                continue
-            names = {}
-            for blk in re.findall(r"<package\b[^>]*>(.*?)</package>",
-                                  gzip.decompress(raw).decode("utf-8", "replace"), re.S):
-                n = re.search(r"<name>([^<]+)</name>", blk)
-                v = re.search(r"<version\b([^/]*)/>", blk)
-                if n:
-                    names[n.group(1)] = attrs(v.group(1)).get("ver", "") if v else ""
-        else:
-            names = {}
-            for blk in gzip.decompress(body).decode("utf-8", "replace").split("\n\n"):
-                n = re.search(r"(?m)^Package:\s*(\S+)", blk)
-                a = re.search(r"(?m)^Architecture:\s*(\S+)", blk)
-                v = re.search(r"(?m)^Version:\s*(\S+)", blk)
-                if n and not (a and a.group(1) == "source"):
-                    names[n.group(1)] = v.group(1) if v else ""
         seen[target] = names
         print("  note %s index HTTP 200, %d binary packages" % (target, len(names)))
     if not seen:
@@ -906,6 +930,15 @@ def selftest():
          "pinned commit behind upstream HEAD"),
         (head_pin_behind("2f69707", "2f6970713d29855a475afc2c8bf08bdaffe7288a"), False,
          "pinned short commit matches upstream HEAD"),
+        (published_lookup("packages/heroic-games-launcher", "Debian_Testing",
+                          {"heroic": "2.22.4-1+3.1"}), "2.22.4-1+3.1",
+         "deb index lookup uses the .dsc Binary name, not the directory"),
+        (published_lookup("packages/qoder", "Tumbleweed", {"qoder": "1.0.15-1.1"}), "1.0.15-1.1",
+         "rpm index lookup uses the spec Name"),
+        (published_lookup("packages/scenefx", "Tumbleweed", {}), None,
+         "index without the package yields no published version"),
+        (published_lookup("packages/no-such-package", "Tumbleweed", {"x": "1"}), None,
+         "unknown directory yields no published version"),
         (head_pin_behind("", "2f6970713d29855a475afc2c8bf08bdaffe7288a"), False,
          "missing pin is not a behind finding"),
         (head_pin_behind("6d716f5", ""), False, "missing HEAD is not a behind finding"),
@@ -933,6 +966,7 @@ def usage():
     print("no category runs all of them. --selftest runs the version fixtures.")
     print("--recipe-version DIR prints <spec version>\\t<.dsc version> for one package.")
     print("--version-match INSTALLED EXPECTED exits 0 when the installed NVR is that recipe version.")
+    print("--published-version TARGET DIR prints the published NVR for one package on one target.")
 
 
 def main(argv):
@@ -956,6 +990,16 @@ def main(argv):
             sys.stderr.write("hunt-obs: --version-match needs <installed> <expected>\n")
             return 2
         return 0 if install_match(argv[i + 1], argv[i + 2]) else 1
+    if "--published-version" in argv:
+        i = argv.index("--published-version")
+        if len(argv) < i + 3:
+            sys.stderr.write("hunt-obs: --published-version needs <TARGET> <DIR>\n")
+            return 2
+        got = published_nvr(argv[i + 2], argv[i + 1])
+        if not got:
+            return 1
+        print(got)
+        return 0
     unknown = [a for a in argv if a not in CATS and a not in ALIASES]
     if unknown:
         sys.stderr.write("hunt-obs: unknown category %s (see --help)\n" % ", ".join(unknown))
