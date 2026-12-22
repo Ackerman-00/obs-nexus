@@ -30,8 +30,6 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
-      - name: Fetch current main for supersession checks
-        run: git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main
       - name: Pick the rotation slice
         id: pick
         run: |
@@ -48,6 +46,8 @@ jobs:
               touched = {p.split("/")[1] for p in diff.stdout.split() if p.startswith("packages/") and len(p.split("/")) > 1}
               explicit = sorted(p for p in touched if p in specs)
               print("changed packages from the updater commit:", explicit)
+          subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", "+refs/heads/main:refs/remotes/origin/main"],
+                         check=False)
           if explicit and os.environ.get("EVENT_NAME") == "workflow_run":
               keep = []
               for pkg in explicit:
@@ -170,11 +170,23 @@ jobs:
               if [ "$repo_ok" != 1 ]; then
                 echo "nexus repo refresh failed"; tail -5 /tmp/r.log; exit 1
               fi
-              zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || {
-                zypper --non-interactive removerepo repo-oss repo-update repo-non-oss >/dev/null 2>&1
-                zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1
-                zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || echo "distro refresh best-effort failed"
-              }
+              base_ok=0
+              for attempt in 1 2 3 4 5; do
+                zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 && base_ok=1 && break
+                sleep 15
+              done
+              if [ "$base_ok" != 1 ]; then
+                zypper --non-interactive removerepo repo-oss repo-update repo-non-oss >/dev/null 2>&1 || true
+                zypper --non-interactive removerepo oss-mirror >/dev/null 2>&1 || true
+                zypper --non-interactive --gpg-auto-import-keys addrepo https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1 || true
+                for attempt in 1 2 3 4 5; do
+                  zypper --non-interactive --gpg-auto-import-keys --repo oss-mirror refresh >/tmp/d.log 2>&1 && base_ok=1 && break
+                  sleep 15
+                done
+              fi
+              if [ "$base_ok" != 1 ]; then
+                echo "distro repo refresh failed"; tail -5 /tmp/d.log; exit 1
+              fi
               zypper --non-interactive install --no-recommends "$PKG" || exit 1
               iv=$(rpm -q --qf "%{VERSION}" "$PKG")
               [ "$iv" = "$EXP" ] || { echo "installed version $iv != recipe version $EXP"; exit 1; }
