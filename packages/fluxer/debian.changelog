@@ -1,3 +1,9 @@
+fluxer (2026.1221.210856-1) unstable; urgency=medium
+
+  * New upstream release 2026.1221.210856.
+
+ -- Ackerman-00 <noreply@example.com>  Tue, 22 Dec 2026 02:31:10 +0000
+
 fluxer (2026.1219.40327-1) unstable; urgency=medium
 
   * Drop three no-op respin entries; update.sh skips release bump on unchanged payload sha256.
