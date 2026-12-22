@@ -183,17 +183,18 @@ deb_probe() {
 # an index/CDN flake is a harness verdict, never a package verdict
 verdict_of() {
   local out="$1" mark="$2" smoke="$3" expect="${4:-}"
-  if printf '%s\n' "$out" | grep -q '^INDEX_MISSING'; then echo FAIL; return; fi
-  if printf '%s\n' "$out" | grep -q '^HARNESS_'; then echo HARNESS; return; fi
-  if printf '%s\n' "$out" | grep -q '^EXTERNAL_DEP '; then echo EXTERNAL; return; fi
-  if ! printf '%s\n' "$out" | grep -qE 'INSTALL_OK|INSTALL_FAIL'; then echo HARNESS; return; fi
-  if printf '%s\n' "$out" | grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file|HTTP/2 stream|trying next mirror'; then echo HARNESS; return; fi
-  if printf '%s\n' "$out" | grep -q INSTALL_OK \
-     && printf '%s\n' "$out" | grep -q 'markers=0' \
-     && printf '%s\n' "$out" | grep -q 'stamp_bad=0' \
-     && printf '%s\n' "$out" | grep -q 'ldd_missing=0' \
-     && ! printf '%s\n' "$out" | grep -q "$mark" \
-     && { [ -z "$smoke" ] || printf '%s\n' "$out" | grep -q 'smoke_rc=0'; }; then
+  # grep -q reads input by here-string; pipes hit pipefail SIGPIPE
+  if grep -q '^INDEX_MISSING' <<< "$out"; then echo FAIL; return; fi
+  if grep -q '^HARNESS_' <<< "$out"; then echo HARNESS; return; fi
+  if grep -q '^EXTERNAL_DEP ' <<< "$out"; then echo EXTERNAL; return; fi
+  if ! grep -qE 'INSTALL_OK|INSTALL_FAIL' <<< "$out"; then echo HARNESS; return; fi
+  if grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file|HTTP/2 stream|trying next mirror' <<< "$out"; then echo HARNESS; return; fi
+  if grep -q INSTALL_OK <<< "$out" \
+     && grep -q 'markers=0' <<< "$out" \
+     && grep -q 'stamp_bad=0' <<< "$out" \
+     && grep -q 'ldd_missing=0' <<< "$out" \
+     && ! grep -q "$mark" <<< "$out" \
+     && { [ -z "$smoke" ] || grep -q 'smoke_rc=0' <<< "$out"; }; then
     # a PASS names the version that was installed; a stale index is BEHIND, not a pass
     if [ -n "$expect" ]; then
       local iv
@@ -207,12 +208,12 @@ verdict_of() {
 }
 
 installed_of() {
-  printf '%s\n' "$1" | sed -n 's/^installed_ver=//p' | head -1
+  awk '/^installed_ver=/{sub(/^installed_ver=/,""); print; exit}' <<< "$1"
 }
 
 flaked() {
-  printf '%s\n' "$1" | grep -q '^HARNESS_' && return 0
-  printf '%s\n' "$1" | grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file|HTTP/2 stream|trying next mirror' && return 0
+  grep -q '^HARNESS_' <<< "$1" && return 0
+  grep -qiE 'unable to locate|unable to fetch|could not connect|connection timed out|failed to fetch|failed to retrieve|download failed|temporary failure|network is unreachable|curl: \(|timed out|error trying to read|failed to connect|could not resolve host|unable to parse|parse error|corrupt file|HTTP/2 stream|trying next mirror' <<< "$1" && return 0
   return 1
 }
 

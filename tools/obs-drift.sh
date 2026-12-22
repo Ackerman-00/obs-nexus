@@ -10,7 +10,7 @@ for spec in packages/*/*.spec; do
   [ -f "$spec" ] || continue
   pkg=$(basename "$(dirname "$spec")")
   remote=$(curl -sS -u "$OBS_USER:$OBS_PASS" "$API/$pkg/$(basename "$spec")" 2>/dev/null)
-  if [ -z "$remote" ] || printf '%s' "$remote" | grep -q '<error'; then
+  if [ -z "$remote" ] || grep -q '<error' <<< "$remote"; then
     echo "DRIFT UNVERIFIED $pkg (OBS source read failed)"
     continue
   fi

@@ -131,6 +131,23 @@ print("OK   no fixed /tmp paths in updaters" if not bad else "FAIL fixed /tmp pa
 sys.exit(1 if bad else 0)
 PY
 
+echo "== pipefail grep -q guard =="
+python3 - <<'PY' || FAIL=1
+import glob, re, sys
+bad = []
+for f in sorted(glob.glob("tools/*.sh")):
+    txt = open(f, errors="ignore").read()
+    if "pipefail" not in txt:
+        continue
+    for i, l in enumerate(txt.splitlines(), 1):
+        if re.search(r'\b(printf|echo)\b[^#\n]*\|\s*grep\b[^\n]*-[A-Za-z]*q', l):
+            bad.append(f"{f}:{i}: {l.strip()}")
+for b in bad:
+    print("FAIL pipefail grep -q pipeline can SIGPIPE:", b)
+print("OK   no pipefail grep -q pipelines in tools" if not bad else "FAIL pipefail grep -q pipeline(s)")
+sys.exit(1 if bad else 0)
+PY
+
 if [ "$FAIL" -ne 0 ]; then
   echo "FRESH-INSTALL CHECK FAILED"
   exit 1
