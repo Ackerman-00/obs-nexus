@@ -169,6 +169,45 @@ def recipe_version(pkgdir):
     return info["version"], deb or info["version"]
 
 
+def recipe_version_from_text(spec_text, dsc_text=""):
+    """Recipe versions parsed from spec/dsc contents (git ref or working tree)."""
+    mac = {}
+    for m in re.finditer(r"^%(?:global|define)\s+(\w+)\s+(\S+)", spec_text, re.M):
+        mac.setdefault(m.group(1), m.group(2))
+    ver = re.search(r"^Version:\s*(\S+)", spec_text, re.M)
+    if not ver:
+        return None
+    v = ver.group(1)
+    for _ in range(4):
+        nv = re.sub(r"%\{(\w+)\}", lambda m: mac.get(m.group(1), m.group(0)), v)
+        nv = re.sub(r"%(\w+)", lambda m: mac.get(m.group(1), m.group(0)), nv)
+        if nv == v:
+            break
+        v = nv
+    dm = re.search(r"(?m)^Version:\s*(\S+)", dsc_text or "")
+    return v, dm.group(1) if dm else v
+
+
+def recipe_version_ref(ref, pkgdir):
+    """Recipe versions at a git ref; used to detect superseded verification matrices."""
+    pkgdir = pkgdir.rstrip("/")
+    if pkgdir not in specs():
+        name = os.path.basename(pkgdir)
+        matches = [d for d in specs() if os.path.basename(d) == name]
+        if not matches:
+            return None
+        pkgdir = matches[0]
+    name = os.path.basename(pkgdir)
+    def show(path):
+        r = subprocess.run(["git", "show", "%s:%s" % (ref, path)],
+                           capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else ""
+    spec = show(os.path.join(pkgdir, name + ".spec"))
+    if not spec:
+        return None
+    return recipe_version_from_text(spec, show(os.path.join(pkgdir, name + ".dsc")))
+
+
 INFLIGHT_STATES = {"building", "scheduled", "dispatching", "signing", "blocked", "unbroken"}
 
 
@@ -877,6 +916,7 @@ def selftest():
         (rev_seen("2026-10-31.1", "Version: 2026.10.31.1"), True, "dash/dot tag equivalence"),
         (rev_seen("0.85.4", "Version: 0.85.2"), False, "different version is not equivalent"),
         (spec_behind("0.19.0", "Version:        0.19.1"), False, "spec ahead of latest release is not stale"),
+        (recipe_version_from_text("%global commit abc\nVersion: %{base}+git%{date}.%{commit}\n" .replace("%{base}","1.1.0").replace("%{date}","20261222003342"), "Version: 1.1.0+git20261222003342.abc\n"), ("1.1.0+git20261222003342.abc", "1.1.0+git20261222003342.abc"), "macro spec version parsed from text"),
         (spec_behind("0.19.1", "Version:        0.19.0"), True, "spec behind latest release is stale"),
         (source_github("Source0: https://github.com/cline/cline/releases/download/desktop-v0.0.50/Cline.deb"),
          ("cline", "cline", "desktop-v"), "prefixed release asset yields prefix"),
@@ -965,6 +1005,7 @@ def usage():
     print()
     print("no category runs all of them. --selftest runs the version fixtures.")
     print("--recipe-version DIR prints <spec version>\\t<.dsc version> for one package.")
+    print("--recipe-version-ref REF DIR prints the same parsed from a git ref.")
     print("--version-match INSTALLED EXPECTED exits 0 when the installed NVR is that recipe version.")
     print("--published-version TARGET DIR prints the published NVR for one package on one target.")
 
@@ -981,6 +1022,17 @@ def main(argv):
         got = recipe_version(argv[i + 1]) if len(argv) > i + 1 else None
         if not got:
             sys.stderr.write("hunt-obs: no recipe version for %s\n" % (argv[i + 1] if len(argv) > i + 1 else "?"))
+            return 2
+        print("%s\t%s" % got)
+        return 0
+    if "--recipe-version-ref" in argv:
+        i = argv.index("--recipe-version-ref")
+        if len(argv) < i + 3:
+            sys.stderr.write("hunt-obs: --recipe-version-ref needs <REF> <DIR>\n")
+            return 2
+        got = recipe_version_ref(argv[i + 1], argv[i + 2])
+        if not got:
+            sys.stderr.write("hunt-obs: no recipe version for %s at %s\n" % (argv[i + 2], argv[i + 1]))
             return 2
         print("%s\t%s" % got)
         return 0

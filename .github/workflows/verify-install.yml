@@ -30,6 +30,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
+      - name: Fetch current main for supersession checks
+        run: git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main
       - name: Pick the rotation slice
         id: pick
         run: |
@@ -46,6 +48,23 @@ jobs:
               touched = {p.split("/")[1] for p in diff.stdout.split() if p.startswith("packages/") and len(p.split("/")) > 1}
               explicit = sorted(p for p in touched if p in specs)
               print("changed packages from the updater commit:", explicit)
+          if explicit and os.environ.get("EVENT_NAME") == "workflow_run":
+              keep = []
+              for pkg in explicit:
+                  r = subprocess.run(["python3", "tools/hunt-obs.py", "--recipe-version-ref",
+                                      "origin/main", dirs[pkg]], capture_output=True, text=True)
+                  if r.returncode == 0 and r.stdout.strip():
+                      try:
+                          head_v = tuple(subprocess.run(["python3", "tools/hunt-obs.py", "--recipe-version", dirs[pkg]],
+                                                        capture_output=True, text=True, check=True).stdout.strip().split("\t"))
+                      except Exception:
+                          head_v = ()
+                      main_v = tuple(r.stdout.strip().split("\t"))
+                      if head_v and head_v != main_v:
+                          print(f"superseded on main, skipping: {pkg} {head_v} != {main_v}")
+                          continue
+                  keep.append(pkg)
+              explicit = keep
 
           probes = {}
           if os.path.exists("tools/probes.txt"):
@@ -116,8 +135,14 @@ jobs:
           DIR: ${{ matrix.package.dir }}
           EXP: ${{ matrix.package.exp }}
         run: |
+          git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main || true
           ok=0
           for wait in $(seq 1 60); do
+            cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f1 || true)
+            if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
+              echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification"
+              exit 0
+            fi
             pub=$(python3 tools/hunt-obs.py --published-version Tumbleweed "$DIR" 2>/dev/null || true)
             if [ -n "$pub" ] && python3 tools/hunt-obs.py --version-match "$pub" "$EXP"; then
               echo "published index serves $DIR $pub (recipe $EXP)"; ok=1; break
@@ -192,8 +217,14 @@ jobs:
           EXP: ${{ matrix.package.exp }}
         run: |
           if [ "$SUITE" = "testing" ]; then REPO=Debian_Testing; else REPO=Debian_Unstable; fi
+          git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main || true
           ok=0
           for wait in $(seq 1 60); do
+            cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f2 || true)
+            if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
+              echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification on $REPO"
+              exit 0
+            fi
             pub=$(python3 tools/hunt-obs.py --published-version "$REPO" "$DIR" 2>/dev/null || true)
             if [ -n "$pub" ] && python3 tools/hunt-obs.py --version-match "$pub" "$EXP"; then
               echo "published index serves $DIR $pub (recipe $EXP) on $REPO"; ok=1; break
