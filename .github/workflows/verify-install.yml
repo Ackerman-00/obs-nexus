@@ -137,7 +137,7 @@ jobs:
         run: |
           git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main || true
           ok=0
-          for wait in $(seq 1 60); do
+          for wait in $(seq 1 240); do
             cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f1 || true)
             if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
               echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification"
@@ -147,7 +147,7 @@ jobs:
             if [ -n "$pub" ] && python3 tools/hunt-obs.py --version-match "$pub" "$EXP"; then
               echo "published index serves $DIR $pub (recipe $EXP)"; ok=1; break
             fi
-            echo "waiting for $DIR $EXP in the published index (serves: ${pub:-unreadable}), attempt $wait/60"
+            echo "waiting for $DIR $EXP in the published index (serves: ${pub:-unreadable}), attempt $wait/240"
             sleep 30
           done
           [ "$ok" = 1 ] || { echo "published index never served $DIR $EXP (OBS build failed or still running)"; exit 1; }
@@ -219,7 +219,7 @@ jobs:
           if [ "$SUITE" = "testing" ]; then REPO=Debian_Testing; else REPO=Debian_Unstable; fi
           git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main || true
           ok=0
-          for wait in $(seq 1 60); do
+          for wait in $(seq 1 240); do
             cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f2 || true)
             if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
               echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification on $REPO"
@@ -229,7 +229,7 @@ jobs:
             if [ -n "$pub" ] && python3 tools/hunt-obs.py --version-match "$pub" "$EXP"; then
               echo "published index serves $DIR $pub (recipe $EXP) on $REPO"; ok=1; break
             fi
-            echo "waiting for $DIR $EXP in $REPO (serves: ${pub:-unreadable}), attempt $wait/60"
+            echo "waiting for $DIR $EXP in $REPO (serves: ${pub:-unreadable}), attempt $wait/240"
             sleep 30
           done
           [ "$ok" = 1 ] || { echo "published index never served $DIR $EXP on $REPO (OBS build failed or still running)"; exit 1; }
