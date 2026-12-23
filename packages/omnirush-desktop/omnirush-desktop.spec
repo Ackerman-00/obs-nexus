@@ -4,7 +4,7 @@
 Name:           omnirush-desktop
 Version:        4.3.1
 # sha256:  1c9535c324a7dd76778d85b21b4fa5f4b03720c65f26aa6d6b93ac77ce971c63
-Release:        2
+Release:        3
 Summary:        OmniRush.ai desktop shell (Electron)
 License:        LicenseRef-SUSE-Freeware
 Group:          Productivity/Networking/Talk/Clients
@@ -24,6 +24,7 @@ Requires:       libXext.so.6()(64bit)
 Requires:       libXfixes.so.3()(64bit)
 Requires:       libXrandr.so.2()(64bit)
 Requires:       libXss.so.1()(64bit)
+Requires:       libXi.so.6()(64bit)
 Requires:       libXtst.so.6()(64bit)
 Requires:       libasound.so.2()(64bit)
 Requires:       libatk-1.0.so.0()(64bit)
