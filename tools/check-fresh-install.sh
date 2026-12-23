@@ -148,6 +148,20 @@ print("OK   no pipefail grep -q pipelines in tools" if not bad else "FAIL pipefa
 sys.exit(1 if bad else 0)
 PY
 
+echo "== deb probes refresh base runtime =="
+python3 - <<'PY' || FAIL=1
+import re, sys
+bad = []
+for f in ("tools/install-sweep.sh", "tools/fresh-verify.sh"):
+    txt = open(f, errors="ignore").read()
+    if not re.search(r'apt-get[^\n]*install[^\n]*libc6', txt):
+        bad.append(f"{f}: deb probe does not upgrade base libc6")
+for b in bad:
+    print("FAIL base runtime refresh missing:", b)
+print("OK   deb probes upgrade base libc6 to current repo" if not bad else "FAIL base runtime refresh missing")
+sys.exit(1 if bad else 0)
+PY
+
 if [ "$FAIL" -ne 0 ]; then
   echo "FRESH-INSTALL CHECK FAILED"
   exit 1

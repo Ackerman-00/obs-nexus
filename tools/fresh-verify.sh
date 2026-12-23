@@ -117,6 +117,8 @@ deb_script() {
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
     apt-get -o Acquire::Retries=3 update >/tmp/u.log 2>&1 || { echo BASE_INDEX_FAIL; exit 2; }
     apt-get -o Acquire::Retries=3 install -y -qq ca-certificates curl gnupg >/tmp/u.log 2>&1 || { echo BASE_TOOLS_FAIL; exit 2; }
+    # base image glibc lags the current repo transition
+    DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends libc6 libgcc-s1 libstdc++6 >/tmp/u.log 2>&1 || { echo BASE_RUNTIME_FAIL; exit 2; }
     install -d -m 0755 /etc/apt/keyrings
     curl -fsSL --max-time 40 --retry 2 "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" -o /tmp/Release.key || { echo KEY_FETCH_FAIL; exit 2; }
     gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg /tmp/Release.key >/dev/null 2>&1 || { echo KEY_DECODE_FAIL; exit 2; }
