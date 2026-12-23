@@ -1,3 +1,9 @@
+qoder (0.6.12-2) unstable; urgency=medium
+
+  * Add libcurl runtime dependency for bundled proxy_tunnel.node.
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 23 Dec 2026 15:45:00 +0000
+
 qoder (0.6.12-1) unstable; urgency=medium
 
   * New upstream release 0.6.12.

@@ -4,7 +4,7 @@
 Name:           qoder
 Version:        0.6.12
 # sha256: b76701ee605cf56cc6cbfcd712c8ee3864eb1f44bdda2f399a1751af0f0d22a6
-Release:        2
+Release:        3
 Epoch:          1
 Summary:        Agent workbench for human and AI software teams
 License:        LicenseRef-SUSE-Freeware
@@ -31,6 +31,7 @@ Requires:       libatk-bridge-2.0.so.0()(64bit)
 Requires:       libatspi.so.0()(64bit)
 Requires:       libcairo.so.2()(64bit)
 Requires:       libcups.so.2()(64bit)
+Requires:       libcurl.so.4()(64bit)
 Requires:       libdbus-1.so.3()(64bit)
 Requires:       libexpat.so.1()(64bit)
 Requires:       libgbm.so.1()(64bit)

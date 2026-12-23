@@ -5,5 +5,5 @@ Architecture: amd64
 Version: 0.6.12
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), binutils, xz-utils, zstd
-DEBTRANSFORM-RELEASE: 1
+DEBTRANSFORM-RELEASE: 2
 Debtransform-Tar: qoder-0.6.12.tar.gz

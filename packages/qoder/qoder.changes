@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 23 15:45:00 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 0.6.12-3
+- Add libcurl runtime dependency for bundled proxy_tunnel.node
+
+-------------------------------------------------------------------
 Wed Dec 23 14:33:10 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 0.6.12-2
