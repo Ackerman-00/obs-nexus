@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 23 01:53:22 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- Pin the AppImage sha256 and verify GitHub release asset digest in update.sh
+
+-------------------------------------------------------------------
 Wed Dec 23 00:54:30 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - Update to upstream version 1.16.2 (bundled Electron AppImage)

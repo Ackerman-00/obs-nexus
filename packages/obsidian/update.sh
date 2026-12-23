@@ -34,6 +34,13 @@ fi
 
 CURRENT_VER=$(grep -E "^Version:" "$SPEC_FILE" | awk '{print $2}')
 
+CURRENT_PIN=$(sed -n 's/^# sha256:[[:space:]]*//p' "$SPEC_FILE" | head -1)
+CURRENT_DIGEST=$(echo "$API_RESPONSE" | jq -r --arg n "Obsidian-$CURRENT_VER.AppImage" '.assets[]? | select(.name == $n) | .digest // empty' | sed -n 's/^sha256://p' | head -1)
+if [ -n "$CURRENT_PIN" ] && [ -n "$CURRENT_DIGEST" ] && [ "$CURRENT_PIN" != "$CURRENT_DIGEST" ]; then
+    echo "❌ Spec sha256 pin ($CURRENT_PIN) does not match release asset digest ($CURRENT_DIGEST) for $CURRENT_VER."
+    exit 1
+fi
+
 build_orig_wrapper() {
     local ver="$1"; shift
     tar -czf "obsidian-$ver.tar.gz" "$@"
@@ -87,10 +94,25 @@ if ! [ -s "$X86_APPIMAGE" ] || ! head -c4 "$X86_APPIMAGE" | grep -q $'\x7fELF'; 
     echo "❌ $X86_APPIMAGE is missing, empty, or not an ELF AppImage; OBS sources left untouched."
     exit 1
 fi
-echo "✅ AppImage verified (x86_64 $(du -h "$X86_APPIMAGE" | cut -f1))."
+NEW_SHA=$(sha256sum "$X86_APPIMAGE" | awk '{print $1}')
+EXPECTED_SHA=$(echo "$API_RESPONSE" | jq -r --arg n "$X86_APPIMAGE" '.assets[]? | select(.name == $n) | .digest // empty' | sed -n 's/^sha256://p' | head -1)
+if [ -z "$EXPECTED_SHA" ]; then
+    echo "❌ $X86_APPIMAGE has no sha256 digest in the release API; refusing unpinned bump."
+    exit 1
+fi
+if [ "$NEW_SHA" != "$EXPECTED_SHA" ]; then
+    echo "❌ $X86_APPIMAGE sha256 $NEW_SHA does not match release digest $EXPECTED_SHA."
+    exit 1
+fi
+echo "✅ AppImage verified (x86_64 $(du -h "$X86_APPIMAGE" | cut -f1), sha256 matches release digest)."
 
 sed -i -E "s/^Version:.*/Version:        $LATEST_VER/" "$SPEC_FILE"
 sed -i -E "s/^Release:.*/Release:        0/" "$SPEC_FILE"
+if grep -q '^# sha256:' "$SPEC_FILE"; then
+    sed -i -E "s|^# sha256:.*|# sha256:  $NEW_SHA|" "$SPEC_FILE"
+else
+    sed -i -E "/^Source0:/a # sha256:  $NEW_SHA" "$SPEC_FILE"
+fi
 
 build_orig_wrapper "$LATEST_VER" "$X86_APPIMAGE"
 DSC_FILE="obsidian.dsc"

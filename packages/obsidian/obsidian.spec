@@ -4,12 +4,13 @@
 %global __provides_exclude_from ^/opt/obsidian/.*$
 Name:           obsidian
 Version:        1.16.2
-Release:        0
+Release:        1
 Summary:        A powerful knowledge base for plain text Markdown files
 License:        LicenseRef-SUSE-Freeware
 Group:          Productivity/Text/Editors
 URL:            https://obsidian.md/
 Source0:        Obsidian-%{version}.AppImage
+# sha256:  f864abc0c82497b1487ba764f1b5332beb1673cd37ceb76c948f4d71fc73b8b5
 Source2:        obsidian.sh
 Source3:        obsidian-rpmlintrc
 BuildRequires:  binutils

@@ -5,5 +5,5 @@ Architecture: amd64
 Version: 1.16.2
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), desktop-file-utils, zlib1g, zlib1g-dev
-DEBTRANSFORM-RELEASE: 3
+DEBTRANSFORM-RELEASE: 4
 Debtransform-Tar: obsidian-1.16.2.tar.gz
