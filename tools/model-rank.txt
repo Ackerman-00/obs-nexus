@@ -1,30 +1,28 @@
 # free-model cascade ranking - strongest first, in tiers
-# authority: opencode curated list > live catalog > published independent scores > vendor claims
-# order re-read 2026-12-15 (owner directive: muse-ember main, deepseek second)
-
+# scores from Artificial Analysis (updated 2026-12-22) via llmperks.com; catalog https://opencode.ai/inference/v1/models (2026-12-23)
 # tier 1 - independently scored leaders
-# AA re-read 2026-12-21 via llmperks.com (AA Dec 19, page updated 2026-12-19): DeepSeek V4.1 Flash 37.7/53% vs Ember 37.1/54%, DeepSeek ahead on AA index
+# AA 37.7 / Terminal-Bench 53% (DeepSeek V4.1 Flash 1214); Bito 2026-12-14 shows 1214 ahead of Ember - source: https://llmperks.com/for/coding 2026-12-23
 deepseek-v4.1-flash-free
-# LiveBench 2.0 coding 80.4; Terminal-Bench 54% still leads DeepSeek 53% - source: https://llmperks.com/for/coding 2026-12-21
+# AA 37.1 / Terminal-Bench 54%; Bito 2026-12-09 77.4% vs DeepSeek 73.2% on 1017 - source: https://llmperks.com/for/coding 2026-12-23
 muse-ember-1.1-free
-# llmbenchmark.ai coding 54.8; fallback when the leader stalls
+# AA 26.8 / Terminal-Bench 24% (MiMo V2.6 Flash) - source: https://llmperks.com/for/coding 2026-12-23
 mimo-v2.6-flash-free
-
 # tier 2 - scored, lower index or single-source
+# no AA coding score for this id; Nemotron 3 Ultra family AA 11.8 - source: https://opencode.ai/inference/v1/models 2026-12-23
 nemotron-3.5-super-vl-free
-# successor id for the retired flint-40b-free; 262K ctx, no re-confirmed independent score yet - source: https://opencode.ai/inference/v1/models 2026-12-09
+# Flint 1.1 is unranked on AA leaderboard; 262K ctx - source: https://llmperks.com/for/coding 2026-12-23
 flint-v1.1-free
-# stealth id, 200K ctx, slowest median of the free roster - last resort for long edits
+# stealth id, 200K ctx, slowest median of the free roster - source: https://opencode.ai/inference/v1/models 2026-12-23
 big-pickle
-
-# tier 3 - no independent coding score (live catalog re-verified 2026-12-12)
+# tier 3 - no independent coding score (live catalog re-verified 2026-12-23)
+# no AA coding score; lightning tier - source: https://opencode.ai/inference/v1/models 2026-12-23
 nemotron-3.5-lightning-free
+# no AA coding score - source: https://opencode.ai/inference/v1/models 2026-12-23
 iceman-free
-# Hy4 flash launch 2026-11-16 (Tencent): long-horizon coding regressed vs Hy4
+# AA 22.3 / Terminal-Bench 17% (Hy4 Flash) - source: https://llmperks.com/for/coding 2026-12-23
 hy4-flash-free
-# 4M-token reasoning chat model, tools + PDF input, no independent coding score - source: https://opencode.ai/inference/v1/models 2026-12-05
+# no AA coding score, 4M-token reasoning chat - source: https://opencode.ai/inference/v1/models 2026-12-23
 subq-savant-1.4-free
-
+# live re-read 2026-12-23: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the same 10 ids, no NEW/RETIRED; llmperks AA updated 2026-12-22: DeepSeek V4.1 Flash 1214 37.7/53% vs Muse Ember 1.1 37.1/54%, DeepSeek stays first
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free (see EXCLUDE in tools/model-cascade.sh)
 # retired from the live catalog (cascade script, 2026-12-12): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free, seaglass-alpha-free
-# live re-read 2026-12-22: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the same 10 ids, no NEW/RETIRED; llmperks.com AA re-read 2026-12-20 01:59Z: DeepSeek V4.1 Flash 37.7/53% vs Muse Ember 1.1 37.1/54%, DeepSeek stays first (Kimi K3.1 Pro 43.1 and Gemini Helium are paid, not free ids)
