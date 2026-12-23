@@ -3,8 +3,8 @@
 %global __requires_exclude_from ^/opt/obsidian/.*$
 %global __provides_exclude_from ^/opt/obsidian/.*$
 Name:           obsidian
-Version:        1.15.1
-Release:        3
+Version:        1.16.2
+Release:        0
 Summary:        A powerful knowledge base for plain text Markdown files
 License:        LicenseRef-SUSE-Freeware
 Group:          Productivity/Text/Editors
