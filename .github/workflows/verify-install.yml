@@ -257,10 +257,10 @@ jobs:
             if docker run --rm -e PKG="$PKG" -e REPO="$REPO" -e EXP="$EXP" "debian:$SUITE" bash -lc '
               set -eu
               apt-get update -qq
-              apt-get install -y -qq ca-certificates curl gnupg
+              apt-get install -y -qq ca-certificates curl
               mkdir -p /etc/apt/keyrings
-              curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" | gpg --dearmor > /etc/apt/keyrings/obs-nexus.gpg
-              echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/nexus.list
+              curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" -o /etc/apt/keyrings/obs-nexus.asc
+              echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.asc] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/nexus.list
               apt-get update -qq
               apt-get install -y --no-install-recommends "$PKG"
               dpkg -s "$PKG" | grep -E "^(Status|Version)"

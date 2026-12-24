@@ -45,10 +45,10 @@ if [ "$TGT" = tumbleweed ]; then
   PKGFILES=$(rpm -ql "$PKG" 2>/dev/null)
 else
   apt-get update -qq >/tmp/r.log 2>&1 || { echo SETUP_INDEX_FAIL; tail -3 /tmp/r.log; exit 2; }
-  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ca-certificates curl gnupg >/tmp/r.log 2>&1 || { echo SETUP_TOOLS_FAIL; tail -3 /tmp/r.log; exit 2; }
+  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ca-certificates curl >/tmp/r.log 2>&1 || { echo SETUP_TOOLS_FAIL; tail -3 /tmp/r.log; exit 2; }
   install -d -m 0755 /etc/apt/keyrings
-  curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" | gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg >/tmp/r.log 2>&1 || { echo SETUP_KEY_FAIL; tail -3 /tmp/r.log; exit 2; }
-  echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
+  curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" -o /etc/apt/keyrings/obs-nexus.asc || { echo SETUP_KEY_FAIL; tail -3 /tmp/r.log; exit 2; }
+  echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.asc] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
   apt-get update -qq >/tmp/r.log 2>&1 || { echo SETUP_INDEX_FAIL; tail -3 /tmp/r.log; exit 2; }
   DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$DEB" >/tmp/i.log 2>&1 || { echo SETUP_INSTALL_FAIL; tail -5 /tmp/i.log; exit 2; }
   PKGFILES=$(dpkg -L "$DEB" 2>/dev/null)

@@ -116,13 +116,12 @@ deb_script() {
     set -u
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
     apt-get -o Acquire::Retries=3 update >/tmp/u.log 2>&1 || { echo BASE_INDEX_FAIL; exit 2; }
-    apt-get -o Acquire::Retries=3 install -y -qq ca-certificates curl gnupg >/tmp/u.log 2>&1 || { echo BASE_TOOLS_FAIL; exit 2; }
+    apt-get -o Acquire::Retries=3 install -y -qq ca-certificates curl >/tmp/u.log 2>&1 || { echo BASE_TOOLS_FAIL; exit 2; }
     # base image glibc lags the current repo transition
     DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends libc6 libgcc-s1 libstdc++6 >/tmp/u.log 2>&1 || { echo BASE_RUNTIME_FAIL; exit 2; }
     install -d -m 0755 /etc/apt/keyrings
-    curl -fsSL --max-time 40 --retry 2 "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" -o /tmp/Release.key || { echo KEY_FETCH_FAIL; exit 2; }
-    gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg /tmp/Release.key >/dev/null 2>&1 || { echo KEY_DECODE_FAIL; exit 2; }
-    echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/nexus.list
+    curl -fsSL --max-time 40 --retry 2 "https://download.opensuse.org/repositories/home:ackerman/$REPO/Release.key" -o /etc/apt/keyrings/obs-nexus.asc || { echo KEY_FETCH_FAIL; exit 2; }
+    echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.asc] https://download.opensuse.org/repositories/home:ackerman/$REPO/ /" > /etc/apt/sources.list.d/nexus.list
     ok=0; for i in 1 2 3 4 5; do apt-get -o Acquire::Retries=3 update >/tmp/u.log 2>&1 && ok=1 && break; sleep 10; done
     [ "$ok" = 1 ] || { echo OBS_INDEX_FAIL; tail -3 /tmp/u.log; exit 2; }
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "/art/$ART_FILE" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "E:|Depends|not installable" /tmp/i.log | head -4; exit 1; }

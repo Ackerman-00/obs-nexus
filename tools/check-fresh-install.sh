@@ -148,6 +148,53 @@ print("OK   no pipefail grep -q pipelines in tools" if not bad else "FAIL pipefa
 sys.exit(1 if bad else 0)
 PY
 
+echo "== deb harnesses use armored repo key without gnupg =="
+python3 - <<'PY' || FAIL=1
+import sys
+files = [".github/workflows/verify-install.yml", "tools/fresh-verify.sh",
+         "tools/install-sweep.sh", "tools/pikaos-compat.sh", "tools/desktop-audit.sh",
+         "README.md"]
+bad = []
+for f in files:
+    txt = open(f, errors="ignore").read()
+    for i, l in enumerate(txt.splitlines(), 1):
+        if "gnupg" in l or "gpg --dearmor" in l or "obs-nexus.gpg" in l:
+            bad.append(f"{f}:{i}: {l.strip()}")
+    if "-signed-by=/etc/apt/keyrings/obs-nexus.asc" not in txt and "signed-by=/etc/apt/keyrings/obs-nexus.asc" not in txt:
+        bad.append(f"{f}: no signed-by armored key reference")
+for b in bad:
+    print("FAIL deb key harness:", b)
+print("OK   deb harnesses install without gnupg (gnupg/dirmngr sid transition safe)" if not bad else "FAIL deb key harness(es)")
+sys.exit(1 if bad else 0)
+PY
+
+echo "== teardown sweep resolves updater URLs and OSV EVR =="
+python3 - <<'PY' || FAIL=1
+import importlib.util, pathlib, re, sys
+spec = importlib.util.spec_from_file_location("ts", "tools/teardown-sweep.py")
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+bad = []
+if m.pkg_update_sh("fluxer") != pathlib.Path("packages/fluxer/update.sh"):
+    bad.append("pkg_update_sh misses packages/<pkg>/update.sh from repo root")
+fluxer_sh = pathlib.Path("packages/fluxer/update.sh").read_text(errors="ignore")
+m_url = re.search(r'^API_URL="([^"]+)"', fluxer_sh, re.M)
+if not m_url or m.channel_url_for_pkg("fluxer") != m_url.group(1):
+    bad.append("channel_url_for_pkg missed fluxer updater API_URL")
+resolved = m.resolve_opensuse_urls("fluxer", "x", [(None, "fluxer.rpm", "sha")])
+if not resolved or resolved[0][0] != (m_url.group(1) if m_url else "?"):
+    bad.append("resolve_opensuse_urls did not resolve bare fluxer.rpm via update.sh")
+gspec = pathlib.Path("packages/ghostty/ghostty.spec").read_text(errors="ignore")
+gv = re.search(r"^Version:\s*(\S+)", gspec, re.M)
+gr = re.search(r"^Release:\s*(\d+)\s*$", gspec, re.M)
+if gv and gr and m.osv_evr("ghostty", gv.group(1)) != "%s-%s.1" % (gv.group(1), gr.group(1)):
+    bad.append("osv_evr does not append OBS .1 to spec Release")
+for b in bad:
+    print("FAIL teardown sweep:", b)
+print("OK   teardown sweep resolves bare Source0 via update.sh and OSV EVR includes Release" if not bad else "FAIL teardown sweep guards")
+sys.exit(1 if bad else 0)
+PY
+
 echo "== deb probes refresh base runtime =="
 python3 - <<'PY' || FAIL=1
 import re, sys

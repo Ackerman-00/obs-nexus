@@ -61,11 +61,11 @@ The repository is signed - a bare `deb` line without the signing key fails
 2026-10-18). Add the key once, then the source line:
 
 ```sh
-sudo apt-get install ca-certificates curl gnupg
+sudo apt-get install ca-certificates curl
 sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://download.opensuse.org/repositories/home:ackerman/Debian_Testing/Release.key \
-  | gpg --dearmor | sudo tee /etc/apt/keyrings/obs-nexus.gpg > /dev/null
-echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/Debian_Testing/ /" \
+sudo curl -fsSL https://download.opensuse.org/repositories/home:ackerman/Debian_Testing/Release.key \
+  -o /etc/apt/keyrings/obs-nexus.asc
+echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.asc] https://download.opensuse.org/repositories/home:ackerman/Debian_Testing/ /" \
   | sudo tee /etc/apt/sources.list.d/nexus.list
 sudo apt-get update && sudo apt-get install <package>
 ```

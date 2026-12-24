@@ -230,6 +230,16 @@ ECOSYSTEM_MAP = {
 }
 
 
+def osv_evr(pkg, version):
+    """OBS appends .1 to spec Release; openSUSE OSV advisories compare EVR."""
+    spec = Path("packages") / pkg / (pkg + ".spec")
+    if spec.exists():
+        m = re.search(r"^Release:\s*(\d+)\s*$", spec.read_text(errors="ignore"), re.M)
+        if m:
+            return "%s-%s.1" % (version, m.group(1))
+    return version
+
+
 def osv_query(pkg, version, ecosystem=None):
     """Query OSV.dev for known vulnerabilities. Returns list of vuln IDs
     or empty list. Works for ANY package — no hardcoding."""
@@ -1968,16 +1978,21 @@ def update_sh_vars(ush):
     return d
 
 
+def pkg_update_sh(pkg):
+    """Locate updater for a bare package name or a package-dir path."""
+    for cand in (Path(pkg) / "update.sh", Path(pkg).parent / "update.sh",
+                 Path("packages") / pkg / "update.sh"):
+        if cand.exists():
+            return cand
+    return None
+
+
 def resolve_opensuse_urls(pkg, pv, srcs):
     """opensuse Source0 are bare filenames; real URLs live in update.sh
     (GITHUB_REPO latest release assets, API_URL/X86_URL/... variables) or are
     absolute (rootapp)."""
     out = []
-    ush = None
-    for cand in (Path(pkg) / "update.sh", Path(pkg).parent / "update.sh"):
-        if cand.exists():
-            ush = cand
-            break
+    ush = pkg_update_sh(pkg)
     shv = update_sh_vars(ush) if ush else {}
     url_vars = [(k, v) for k, v in shv.items()
                 if v.startswith(("http://", "https://")) and "$" not in v
@@ -2003,9 +2018,11 @@ def resolve_opensuse_urls(pkg, pv, srcs):
                 if not asset_url and "DOWNLOAD_URL" in shv:
                     asset_url = expand(shv["DOWNLOAD_URL"], {"version": pv, "tag": tag})
                 if not asset_url:
-                    cand = "https://github.com/%s/releases/download/%s/%s" % (gh, tag, want)
-                    if http_status(cand) == 200:
-                        asset_url = cand
+                    for t in (tag, "v" + pv, pv):
+                        cand = "https://github.com/%s/releases/download/%s/%s" % (gh, t, want)
+                        if http_status(cand) == 200:
+                            asset_url = cand
+                            break
         if not asset_url and url_vars:
             if len(url_vars) == 1:
                 asset_url = url_vars[0][1]
@@ -2032,13 +2049,13 @@ def channel_url_for_pkg(pkg):
     """Best-effort 'latest-channel' URL for a package dir (from its update.sh
     URL variables) - used to fetch authoritative version headers even when
     the artifact itself is a bundled local file."""
-    for cand in (Path(pkg) / "update.sh", Path(pkg).parent / "update.sh"):
-        if cand.exists():
-            shv = update_sh_vars(cand)
-            for k, v in shv.items():
-                if v.startswith(("http://", "https://")) and "$" not in v \
-                        and (k.endswith("_URL") or k == "API_URL"):
-                    return v
+    ush = pkg_update_sh(pkg)
+    if ush:
+        shv = update_sh_vars(ush)
+        for k, v in shv.items():
+            if v.startswith(("http://", "https://")) and "$" not in v \
+                    and (k.endswith("_URL") or k == "API_URL"):
+                return v
     return None
 
 
@@ -2547,7 +2564,7 @@ def check_vulns_and_deps(pkgs, repo_type):
         if not clean_pv:
             continue
 
-        vulns = osv_query(pkg, clean_pv, eco)
+        vulns = osv_query(pkg, osv_evr(pkg, clean_pv), eco)
         if vulns:
             total_vulns += 1
             log("[VULN] %s@%s: %s" % (pkg, clean_pv, ", ".join(vulns)))

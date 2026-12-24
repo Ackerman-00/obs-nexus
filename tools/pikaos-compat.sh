@@ -39,11 +39,11 @@ export DEBIAN_FRONTEND=noninteractive
 printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
 grep -q '^ID=pika' /etc/os-release || { echo "HARNESS_PIKA_IMAGE_NOT_PIKA"; exit 2; }
 apt-get -o Acquire::http::Timeout=40 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_BASE_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
-apt-get install -y -qq ca-certificates curl gnupg >/dev/null 2>&1 || { echo "HARNESS_BASE_TOOLS_FAIL"; exit 2; }
+apt-get install -y -qq ca-certificates curl >/dev/null 2>&1 || { echo "HARNESS_BASE_TOOLS_FAIL"; exit 2; }
 install -d -m 0755 /etc/apt/keyrings
 curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/Release.key" \
-  | gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg >/tmp/k.log 2>&1 || { echo "HARNESS_OBS_KEY_FAIL"; tail -2 /tmp/k.log; exit 2; }
-echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
+  -o /etc/apt/keyrings/obs-nexus.asc || { echo "HARNESS_OBS_KEY_FAIL"; exit 2; }
+echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.asc] https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
 apt-get -o Acquire::http::Timeout=60 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_OBS_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
 if [ -n "${PIKA_DEB_FILE:-}" ]; then
   apt-get install -y -qq --no-install-recommends --allow-downgrades "/art/$PIKA_DEB_FILE" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }
@@ -76,7 +76,7 @@ probe_sid() {
 set -u
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o Acquire::http::Timeout=40 update -qq >/dev/null 2>&1 || { echo "HARNESS_BASE_INDEX_FAIL"; exit 2; }
-apt-get install -y -qq ca-certificates curl gnupg >/dev/null 2>&1 || { echo "HARNESS_BASE_TOOLS_FAIL"; exit 2; }
+apt-get install -y -qq ca-certificates curl >/dev/null 2>&1 || { echo "HARNESS_BASE_TOOLS_FAIL"; exit 2; }
 printf 'deb [trusted=yes] https://repo.pika-os.com pika/nest ./\ndeb [trusted=yes] https://repo.pika-os.com pika/cockatiel ./\n' > /etc/apt/sources.list.d/pika.list
 apt-get -o Acquire::http::Timeout=180 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_PIKA_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
 apt-cache policy 2>/dev/null | grep -q 'repo.pika-os.com' || { echo "HARNESS_PIKA_INDEX_EMPTY"; exit 2; }
@@ -84,8 +84,8 @@ apt-get install -y -qq --allow-downgrades mesa-vulkan-drivers libavcodec61 libav
   || { echo "HARNESS_PIKA_STACK_FAIL"; tail -3 /tmp/p.log; exit 2; }
 install -d -m 0755 /etc/apt/keyrings
 curl -fsSL "https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/Release.key" \
-  | gpg --dearmor -o /etc/apt/keyrings/obs-nexus.gpg >/tmp/k.log 2>&1 || { echo "HARNESS_OBS_KEY_FAIL"; tail -2 /tmp/k.log; exit 2; }
-echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.gpg] https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
+  -o /etc/apt/keyrings/obs-nexus.asc || { echo "HARNESS_OBS_KEY_FAIL"; exit 2; }
+echo "deb [signed-by=/etc/apt/keyrings/obs-nexus.asc] https://download.opensuse.org/repositories/home:ackerman/$PIKA_REPO/ /" > /etc/apt/sources.list.d/obs-nexus.list
 apt-get -o Acquire::http::Timeout=60 update -qq >/tmp/u.log 2>&1 || { echo "HARNESS_OBS_INDEX_FAIL"; tail -2 /tmp/u.log; exit 2; }
 if [ -n "${PIKA_DEB_FILE:-}" ]; then
   apt-get install -y -qq --no-install-recommends --allow-downgrades "/art/$PIKA_DEB_FILE" >/tmp/i.log 2>&1 || { echo "INSTALL_FAIL"; grep -m3 -E 'E:|Depends|nothing' /tmp/i.log; exit 1; }

@@ -27,7 +27,7 @@ def parse_rows(text):
         pkg, target, verdict = cells
         if pkg == "package" or target not in TARGETS:
             continue
-        if verdict not in ("PASS", "FAIL", "HARNESS", "EXTERNAL"):
+        if verdict not in ("PASS", "FAIL", "BEHIND", "HARNESS", "EXTERNAL"):
             continue
         rows.setdefault(pkg, {})[target] = verdict
     return rows
@@ -49,6 +49,8 @@ def log_facts(path):
 
 def status_of(verdicts, facts, has_dsc=True):
     vals = list(verdicts.values())
+    if "BEHIND" in vals:
+        return "broken-(published-index-behind)"
     if "FAIL" in vals:
         return "broken-(install)"
     if "EXTERNAL" in vals:
@@ -69,7 +71,7 @@ def status_of(verdicts, facts, has_dsc=True):
 def table(rows, logdir):
     out = ["| package | OBS build | zypper install test (TW) | deb install test (Testing) | deb install test (Sid) | smoke test | status |",
            "| --- | --- | --- | --- | --- | --- | --- |"]
-    counts = {"PASS": 0, "FAIL": 0, "HARNESS": 0, "EXTERNAL": 0}
+    counts = {"PASS": 0, "FAIL": 0, "BEHIND": 0, "HARNESS": 0, "EXTERNAL": 0}
     for pkg in sorted(rows):
         v = rows[pkg]
         for val in v.values():
@@ -82,6 +84,7 @@ def table(rows, logdir):
         else:
             smoke = "PASS" if facts["smoke_rc"] == 0 else "FAIL"
         cells = [v.get(t, "not-run") for t in TARGETS]
+        cells = ["broken-(behind)" if c == "BEHIND" else c for c in cells]
         has_dsc = os.path.exists(os.path.join(pkg, pkg + ".dsc")) or os.path.exists(os.path.join("packages", pkg, pkg + ".dsc"))
         if not has_dsc:
             cells[1] = cells[2] = "n/a"
@@ -104,6 +107,18 @@ def selftest():
         print("FAIL: HARNESS not surfaced"); ok = False
     if "not-run" not in t2[-1]:
         print("FAIL: missing target not marked"); ok = False
+    rowsb = parse_rows("| delta | tumbleweed | PASS |\n| delta | testing | BEHIND |\n| delta | sid | BEHIND |\n")
+    with tempfile.TemporaryDirectory() as btmp:
+        os.makedirs(os.path.join(btmp, "delta"), exist_ok=True)
+        open(os.path.join(btmp, "delta", "delta.dsc"), "w").close()
+        cwd = os.getcwd()
+        os.chdir(btmp)
+        try:
+            tb, cb = table(rowsb, btmp)
+        finally:
+            os.chdir(cwd)
+    if cb["BEHIND"] != 2 or tb[-1].count("broken-(behind)") != 2 or "broken-(published-index-behind)" not in tb[-1]:
+        print("FAIL: BEHIND stale index not surfaced as broken"); ok = False
     rows3 = parse_rows("| gamma | tumbleweed | PASS |\n| gamma | testing | PASS |\n| gamma | sid | EXTERNAL |\n")
     with tempfile.TemporaryDirectory() as gtmp:
         os.makedirs(os.path.join(gtmp, "gamma"), exist_ok=True)
@@ -199,9 +214,10 @@ def main():
         splice_relay(args.relay, rows, args.logs)
     lines, counts = table(rows, args.logs)
     print("\n".join(lines))
-    print("install-table: %d packages, %d PASS, %d FAIL, %d HARNESS, %d EXTERNAL"
-          % (len(rows), counts["PASS"], counts["FAIL"], counts["HARNESS"], counts["EXTERNAL"]))
-    return 1 if counts["FAIL"] else 0
+    print("install-table: %d packages, %d PASS, %d FAIL, %d BEHIND, %d HARNESS, %d EXTERNAL"
+          % (len(rows), counts["PASS"], counts["FAIL"], counts["BEHIND"],
+             counts["HARNESS"], counts["EXTERNAL"]))
+    return 1 if (counts["FAIL"] or counts["BEHIND"]) else 0
 
 
 if __name__ == "__main__":
