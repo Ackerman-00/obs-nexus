@@ -1,9 +1,9 @@
 # free-model cascade ranking - strongest first, in tiers
-# scores from Artificial Analysis (updated 2026-12-22) via llmperks.com; catalog https://opencode.ai/inference/v1/models (2026-12-23)
+# scores from Artificial Analysis Coding Agent Index v2.1 (snapshot 2026-12-22) via artificialanalysis.ai + onlysota.ai; catalog https://opencode.ai/inference/v1/models (2026-12-24)
 # tier 1 - independently scored leaders
-# AA 37.7 / Terminal-Bench 53% (DeepSeek V4.1 Flash 1214); Bito 2026-12-14 shows 1214 ahead of Ember - source: https://llmperks.com/for/coding 2026-12-23
+# AA v2.1 49.0 / FrontierCode 29% / Terminal-Bench 4.1 54% / SWE-Atlas 63% (DeepSeek V4.1 Flash 1214 max, DSH) - source: https://artificialanalysis.ai/agents/coding-agents 2026-12-24
 deepseek-v4.1-flash-free
-# AA 37.1 / Terminal-Bench 54%; Bito 2026-12-09 77.4% vs DeepSeek 73.2% on 1017 - source: https://llmperks.com/for/coding 2026-12-23
+# AA v2.1 45.9 / FrontierCode 28% / Terminal-Bench 4.1 49% / SWE-Atlas 61% (Muse Ember 1.1 max, Muse Code) - source: https://artificialanalysis.ai/agents/coding-agents 2026-12-24
 muse-ember-1.1-free
 # AA 26.8 / Terminal-Bench 24% (MiMo V2.6 Flash) - source: https://llmperks.com/for/coding 2026-12-23
 mimo-v2.6-flash-free
@@ -21,8 +21,6 @@ nemotron-3.5-lightning-free
 iceman-free
 # AA 22.3 / Terminal-Bench 17% (Hy4 Flash) - source: https://llmperks.com/for/coding 2026-12-23
 hy4-flash-free
-# no AA coding score, 4M-token reasoning chat - source: https://opencode.ai/inference/v1/models 2026-12-23
-subq-savant-1.4-free
-# live re-read 2026-12-23: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the same 10 ids, no NEW/RETIRED; llmperks AA updated 2026-12-22: DeepSeek V4.1 Flash 1214 37.7/53% vs Muse Ember 1.1 37.1/54%, DeepSeek stays first
+# live re-read 2026-12-24: https://opencode.ai/inference/v1/models serves 9 free + big-pickle; subq-savant-1.4-free retired and dropped; AA v2.1 snapshot 2026-12-22: DeepSeek V4.1 Flash 1214 49.0 vs Muse Ember 1.1 45.9, DeepSeek stays first
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free (see EXCLUDE in tools/model-cascade.sh)
-# retired from the live catalog (cascade script, 2026-12-12): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free, seaglass-alpha-free
+# retired from the live catalog (cascade script, 2026-12-12): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free, seaglass-alpha-free; (2026-12-24): subq-savant-1.4-free
