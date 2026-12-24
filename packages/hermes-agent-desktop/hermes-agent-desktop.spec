@@ -2,13 +2,13 @@
 %global __requires_exclude_from ^/opt/HermesDesktop/.*$
 %global __provides_exclude_from ^/opt/HermesDesktop/.*$
 %global __brp_mangle_shebangs_exclude_from ^/opt/HermesDesktop/.*$
-%global commit          a6a705983d77be85fa50121eb5f7768f4f6c321d
-%global shortcommit     a6a7059
-%global gitdate         20261220063343
-%global base_version    1.0.8
+%global commit          064c0c9df2d1df27a813b5978bcd11fd757dcb2d
+%global shortcommit     064c0c9
+%global gitdate         20261223190619
+%global base_version    1.1.0
 Name:           hermes-agent-desktop
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        1
+Release:        0
 Summary:        Native desktop shell for Hermes Agent (git snapshot)
 License:        MIT
 Group:          Development/Tools/IDE
