@@ -1,14 +1,14 @@
 %global debug_package %{nil}
 
 Name:           hatter-icon-theme
-Version:        4.3
+Version:        4.4
 Release:        1
 Summary:        Colorful and customizable icon theme for Linux desktops
 License:        GPL-3.0-or-later
 Group:          System/GUI/Other
 URL:            https://github.com/Mibea/Hatter
-Source0:        https://github.com/Mibea/Hatter/archive/refs/tags/V4.3.tar.gz
-# sha256:  e990efd55eef7d53723bb6c2661744bccd24d5df46ce75c2d7e74e71c139870f
+Source0:        https://github.com/Mibea/Hatter/archive/refs/tags/V4.4.tar.gz
+# sha256:  fa4dc873e12cd27812b61ccacb49709c0361e7f4781234f705a08207414122c1
 Source1:        hatter-icon-theme-rpmlintrc
 BuildArch:      noarch
 BuildRequires:  bash
@@ -28,7 +28,7 @@ This package ships the full upstream V4.2 build: the base Hatter theme, the
 nine Hatter color variants and the nine Hatter-Yaru color variants.
 
 %prep
-%setup -q -n Hatter-4.3
+%setup -q -n Hatter-4.4
 find . -depth -name '* *' -exec bash -c 'for f; do d=$(dirname -- "$f"); b=$(basename -- "$f"); mv -- "$f" "$d/${b// /-}"; done' _ {} +
 
 %build
