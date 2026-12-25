@@ -120,6 +120,9 @@ python3 tools/hunt-obs.py --selftest || FAIL=1
 echo "== distro collision self-test =="
 python3 tools/distro-collision-check.py --self-test || FAIL=1
 
+echo "== teardown sweep self-test =="
+python3 tools/teardown-sweep.py --selftest || FAIL=1
+
 if [ "$FAIL" -ne 0 ]; then
   echo "WORKFLOW VALIDATION FAILED - do not push"
   exit 1

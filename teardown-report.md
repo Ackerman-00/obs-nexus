@@ -7,7 +7,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | cline-desktop | Cline_0.0.52_amd64.deb | 0.0.52 | 0.0.52 | **OK** | deb pkg=cline (control control.tar.gz) \| payload 4 ELF(s) extracted for ldd scan \| pinned 0.0.52 \| internal 0.0.52 |
 | cline-desktop | cline-desktop-rpmlintrc | 0.0.52 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | concat | Concat-0.2.14-linux-x86_64.rpm | 0.2.14 | 0.2.14-1 | **OK** | rpm header concat=0.2.14-1-1 (tags NAME/VERSION) \| pinned 0.2.14 \| internal 0.2.14-1 |
-| concat-unstable | live jub0t/concat | 9674a2281fe0 | 9674a2281fe0 | **OK** | live jub0t/concat pin 9674a2281fe0 vs upstream 9674a2281fe0 |
+| concat-unstable | live jub0t/concat | 5e99d5e2d2e7 | 5e99d5e2d2e7 | **OK** | live jub0t/concat pin 5e99d5e2d2e7 vs upstream 5e99d5e2d2e7 |
 | faugus-launcher | 2.7.2.tar.gz | 2.7.2 | >=1.2.0 | **SOURCE-OK** | tar meson.build=>=1.2.0 (faugus-launcher-2.7.2/meson.build) \| hash no-checksum-pinned \| weak internal evidence >=1.2.0 (not authoritative) |
 | faugus-launcher | faugus-launcher-rpmlintrc | 2.7.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | fluxer | fluxer.rpm | 2026.1221.210856 | 2026.1221.210856-1 | **OK** | rpm header fluxer=2026.1221.210856-1-1 (tags NAME/VERSION) \| pinned 2026.1221.210856 \| internal 2026.1221.210856-1 |
@@ -17,24 +17,24 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | ghostty | ghostty-1.4.0.tar.gz | 1.4.0 | 0.1.0 | **SOURCE-OK** | tar CMakeLists.txt=0.1.0 (ghostty-1.4.0/CMakeLists.txt) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
 | ghostty | v1.4.0.tar.gz | 1.4.0 | 0.1.0 | **SOURCE-OK** | tar CMakeLists.txt=0.1.0 (ghostty-1.4.0/CMakeLists.txt) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
 | ghostty | ghostty-1.4.0.tar.gz.minisig | 1.4.0 |  | **OK** | signature/keyring verification material, no teardown applicable |
-| hatter-icon-theme | V4.3.tar.gz | 4.3 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (Hatter-4.3/Building-blocks/Hatter-mono/16/actions/news-subscribe.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
-| hatter-icon-theme | hatter-icon-theme-rpmlintrc | 4.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hatter-icon-theme | V4.4.tar.gz | 4.4 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (Hatter-4.4/Hatter/16/actions/news-subscribe.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
+| hatter-icon-theme | hatter-icon-theme-rpmlintrc | 4.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | helium-0.23.4.1-x86_64_linux.tar.xz | 0.23.4.1 | 0.23.4.1 | **OK** | tar runtime probe chrome --version: Helium 0.23.4.1 (Chromium 159.0.8154.112) \| pinned 0.23.4.1 \| internal 0.23.4.1 |
 | helium-browser | net.imput.helium.metainfo.xml | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | d6d2733c845b | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 67cae8f8291d | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b1972 | 0.1.0+b1972 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b1972 \| internal 0.1.0+b1972 |
-| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b1972 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b1990 | 0.1.0+b1990 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b1990 \| internal 0.1.0+b1990 |
+| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b1990 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | koharu | koharu_0.128.0_amd64.deb | 0.128.0 | 0.128.0 | **OK** | deb pkg=koharu (control control.tar.gz) \| payload 7 ELF(s) extracted for ldd scan \| pinned 0.128.0 \| internal 0.128.0 |
 | koharu | koharu-rpmlintrc | 0.128.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | lazyvim-git | live LazyVim/LazyVim | 3160cd5e6ad9 | 3160cd5e6ad9 | **OK** | live LazyVim/LazyVim pin 3160cd5e6ad9 vs upstream 3160cd5e6ad9 |
 | localsend | LocalSend-1.19.1-linux-x86-64.deb | 1.19.1 | 1.19.1+66 | **OK** | deb pkg=localsend (control control.tar.zst) \| payload 18 ELF(s) extracted for ldd scan \| pinned 1.19.1 \| internal 1.19.1+66 |
 | localsend | localsend-rpmlintrc | 1.19.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| mangowm | 0.19.21.tar.gz | 0.19.21 | 0.19.21 | **SOURCE-OK** | tar meson.build=0.19.21 (mango-0.19.21/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.21 (not authoritative) |
+| mangowm | mangowm-0.19.22.tar.gz | 0.19.22 | 0.19.22 | **SOURCE-OK** | tar meson.build=0.19.22 (mango-0.19.22/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.22 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
@@ -59,7 +59,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | 7715b5890b61 | 7715b5890b61 | **OK** | live noctalia-dev/umbriel pin 7715b5890b61 vs upstream 7715b5890b61 |
+| umbriel-git | live noctalia-dev/umbriel | 33a311f7f6a0 | 33a311f7f6a0 | **OK** | live noctalia-dev/umbriel pin 33a311f7f6a0 vs upstream 33a311f7f6a0 |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
@@ -75,12 +75,11 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | faugus-launcher | upstream github.com/Faugus/faugus-launcher | 2.7.2 | 2.7.2 | **OK** | at upstream latest 2.7.2 [releases/latest] |
 | freebuff-desktop | upstream github.com/CodebuffAI/codebuff-community (line freebuff-desktop-v) | 0.0.213 | 0.0.213 | **OK** | at upstream latest 0.0.213 [ls-remote(line)] |
 | ghostty | upstream github.com/ghostty-org/ghostty | 1.4.0 | v1.4.0 | **OK** | at upstream latest v1.4.0 [ls-remote] |
-| hatter-icon-theme | upstream github.com/Mibea/Hatter | 4.3 | V4.3 | **OK** | at upstream latest V4.3 [releases/latest] |
+| hatter-icon-theme | upstream github.com/Mibea/Hatter | 4.4 | V4.4 | **OK** | at upstream latest V4.4 [releases/latest] |
 | helium-browser | upstream github.com/imputnet/helium-linux | 0.23.4.1 | 0.23.4.1 | **OK** | at upstream latest 0.23.4.1 [releases/latest] |
 | heroic-games-launcher | upstream github.com/Heroic-Games-Launcher/HeroicGamesLauncher | 2.22.4 | v2.22.4 | **OK** | at upstream latest v2.22.4 [releases/latest] |
 | koharu | upstream github.com/koharu-rs/koharu | 0.128.0 | 0.128.0 | **OK** | at upstream latest 0.128.0 [releases/latest] |
 | localsend | upstream github.com/localsend/localsend | 1.19.1 | v1.19.1 | **OK** | at upstream latest v1.19.1 [releases/latest] |
-| mangowm | upstream github.com/mangowm/mango | 0.19.21 | 0.19.21 | **OK** | at upstream latest 0.19.21 [releases/latest] |
 | matugen | upstream github.com/InioX/matugen | 4.2.0 | v4.2.0 | **OK** | at upstream latest v4.2.0 [releases/latest] |
 | omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.3.1 | v4.3.1 | **OK** | at upstream latest v4.3.1 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.12.0 | v2.12.0 | **OK** | at upstream latest v2.12.0 [releases/latest] |

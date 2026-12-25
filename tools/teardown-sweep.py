@@ -52,6 +52,15 @@ STATUS_SKIP = "SKIP-LIVE-UNVERIFIED"
 rows = []
 
 
+def worst_status(current, status, bad_statuses, good_statuses):
+    """Keep a bad status sticky when another row for the same package is good."""
+    if status in bad_statuses:
+        return current if current in bad_statuses else status
+    if status in good_statuses:
+        return current if current in bad_statuses else status
+    return current
+
+
 def log(msg):
     print(msg, flush=True)
 
@@ -2850,7 +2859,29 @@ def main():
     ap.add_argument("--report", default="teardown-report.md")
     ap.add_argument("--workdir", default=None)
     ap.add_argument("--autofix", action="store_true", help="auto-update genuinely STALE packages")
+    ap.add_argument("--selftest", action="store_true", help="run offline status-merge fixtures")
     args = ap.parse_args()
+    if args.selftest:
+        bad = (STATUS_FAIL, STATUS_MISMATCH, STATUS_STALE, STATUS_UNVERIFIED)
+        good = (STATUS_OK, STATUS_SOURCE_OK, STATUS_SKIP)
+        cases = [
+            (None, STATUS_OK, STATUS_OK),
+            (None, STATUS_FAIL, STATUS_FAIL),
+            (STATUS_FAIL, STATUS_OK, STATUS_FAIL),
+            (STATUS_OK, STATUS_FAIL, STATUS_FAIL),
+            (STATUS_FAIL, STATUS_SOURCE_OK, STATUS_FAIL),
+            (STATUS_OK, STATUS_SOURCE_OK, STATUS_SOURCE_OK),
+            (STATUS_FAIL, STATUS_UNVERIFIED, STATUS_FAIL),
+            (None, STATUS_MISMATCH, STATUS_MISMATCH),
+        ]
+        ok = True
+        for cur, st, want in cases:
+            got = worst_status(cur, st, bad, good)
+            if got != want:
+                ok = False
+                print(f"FAIL selftest: {cur} + {st} -> {got}, want {want}")
+        print("teardown-sweep selftest:", "PASS" if ok else "FAIL")
+        return 0 if ok else 1
 
     root = Path(args.overlay)
     repo_type = args.type if args.type != "auto" else detect_type(root)
@@ -2944,12 +2975,9 @@ def main():
             pkg, (dist or "")[:34], (pinned or "")[:16], (internal or "")[:14], status, note))
         if pkg in ("LIBYEAR",):
             continue
-        prev = pkg_worst.get(pkg)
-        if status in bad_statuses:
-            if prev not in good_statuses:
-                pkg_worst[pkg] = status
-        elif status in good_statuses:
-            pkg_worst[pkg] = status
+        merged = worst_status(pkg_worst.get(pkg), status, bad_statuses, good_statuses)
+        if merged is not None:
+            pkg_worst[pkg] = merged
     n_bad = sum(1 for s in pkg_worst.values() if s in bad_statuses)
 
     report = Path(args.report)
