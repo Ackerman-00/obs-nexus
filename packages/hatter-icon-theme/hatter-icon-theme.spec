@@ -2,7 +2,7 @@
 
 Name:           hatter-icon-theme
 Version:        4.4
-Release:        1
+Release:        2
 Summary:        Colorful and customizable icon theme for Linux desktops
 License:        GPL-3.0-or-later
 Group:          System/GUI/Other
@@ -15,6 +15,8 @@ BuildRequires:  bash
 BuildRequires:  coreutils
 BuildRequires:  fdupes
 BuildRequires:  findutils
+BuildRequires:  python3
+BuildRequires:  python3-Pillow
 BuildRequires:  rsync
 BuildRequires:  sed
 ExclusiveArch:  x86_64
@@ -24,8 +26,9 @@ Requires(postun): gtk3-tools
 
 %description
 Hatter is a modern, colorful and customizable icon theme for Linux desktops.
-This package ships the full upstream V4.2 build: the base Hatter theme, the
-nine Hatter color variants and the nine Hatter-Yaru color variants.
+This package ships the full upstream build: the base Hatter theme,
+Hatter-mono, the nine Hatter colour variants and the nine Hatter-Yaru
+colour variants.
 
 %prep
 %setup -q -n Hatter-4.4

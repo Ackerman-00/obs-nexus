@@ -1,3 +1,9 @@
+hatter-icon-theme (4.4-2) unstable; urgency=medium
+
+  * Build-depend on python3 and python3-pil for upstream mono.py.
+
+ -- Ackerman-00 <noreply@example.com>  Fri, 25 Dec 2026 15:20:00 +0000
+
 hatter-icon-theme (4.4-1) unstable; urgency=medium
 
   * New upstream release 4.4.
