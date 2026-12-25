@@ -1,5 +1,5 @@
 Name:           faugus-launcher
-Version:        2.7.0
+Version:        2.7.2
 Release:        0
 Summary:        Lightweight app for running Windows games using UMU-Launcher
 License:        MIT

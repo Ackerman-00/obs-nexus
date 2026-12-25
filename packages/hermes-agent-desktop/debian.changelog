@@ -1,3 +1,9 @@
+hermes-agent-desktop (1.1.1+git20261224193034.4f19896-1) unstable; urgency=medium
+
+  * New upstream snapshot 4f19896 (base 1.1.1).
+
+ -- Ackerman-00 <noreply@example.com>  Fri, 25 Dec 2026 01:00:55 +0000
+
 hermes-agent-desktop (1.1.0+git20261223190619.064c0c9-1) unstable; urgency=medium
 
   * New upstream snapshot 064c0c9 (base 1.1.0).
