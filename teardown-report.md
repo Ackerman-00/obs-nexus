@@ -7,7 +7,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | cline-desktop | Cline_0.0.52_amd64.deb | 0.0.52 | 0.0.52 | **OK** | deb pkg=cline (control control.tar.gz) \| payload 4 ELF(s) extracted for ldd scan \| pinned 0.0.52 \| internal 0.0.52 |
 | cline-desktop | cline-desktop-rpmlintrc | 0.0.52 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | concat | Concat-0.2.14-linux-x86_64.rpm | 0.2.14 | 0.2.14-1 | **OK** | rpm header concat=0.2.14-1-1 (tags NAME/VERSION) \| pinned 0.2.14 \| internal 0.2.14-1 |
-| concat-unstable | live jub0t/concat | 049ccd08f715 | e37ef0243263 | **OK** | snapshot 049ccd08f715 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| concat-unstable | live jub0t/concat | 049ccd08f715 | 00d2365aeb0e | **OK** | snapshot 049ccd08f715 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | faugus-launcher | 2.7.2.tar.gz | 2.7.2 | >=1.2.0 | **SOURCE-OK** | tar meson.build=>=1.2.0 (faugus-launcher-2.7.2/meson.build) \| hash no-checksum-pinned \| weak internal evidence >=1.2.0 (not authoritative) |
 | faugus-launcher | faugus-launcher-rpmlintrc | 2.7.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | fluxer | fluxer.rpm | 2026.1221.210856 | 2026.1221.210856-1 | **OK** | rpm header fluxer=2026.1221.210856-1-1 (tags NAME/VERSION) \| pinned 2026.1221.210856 \| internal 2026.1221.210856-1 |
@@ -24,7 +24,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 020844476813 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 4d59f34d7f40 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2021 | 0.1.0+b2021 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2021 \| internal 0.1.0+b2021 |
@@ -59,7 +59,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | 7cdb12ec5d37 | 7cdb12ec5d37 | **OK** | live noctalia-dev/umbriel pin 7cdb12ec5d37 vs upstream 7cdb12ec5d37 |
+| umbriel-git | live noctalia-dev/umbriel | 4a3e7925cd2c | 4a3e7925cd2c | **OK** | live noctalia-dev/umbriel pin 4a3e7925cd2c vs upstream 4a3e7925cd2c |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
@@ -91,6 +91,6 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | vesktop | upstream github.com/Vencord/Vesktop | 1.7.3 | v1.7.3 | **OK** | at upstream latest v1.7.3 [releases/latest] |
 | whitesur-icon-theme | upstream github.com/vinceliuice/WhiteSur-icon-theme | 2026.09.10 | 2026-09-10 | **OK** | at upstream latest 2026-09-10 [releases/latest] |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.28b | 1.28b | **OK** | at upstream latest 1.28b [releases/latest] |
-| LIBYEAR | freshness | 0.16 yr | 1 pkgs | **METRIC** | threshold=20 libyears |
+| LIBYEAR | freshness | 0.20 yr | 2 pkgs | **METRIC** | threshold=20 libyears |
 
 **Verdict: PASS** (0 failure(s))
