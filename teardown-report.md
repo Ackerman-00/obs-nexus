@@ -24,17 +24,17 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 67cae8f8291d | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | f27f3cd9cdf0 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b1990 | 0.1.0+b1990 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b1990 \| internal 0.1.0+b1990 |
-| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b1990 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2001 | 0.1.0+b2001 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2001 \| internal 0.1.0+b2001 |
+| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2001 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | koharu | koharu_0.128.0_amd64.deb | 0.128.0 | 0.128.0 | **OK** | deb pkg=koharu (control control.tar.gz) \| payload 7 ELF(s) extracted for ldd scan \| pinned 0.128.0 \| internal 0.128.0 |
 | koharu | koharu-rpmlintrc | 0.128.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | lazyvim-git | live LazyVim/LazyVim | 3160cd5e6ad9 | 3160cd5e6ad9 | **OK** | live LazyVim/LazyVim pin 3160cd5e6ad9 vs upstream 3160cd5e6ad9 |
 | localsend | LocalSend-1.19.1-linux-x86-64.deb | 1.19.1 | 1.19.1+66 | **OK** | deb pkg=localsend (control control.tar.zst) \| payload 18 ELF(s) extracted for ldd scan \| pinned 1.19.1 \| internal 1.19.1+66 |
 | localsend | localsend-rpmlintrc | 1.19.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| mangowm | mangowm-0.19.22.tar.gz | 0.19.22 | 0.19.22 | **SOURCE-OK** | tar meson.build=0.19.22 (mango-0.19.22/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.22 (not authoritative) |
+| mangowm | 0.19.22.tar.gz | 0.19.22 | 0.19.22 | **SOURCE-OK** | tar meson.build=0.19.22 (mango-0.19.22/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.22 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
@@ -59,7 +59,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | 33a311f7f6a0 | 33a311f7f6a0 | **OK** | live noctalia-dev/umbriel pin 33a311f7f6a0 vs upstream 33a311f7f6a0 |
+| umbriel-git | live noctalia-dev/umbriel | 01b92f2292ab | 01b92f2292ab | **OK** | live noctalia-dev/umbriel pin 01b92f2292ab vs upstream 01b92f2292ab |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
@@ -80,16 +80,17 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | heroic-games-launcher | upstream github.com/Heroic-Games-Launcher/HeroicGamesLauncher | 2.22.4 | v2.22.4 | **OK** | at upstream latest v2.22.4 [releases/latest] |
 | koharu | upstream github.com/koharu-rs/koharu | 0.128.0 | 0.128.0 | **OK** | at upstream latest 0.128.0 [releases/latest] |
 | localsend | upstream github.com/localsend/localsend | 1.19.1 | v1.19.1 | **OK** | at upstream latest v1.19.1 [releases/latest] |
+| mangowm | upstream github.com/mangowm/mango | 0.19.22 | 0.19.22 | **OK** | at upstream latest 0.19.22 [releases/latest] |
 | matugen | upstream github.com/InioX/matugen | 4.2.0 | v4.2.0 | **OK** | at upstream latest v4.2.0 [releases/latest] |
 | omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.3.1 | v4.3.1 | **OK** | at upstream latest v4.3.1 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.12.0 | v2.12.0 | **OK** | at upstream latest v2.12.0 [releases/latest] |
-| openclaw | upstream github.com/openclaw/openclaw | 2026.12.20 | v2026.12.20 | **OK** | at upstream latest v2026.12.20 [releases/latest] |
+| openclaw | upstream github.com/openclaw/openclaw | 2026.12.20 | v2026.12.21 | **SKIP-LIVE-UNVERIFIED** | upstream released v2026.12.21 but no replacement artifact yet (partial release) - staying on 2026.12.20 |
 | protonplus | upstream github.com/vysp3r/ProtonPlus | 0.6.10 | v0.6.10 | **OK** | at upstream latest v0.6.10 [releases/latest] |
 | scenefx | upstream github.com/wlrfx/scenefx | 0.5 | 0.5 | **OK** | at upstream latest 0.5 [releases/latest] |
 | stoat-desktop | upstream github.com/stoatchat/for-desktop | 1.7.0 | v1.7.0 | **OK** | at upstream latest v1.7.0 [releases/latest] |
 | vesktop | upstream github.com/Vencord/Vesktop | 1.7.3 | v1.7.3 | **OK** | at upstream latest v1.7.3 [releases/latest] |
 | whitesur-icon-theme | upstream github.com/vinceliuice/WhiteSur-icon-theme | 2026.09.10 | 2026-09-10 | **OK** | at upstream latest 2026-09-10 [releases/latest] |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.28b | 1.28b | **OK** | at upstream latest 1.28b [releases/latest] |
-| LIBYEAR | freshness | 0.16 yr | 1 pkgs | **METRIC** | threshold=20 libyears |
+| LIBYEAR | freshness | 0.16 yr | 2 pkgs | **METRIC** | threshold=20 libyears |
 
 **Verdict: PASS** (0 failure(s))
