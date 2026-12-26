@@ -2,14 +2,14 @@
 %global __requires_exclude_from ^/opt/OpenChamber/.*$
 %global __provides_exclude_from ^/opt/OpenChamber/.*$
 Name:           openchamber
-Version:        2.12.0
+Version:        2.12.1
 Release:        0
 Summary:        Agentic development environment boards for issues and pull requests
 License:        MIT
 Group:          Development/Tools/IDE
 URL:            https://github.com/openchamber/openchamber
 Source0:        %{url}/releases/download/v%{version}/OpenChamber-%{version}-linux-amd64.deb
-# sha256:  f69fdbd949b9c8c688108133936e08f53e3b0ce6594f39b0c6fbd0a02065cfa8
+# sha256:  8eed353f784d8965f3da110656c345ae34ef514ab2d5fcd2d8c347efce4e2463
 Source1:        openchamber-rpmlintrc
 BuildRequires:  binutils
 BuildRequires:  desktop-file-utils
@@ -54,8 +54,10 @@ Requires:       libsecret-1.so.0()(64bit)
 Requires:       libsmime3.so()(64bit)
 Requires:       libstdc++.so.6()(64bit)
 Requires:       libudev.so.1()(64bit)
+Requires:       libuuid.so.1()(64bit)
 Requires:       libxcb.so.1()(64bit)
 Requires:       libxkbcommon.so.0()(64bit)
+Requires:       xdg-utils
 Recommends:     libayatana-appindicator3.so.1()(64bit)
 Recommends:     xdg-desktop-portal
 Recommends:     xdg-desktop-portal-gtk
