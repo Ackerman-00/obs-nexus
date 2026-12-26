@@ -15,7 +15,7 @@ Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkg-config,
  libxcb-randr0-dev, libxcb-render0-dev, libxcb-xfixes0-dev,
  libxcb-xtest0-dev, libegl-dev, libgles-dev, libgbm-dev,
  liblcms2-dev, libjemalloc-dev, libpng-dev, systemd-dev
-DEBTRANSFORM-RELEASE: 3
+DEBTRANSFORM-RELEASE: 4
 Debtransform-Tar: umbriel-db3a1d9.tar.gz
 Checksums-Sha256:
  557e298c837093d034e4ada5d1ec1cdbd9409dc7b5adc682ca369892c5a058d8 5229610 umbriel-db3a1d9.tar.gz

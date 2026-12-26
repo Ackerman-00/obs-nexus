@@ -4,7 +4,7 @@
 %global base_version    1.1.0
 Name:           umbriel-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        0
+Release:        1
 Summary:        Wayland compositor with scrolling and dwindle layouts
 License:        MIT
 Group:          System/GUI/Other
@@ -94,6 +94,7 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %doc README.md
 %{_bindir}/umbriel
 %{_bindir}/start-umbriel
+%{_bindir}/start-umbriel-desktop
 %dir %{_datadir}/umbriel
 %config(noreplace) %{_datadir}/umbriel/config.toml
 %{_datadir}/umbriel/effects/
