@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sat Dec 26 22:02:00 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.1.0+git20261226142230.5cf67d4-1
+- Relax libsdbus-c++2 floor to 2.3.1 (PikaOS stack provides every linked symbol)
+
+-------------------------------------------------------------------
 Sat Dec 26 14:48:24 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 1.1.0+git20261226142230.5cf67d4-0

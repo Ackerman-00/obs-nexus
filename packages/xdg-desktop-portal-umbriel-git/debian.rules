@@ -13,3 +13,8 @@ override_dh_auto_test:
 
 override_dh_auto_install:
 	dh_auto_install --buildsystem=meson
+
+# shlibs floor from sid 2.4.0; PikaOS 2.3.1 provides every linked symbol
+override_dh_shlibdeps:
+	dh_shlibdeps
+	sed -i 's/libsdbus-c++2 (>= [^)]*)/libsdbus-c++2 (>= 2.3.1)/g' debian/xdg-desktop-portal-umbriel-git.substvars

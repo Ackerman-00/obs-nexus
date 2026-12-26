@@ -11,7 +11,7 @@ Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkg-config,
  libtomlplusplus-dev, libgtk-4-dev, libglib2.0-dev, libei-dev,
  libegl-dev, libgles-dev, libfontconfig-dev, libfreetype-dev,
  libharfbuzz-dev, libpango1.0-dev, libxkbcommon-dev, libstb-dev
-DEBTRANSFORM-RELEASE: 1
+DEBTRANSFORM-RELEASE: 2
 Debtransform-Tar: xdg-desktop-portal-umbriel-5cf67d4.tar.gz
 Checksums-Sha256:
  610f0569f9050076fedab36e95c06e5ec1087bd1937417507ffc8deba101f378 1846560 xdg-desktop-portal-umbriel-5cf67d4.tar.gz
