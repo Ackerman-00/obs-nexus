@@ -7,7 +7,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | cline-desktop | Cline_0.0.52_amd64.deb | 0.0.52 | 0.0.52 | **OK** | deb pkg=cline (control control.tar.gz) \| payload 4 ELF(s) extracted for ldd scan \| pinned 0.0.52 \| internal 0.0.52 |
 | cline-desktop | cline-desktop-rpmlintrc | 0.0.52 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | concat | Concat-0.2.14-linux-x86_64.rpm | 0.2.14 | 0.2.14-1 | **OK** | rpm header concat=0.2.14-1-1 (tags NAME/VERSION) \| pinned 0.2.14 \| internal 0.2.14-1 |
-| concat-unstable | live jub0t/concat | 842761d0ca0c | 842761d0ca0c | **OK** | live jub0t/concat pin 842761d0ca0c vs upstream 842761d0ca0c |
+| concat-unstable | live jub0t/concat | 049ccd08f715 | e37ef0243263 | **OK** | snapshot 049ccd08f715 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | faugus-launcher | 2.7.2.tar.gz | 2.7.2 | >=1.2.0 | **SOURCE-OK** | tar meson.build=>=1.2.0 (faugus-launcher-2.7.2/meson.build) \| hash no-checksum-pinned \| weak internal evidence >=1.2.0 (not authoritative) |
 | faugus-launcher | faugus-launcher-rpmlintrc | 2.7.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | fluxer | fluxer.rpm | 2026.1221.210856 | 2026.1221.210856-1 | **OK** | rpm header fluxer=2026.1221.210856-1-1 (tags NAME/VERSION) \| pinned 2026.1221.210856 \| internal 2026.1221.210856-1 |
@@ -24,11 +24,11 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 8da856697f53 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 020844476813 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2014 | 0.1.0+b2014 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2014 \| internal 0.1.0+b2014 |
-| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2014 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2021 | 0.1.0+b2021 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2021 \| internal 0.1.0+b2021 |
+| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2021 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | koharu | koharu_0.128.0_amd64.deb | 0.128.0 | 0.128.0 | **OK** | deb pkg=koharu (control control.tar.gz) \| payload 7 ELF(s) extracted for ldd scan \| pinned 0.128.0 \| internal 0.128.0 |
 | koharu | koharu-rpmlintrc | 0.128.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | lazyvim-git | live LazyVim/LazyVim | ee68b782f4fd | ee68b782f4fd | **OK** | live LazyVim/LazyVim pin ee68b782f4fd vs upstream ee68b782f4fd |
@@ -39,7 +39,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | mixtapes | live m-obeid/Mixtapes | 9db3835dc4c0 | 9db3835dc4c0 | **OK** | live m-obeid/Mixtapes pin 9db3835dc4c0 vs upstream 9db3835dc4c0 |
-| noctalia-greeter | live noctalia-dev/noctalia-greeter | 35e91145e3b5 | 35e91145e3b5 | **OK** | live noctalia-dev/noctalia-greeter pin 35e91145e3b5 vs upstream 35e91145e3b5 |
+| noctalia-greeter | live noctalia-dev/noctalia-greeter | 6121839c7b17 | 6121839c7b17 | **OK** | live noctalia-dev/noctalia-greeter pin 6121839c7b17 vs upstream 6121839c7b17 |
 | obsidian | Obsidian-1.16.2.AppImage | 1.16.2 | 1.16.2 | **OK** | AppImage 1.16.2 (resources/app.asar) \| pinned 1.16.2 \| internal 1.16.2 |
 | obsidian | obsidian.sh | 1.16.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | obsidian | obsidian-rpmlintrc | 1.16.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
@@ -59,7 +59,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | 2df5be770974 | 2df5be770974 | **OK** | live noctalia-dev/umbriel pin 2df5be770974 vs upstream 2df5be770974 |
+| umbriel-git | live noctalia-dev/umbriel | 7cdb12ec5d37 | 7cdb12ec5d37 | **OK** | live noctalia-dev/umbriel pin 7cdb12ec5d37 vs upstream 7cdb12ec5d37 |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
