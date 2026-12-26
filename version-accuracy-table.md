@@ -21,7 +21,7 @@
 | mangowm | 0.19.22 | 0.19.22 | up-to-date | GitHub release 0.19.22; tar meson.build=0.19.22; carried from 2026-12-25 |
 | matugen | 4.2.0 | v4.2.0 | up-to-date | obs-api-check upstream-versions + hunt-obs 2026-12-26 (rechecked) |
 | mixtapes | 2026.12.06.0+git20261206142259.9db3835 | HEAD 9db3835 | up-to-date | git ls-remote HEAD == pin 9db3835 |
-| noctalia-greeter | 1.7.3+git20261226160643.6121839 | HEAD 6121839 | UPDATED | a4d0b6e8; git ls-remote HEAD 6121839c7b17 at 2026-12-26T16:06:43Z (fix(compositor): defer output reconfiguration during teardown #240, +18/-4 src/compositor/noctalia_compositor.c only, no meson.build change); tarball sha256 3650c09c... matches spec pin; OBS all 3 targets succeeded; fresh-verify 3/3 PASS |
+| noctalia-greeter | 1.7.3+git20261226160643.6121839 | HEAD 6121839 | UPDATED | a4d0b6e8; git ls-remote HEAD 6121839c7b17 at 2026-12-26T16:06:43Z (fix(compositor): defer output reconfiguration during teardown #240, +18/-4 src/compositor/noctalia_compositor.c only, no meson.build change); tarball sha256 3650c09c... matches spec pin; OBS all 3 targets succeeded; fresh-verify 3/3 PASS (TW re-probe HARNESS - external Tumbleweed oss mirror repodata outage, see GAP) |
 | obsidian | 1.16.2 | v1.16.2 | up-to-date | GitHub release API v1.16.2 published 2026-12-22T21:52:36Z; digest matches spec pin |
 | omnirush-desktop | 4.3.1 | v4.3.1 | up-to-date | libXi dep fix 7bdf0f39; carried from 2026-12-25 |
 | openchamber | 2.12.0 | v2.12.0 | up-to-date | GitHub release v2.12.0; .deb internal Version 2.12.0; sha256 f69fdbd9... matches spec pin; carried from 2026-12-25 |
