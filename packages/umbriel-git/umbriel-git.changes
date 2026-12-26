@@ -1,5 +1,11 @@
 -------------------------------------------------------------------
-Sat Dec 26 15:00:00 UTC 2026 - Ackerman-00 <noreply@example.com>
+Sat Dec 26 14:48:24 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 1.1.0+git20261226142951.5783a60-0
+- Update to upstream snapshot 5783a60 (base 1.1.0)
+
+-------------------------------------------------------------------
+Sat Dec 26 14:45:00 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - version 1.1.0+git20261226110859.db3a1d9-1
 - Package upstream start-umbriel-desktop session launcher symlink

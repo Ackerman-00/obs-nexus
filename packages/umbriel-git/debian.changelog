@@ -1,8 +1,14 @@
+umbriel-git (1.1.0+git20261226142951.5783a60-1) unstable; urgency=medium
+
+  * New upstream snapshot 5783a60 (base 1.1.0).
+
+ -- Ackerman-00 <noreply@example.com>  Sat, 26 Dec 2026 14:48:24 +0000
+
 umbriel-git (1.1.0+git20261226110859.db3a1d9-2) unstable; urgency=medium
 
   * Package upstream start-umbriel-desktop session launcher symlink.
 
- -- Ackerman-00 <noreply@example.com>  Sat, 26 Dec 2026 15:00:00 +0000
+ -- Ackerman-00 <noreply@example.com>  Sat, 26 Dec 2026 14:45:00 +0000
 
 umbriel-git (1.1.0+git20261226110859.db3a1d9-1) unstable; urgency=medium
 
