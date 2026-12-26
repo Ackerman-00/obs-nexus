@@ -131,6 +131,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Wait for the published Tumbleweed index to carry the recipe version
+        id: wait
         env:
           DIR: ${{ matrix.package.dir }}
           EXP: ${{ matrix.package.exp }}
@@ -144,6 +145,7 @@ jobs:
             cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f1 || true)
             if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
               echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification"
+              echo "skip=1" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             pub=$(python3 tools/hunt-obs.py --published-version Tumbleweed "$DIR" 2>/dev/null || true)
@@ -155,6 +157,7 @@ jobs:
           done
           [ "$ok" = 1 ] || { echo "published index never served $DIR $EXP (OBS build failed or still running)"; exit 1; }
       - name: Install from the published Tumbleweed repository
+        if: steps.wait.outputs.skip != '1'
         env:
           PKG: ${{ matrix.package.bin }}
           DIR: ${{ matrix.package.dir }}
@@ -208,6 +211,12 @@ jobs:
             '; then
               exit 0
             fi
+            git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null || true
+            cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f1 || true)
+            if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
+              echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification"
+              exit 0
+            fi
             echo "install attempt $attempt failed for $PKG $EXP"
             sleep 30
           done
@@ -226,6 +235,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Wait for the published Debian index to carry the recipe version
+        id: wait
         env:
           SUITE: ${{ matrix.suite }}
           DIR: ${{ matrix.package.dir }}
@@ -241,6 +251,7 @@ jobs:
             cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f2 || true)
             if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
               echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification on $REPO"
+              echo "skip=1" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             pub=$(python3 tools/hunt-obs.py --published-version "$REPO" "$DIR" 2>/dev/null || true)
@@ -252,6 +263,7 @@ jobs:
           done
           [ "$ok" = 1 ] || { echo "published index never served $DIR $EXP on $REPO (OBS build failed or still running)"; exit 1; }
       - name: Install from the published Debian repository
+        if: steps.wait.outputs.skip != '1'
         env:
           SUITE: ${{ matrix.suite }}
           PKG: ${{ matrix.package.bin }}
@@ -287,6 +299,12 @@ jobs:
               echo "self_update_stamps=$s"
               [ "$s" -eq 0 ] || exit 1
             '; then
+              exit 0
+            fi
+            git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null || true
+            cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f2 || true)
+            if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
+              echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification"
               exit 0
             fi
             echo "install attempt $attempt failed for $PKG $EXP"
