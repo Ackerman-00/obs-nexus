@@ -21,6 +21,6 @@ nemotron-3.5-lightning-free
 iceman-free
 # AA 22.3 / Terminal-Bench 17% (Hy4 Flash) - source: https://llmperks.com/for/coding 2026-12-23
 hy4-flash-free
-# live re-read 2026-12-25: https://opencode.ai/inference/v1/models serves 9 free + big-pickle (no new/retired ids); AA v2.1 snapshot 2026-12-22 via onlysota re-fetch 2026-12-25: DeepSeek V4.1 Flash 1214 49.0 (46.5 high) vs Muse Ember 1.1 45.9, DeepSeek stays first
+# live re-read 2026-12-26: https://opencode.ai/inference/v1/models serves 9 -free ids incl vetoed jev-1.13-free + big-pickle (no new/retired ranked ids); https://artificialanalysis.ai/agents/coding-agents re-read 2026-12-26: AA Coding Agent Index v2.1 DeepSeek V4.1 Flash 1214 49.0 (46.5 high) vs Muse Ember 1.1 45.9, DeepSeek stays first
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free (see EXCLUDE in tools/model-cascade.sh)
 # retired from the live catalog (cascade script, 2026-12-12): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free, seaglass-alpha-free; (2026-12-24): subq-savant-1.4-free
