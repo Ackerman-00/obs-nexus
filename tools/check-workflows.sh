@@ -102,6 +102,21 @@ else
   echo "OK   no pinned docker refs"
 fi
 
+echo "== verify-install superseded refresh =="
+python3 - <<'PY' || FAIL=1
+import sys
+s = open(".github/workflows/verify-install.yml").read()
+blocks = s.split("for wait in $(seq 1 240); do")
+if len(blocks) != 3:
+    print(f"FAIL expected 2 wait loops in verify-install.yml, got {len(blocks) - 1}")
+    sys.exit(1)
+for i, b in enumerate(blocks[1:], 1):
+    if "git fetch" not in b[:600]:
+        print(f"FAIL wait loop {i} does not refresh origin/main inside the loop - superseded runs hang")
+        sys.exit(1)
+print("OK   both wait loops refresh origin/main for superseded detection")
+PY
+
 echo "== gate-verifier drift =="
 python3 tools/contract-drift.py || FAIL=1
 

@@ -135,9 +135,12 @@ jobs:
           DIR: ${{ matrix.package.dir }}
           EXP: ${{ matrix.package.exp }}
         run: |
-          git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main || true
+          git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null || true
           ok=0
           for wait in $(seq 1 240); do
+            if [ $((wait % 4)) -eq 1 ]; then
+              git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null || true
+            fi
             cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f1 || true)
             if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
               echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification"
@@ -229,9 +232,12 @@ jobs:
           EXP: ${{ matrix.package.exp }}
         run: |
           if [ "$SUITE" = "testing" ]; then REPO=Debian_Testing; else REPO=Debian_Unstable; fi
-          git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main || true
+          git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null || true
           ok=0
           for wait in $(seq 1 240); do
+            if [ $((wait % 4)) -eq 1 ]; then
+              git fetch -q --depth=1 origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null || true
+            fi
             cur=$(python3 tools/hunt-obs.py --recipe-version-ref origin/main "$DIR" 2>/dev/null | cut -f2 || true)
             if [ -n "$cur" ] && [ "$cur" != "$EXP" ]; then
               echo "superseded on main: $DIR recipe is $cur (this run checked $EXP); skipping obsolete verification on $REPO"
