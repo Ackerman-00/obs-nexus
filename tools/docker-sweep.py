@@ -239,13 +239,14 @@ def test_opensuse_package(name, nvra, spec_path, workdir):
         "sed -i 's|http://download.opensuse.org|https://download.opensuse.org|g' "
         "/etc/zypp/repos.d/*.repo 2>/dev/null || true",
         "rpm --import https://download.opensuse.org/repositories/home:/ackerman/openSUSE_Tumbleweed/repodata/repomd.xml.key 2>&1 | tail -3",
-        "zypper --non-interactive --gpg-auto-import-keys addrepo --refresh "
-        "https://download.opensuse.org/tumbleweed/repo/oss/ oss 2>&1 | tail -3",
         "zypper --non-interactive addrepo --refresh "
         "https://download.opensuse.org/repositories/home:/ackerman/openSUSE_Tumbleweed/ nexus 2>&1 | tail -3",
-        "{ zypper --non-interactive refresh > /tmp/z1.out 2>&1 || "
-        "{ sleep 10; zypper --non-interactive refresh > /tmp/z1.out 2>&1; }; "
-        "rc=$?; tail -3 /tmp/z1.out; [ $rc -eq 0 ]; }",
+        "{ ok=0; for u in https://download.opensuse.org/tumbleweed/repo/oss/ "
+        "https://ftp.gwdg.de/pub/opensuse/tumbleweed/repo/oss/; do "
+        "zypper --non-interactive removerepo oss repo-oss repo-update repo-non-oss >/dev/null 2>&1 || true; "
+        "zypper --non-interactive --gpg-auto-import-keys addrepo --refresh \"$u\" oss >/dev/null 2>&1 || continue; "
+        "zypper --non-interactive refresh >/tmp/z1.out 2>&1 && { ok=1; break; }; done; "
+        "tail -3 /tmp/z1.out; [ $ok -eq 1 ]; }",
         "{ zypper --non-interactive install --no-recommends -y %s > /tmp/z2.out 2>&1 || "
         "{ sleep 10; zypper --non-interactive install --no-recommends -y %s > /tmp/z2.out 2>&1; }; "
         "rc=$?; tail -30 /tmp/z2.out; [ $rc -eq 0 ]; }" % (name, name),

@@ -182,12 +182,13 @@ jobs:
                 sleep 15
               done
               if [ "$base_ok" != 1 ]; then
-                zypper --non-interactive removerepo repo-oss repo-update repo-non-oss >/dev/null 2>&1 || true
-                zypper --non-interactive removerepo oss-mirror >/dev/null 2>&1 || true
-                zypper --non-interactive --gpg-auto-import-keys addrepo https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1 || true
-                for attempt in 1 2 3 4 5; do
-                  zypper --non-interactive --gpg-auto-import-keys --repo oss-mirror refresh >/tmp/d.log 2>&1 && base_ok=1 && break
-                  sleep 15
+                for u in https://download.opensuse.org/tumbleweed/repo/oss/ https://ftp.gwdg.de/pub/opensuse/tumbleweed/repo/oss/; do
+                  zypper --non-interactive removerepo repo-oss repo-update repo-non-oss oss-mirror >/dev/null 2>&1 || true
+                  zypper --non-interactive --gpg-auto-import-keys addrepo "$u" oss-mirror >/dev/null 2>&1 || continue
+                  for attempt in 1 2 3; do
+                    zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 && base_ok=1 && break 2
+                    sleep 15
+                  done
                 done
               fi
               if [ "$base_ok" != 1 ]; then
