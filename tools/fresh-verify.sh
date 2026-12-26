@@ -91,17 +91,15 @@ rpm_script() {
   cat <<'EOS'
     set -u
     printf "precedence ::ffff:0:0/96  100\n" > /etc/gai.conf
-    zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1 && zypper --non-interactive removerepo repo-oss repo-non-oss repo-update repo-openh264 >/dev/null 2>&1 || true
     zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/tmp/r.log 2>&1 || { echo REPO_FAIL; exit 2; }
-    ok=0; for i in 1 2 3 4 5; do zypper --non-interactive --gpg-auto-import-keys refresh nexus >/tmp/r.log 2>&1 && ok=1 && break; sleep 10; done
-    [ "$ok" = 1 ] || { echo NEXUS_REFRESH_FAIL; tail -3 /tmp/r.log; exit 2; }
-    if ! zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1; then
-      zypper --non-interactive removerepo repo-oss repo-update repo-non-oss repo-openh264 >/dev/null 2>&1
-      zypper --non-interactive removerepo oss-mirror >/dev/null 2>&1 || true
-      zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/tmp/d.log 2>&1 || { echo DISTRO_MIRROR_FAIL; tail -3 /tmp/d.log; exit 2; }
-      zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/d.log 2>&1 || true
-      echo "distro_repo=official-mirror"
-    fi
+    ok=0
+    for u in https://download.opensuse.org/tumbleweed/repo/oss/ https://ftp.gwdg.de/pub/opensuse/tumbleweed/repo/oss/; do
+      zypper --non-interactive removerepo oss-mirror repo-oss repo-update repo-non-oss repo-openh264 >/dev/null 2>&1 || true
+      zypper --non-interactive --gpg-auto-import-keys addrepo --refresh "$u" oss-mirror >/tmp/d.log 2>&1 || continue
+      for i in 1 2 3 4 5; do zypper --non-interactive --gpg-auto-import-keys refresh >/tmp/r.log 2>&1 && ok=1 && break 2; sleep 10; done
+    done
+    [ "$ok" = 1 ] || { echo DISTRO_MIRROR_FAIL; tail -3 /tmp/r.log; exit 2; }
+    echo "distro_repo=official-mirror"
     zypper --non-interactive install --no-recommends "/art/$ART_FILE" >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "Problem|nothing provides|not found|Error" /tmp/i.log | head -4; exit 1; }
     echo INSTALL_OK
     echo "installed_ver=$(rpm -q --qf "%{VERSION}" "$PKG" 2>/dev/null || echo NO_RPM)"

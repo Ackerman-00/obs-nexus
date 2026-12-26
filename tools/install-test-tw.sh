@@ -9,9 +9,12 @@ for pkg in "$@"; do
   echo "=== TW INSTALL $pkg ==="
   out=$(docker run --rm "$IMG" bash -lc '
     set -u
-    zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss >/dev/null 2>&1
     zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/repositories/home:ackerman/openSUSE_Tumbleweed/ nexus >/dev/null 2>&1
-    zypper --non-interactive --gpg-auto-import-keys refresh >/dev/null 2>&1
+    for u in https://download.opensuse.org/tumbleweed/repo/oss/ https://ftp.gwdg.de/pub/opensuse/tumbleweed/repo/oss/; do
+      zypper --non-interactive removerepo oss repo-oss repo-non-oss repo-update repo-openh264 >/dev/null 2>&1 || true
+      zypper --non-interactive --gpg-auto-import-keys addrepo --refresh "$u" oss >/dev/null 2>&1 || continue
+      zypper --non-interactive --gpg-auto-import-keys refresh >/dev/null 2>&1 && break
+    done
     zypper --non-interactive install --no-recommends '"$pkg"' >/tmp/i.log 2>&1 || { echo INSTALL_FAIL; grep -E "Problem|nothing provides|not found" /tmp/i.log | head -5; exit 1; }
     echo INSTALL_OK
     rpm -q '"$pkg"' | head -1

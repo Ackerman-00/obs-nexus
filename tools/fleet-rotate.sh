@@ -32,9 +32,12 @@ for pkg in $PKGS; do
   docker run --rm -v "$sd:/src:ro" -v /tmp/rot/out:/out -e pkg="$pkg" "$IMG" bash -lc '
     set -u
     sed -i "s|http://download.opensuse.org|https://download.opensuse.org|g" /etc/zypp/repos.d/*.repo
-    if zypper --non-interactive --gpg-auto-import-keys addrepo --refresh https://download.opensuse.org/tumbleweed/repo/oss/ oss-mirror >/dev/null 2>&1; then zypper --non-interactive removerepo repo-oss repo-non-oss >/dev/null 2>&1 || true; fi
     zypper --non-interactive addrepo --refresh https://download.opensuse.org/repositories/home:/ackerman/openSUSE_Tumbleweed/ home_ackerman >/dev/null 2>&1
-    zypper --non-interactive --gpg-auto-import-keys refresh >/dev/null 2>&1
+    for u in https://download.opensuse.org/tumbleweed/repo/oss/ https://ftp.gwdg.de/pub/opensuse/tumbleweed/repo/oss/; do
+      zypper --non-interactive removerepo oss-mirror repo-oss repo-non-oss >/dev/null 2>&1 || true
+      zypper --non-interactive --gpg-auto-import-keys addrepo --refresh "$u" oss-mirror >/dev/null 2>&1 || continue
+      zypper --non-interactive --gpg-auto-import-keys refresh >/dev/null 2>&1 && break
+    done
     command -v rpmbuild >/dev/null 2>&1 || zypper --non-interactive --no-gpg-checks in -y rpm-build >/dev/null 2>&1
     mkdir -p /usr/src/packages/{SOURCES,SPECS,BUILD,BUILDROOT,RPMS,SRPMS}
     cp /src/*.spec /usr/src/packages/SPECS/ 2>/dev/null
