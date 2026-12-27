@@ -1,10 +1,10 @@
-%global commit          5cf67d470ed7a3502b84189c175b8286583e8790
-%global shortcommit     5cf67d4
-%global gitdate         20261226142230
+%global commit          8ee4078cd2c2331d70c95b280a88d7cb1c5537ff
+%global shortcommit     8ee4078
+%global gitdate         20261227082240
 %global base_version    1.1.0
 Name:           xdg-desktop-portal-umbriel-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        1
+Release:        0
 Summary:        XDG Desktop Portal backend for Umbriel
 License:        MIT
 Group:          System/Libraries/Other

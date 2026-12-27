@@ -1,3 +1,9 @@
+concat (0.2.15-1) unstable; urgency=medium
+
+  * New upstream release 0.2.15.
+
+ -- Ackerman-00 <noreply@example.com>  Sun, 27 Dec 2026 14:06:30 +0000
+
 concat (0.2.14-1) unstable; urgency=medium
 
   * New upstream release 0.2.14.
