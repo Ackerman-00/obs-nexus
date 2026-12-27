@@ -6,8 +6,8 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | bibata-cursor-theme | Bibata.tar.xz | 2.0.7 |  | **SOURCE-OK** | tar extracted, no version evidence found \| hash no-checksum-pinned \| source tarball (version = PV by construction) |
 | cline-desktop | Cline_0.0.52_amd64.deb | 0.0.52 | 0.0.52 | **OK** | deb pkg=cline (control control.tar.gz) \| payload 4 ELF(s) extracted for ldd scan \| pinned 0.0.52 \| internal 0.0.52 |
 | cline-desktop | cline-desktop-rpmlintrc | 0.0.52 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| concat | Concat-0.2.14-linux-x86_64.rpm | 0.2.14 | 0.2.14-1 | **OK** | rpm header concat=0.2.14-1-1 (tags NAME/VERSION) \| pinned 0.2.14 \| internal 0.2.14-1 |
-| concat-unstable | live jub0t/concat | 00d2365aeb0e | 00d2365aeb0e | **OK** | live jub0t/concat pin 00d2365aeb0e vs upstream 00d2365aeb0e |
+| concat | Concat-0.2.15-linux-x86_64.rpm | 0.2.15 | 0.2.15-1 | **OK** | rpm header concat=0.2.15-1-1 (tags NAME/VERSION) \| pinned 0.2.15 \| internal 0.2.15-1 |
+| concat-unstable | live jub0t/concat | 81012e14545d | 81012e14545d | **OK** | live jub0t/concat pin 81012e14545d vs upstream 81012e14545d |
 | faugus-launcher | 2.7.2.tar.gz | 2.7.2 | >=1.2.0 | **SOURCE-OK** | tar meson.build=>=1.2.0 (faugus-launcher-2.7.2/meson.build) \| hash no-checksum-pinned \| weak internal evidence >=1.2.0 (not authoritative) |
 | faugus-launcher | faugus-launcher-rpmlintrc | 2.7.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | fluxer | fluxer.rpm | 2026.1221.210856 | 2026.1221.210856-1 | **OK** | rpm header fluxer=2026.1221.210856-1-1 (tags NAME/VERSION) \| pinned 2026.1221.210856 \| internal 2026.1221.210856-1 |
@@ -24,11 +24,11 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 704896596e84 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 95e707d1a2d7 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2028 | 0.1.0+b2028 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2028 \| internal 0.1.0+b2028 |
-| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2028 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2040 | 0.1.0+b2040 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2040 \| internal 0.1.0+b2040 |
+| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2040 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | koharu | koharu_0.128.0_amd64.deb | 0.128.0 | 0.128.0 | **OK** | deb pkg=koharu (control control.tar.gz) \| payload 7 ELF(s) extracted for ldd scan \| pinned 0.128.0 \| internal 0.128.0 |
 | koharu | koharu-rpmlintrc | 0.128.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | lazyvim-git | live LazyVim/LazyVim | ee68b782f4fd | ee68b782f4fd | **OK** | live LazyVim/LazyVim pin ee68b782f4fd vs upstream ee68b782f4fd |
@@ -39,7 +39,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | mixtapes | live m-obeid/Mixtapes | 9db3835dc4c0 | 9db3835dc4c0 | **OK** | live m-obeid/Mixtapes pin 9db3835dc4c0 vs upstream 9db3835dc4c0 |
-| noctalia-greeter | live noctalia-dev/noctalia-greeter | 6121839c7b17 | 6121839c7b17 | **OK** | live noctalia-dev/noctalia-greeter pin 6121839c7b17 vs upstream 6121839c7b17 |
+| noctalia-greeter | live noctalia-dev/noctalia-greeter | a04fae5435fa | a04fae5435fa | **OK** | live noctalia-dev/noctalia-greeter pin a04fae5435fa vs upstream a04fae5435fa |
 | obsidian | Obsidian-1.16.2.AppImage | 1.16.2 | 1.16.2 | **OK** | AppImage 1.16.2 (resources/app.asar) \| pinned 1.16.2 \| internal 1.16.2 |
 | obsidian | obsidian.sh | 1.16.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | obsidian | obsidian-rpmlintrc | 1.16.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
@@ -59,19 +59,19 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | 2c892bb8aaa3 | 2c892bb8aaa3 | **OK** | live noctalia-dev/umbriel pin 2c892bb8aaa3 vs upstream 2c892bb8aaa3 |
+| umbriel-git | live noctalia-dev/umbriel | 19e814cae201 | 19e814cae201 | **OK** | live noctalia-dev/umbriel pin 19e814cae201 vs upstream 19e814cae201 |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
 | whitesur-icon-theme | whitesur-icon-theme-rpmlintrc | 2026.09.10 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| xdg-desktop-portal-umbriel-git | live noctalia-dev/xdg-desktop-portal-umbriel | 5cf67d470ed7 | 5cf67d470ed7 | **OK** | live noctalia-dev/xdg-desktop-portal-umbriel pin 5cf67d470ed7 vs upstream 5cf67d470ed7 |
+| xdg-desktop-portal-umbriel-git | live noctalia-dev/xdg-desktop-portal-umbriel | 8ee4078cd2c2 | 8ee4078cd2c2 | **OK** | live noctalia-dev/xdg-desktop-portal-umbriel pin 8ee4078cd2c2 vs upstream 8ee4078cd2c2 |
 | zen-browser | zen.linux-x86_64.tar.xz | 1.28b | 1.28b | **OK** | tar application.ini=1.28b (zen/application.ini) \| pinned 1.28b \| internal 1.28b |
 | zen-browser | zen-browser.sh | 1.28b |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | zen-browser | zen-browser.desktop | 1.28b |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | zen-browser | policies.json | 1.28b |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | bibata-cursor-theme | upstream github.com/ful1e5/Bibata_Cursor | 2.0.7 | v2.0.7 | **OK** | at upstream latest v2.0.7 [releases/latest] |
 | cline-desktop | upstream github.com/cline/cline (line desktop-v) | 0.0.52 | 0.0.52 | **OK** | at upstream latest 0.0.52 [ls-remote(line)] |
-| concat | upstream github.com/jub0t/concat | 0.2.14 | v0.2.14 | **OK** | at upstream latest v0.2.14 [releases/latest] |
+| concat | upstream github.com/jub0t/concat | 0.2.15 | v0.2.15 | **OK** | at upstream latest v0.2.15 [releases/latest] |
 | faugus-launcher | upstream github.com/Faugus/faugus-launcher | 2.7.2 | 2.7.2 | **OK** | at upstream latest 2.7.2 [releases/latest] |
 | freebuff-desktop | upstream github.com/CodebuffAI/codebuff-community (line freebuff-desktop-v) | 0.0.213 | 0.0.213 | **OK** | at upstream latest 0.0.213 [ls-remote(line)] |
 | ghostty | upstream github.com/ghostty-org/ghostty | 1.4.0 | v1.4.0 | **OK** | at upstream latest v1.4.0 [ls-remote] |
@@ -91,6 +91,6 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | vesktop | upstream github.com/Vencord/Vesktop | 1.7.3 | v1.7.3 | **OK** | at upstream latest v1.7.3 [releases/latest] |
 | whitesur-icon-theme | upstream github.com/vinceliuice/WhiteSur-icon-theme | 2026.09.10 | 2026-09-10 | **OK** | at upstream latest 2026-09-10 [releases/latest] |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.28b | 1.28b | **OK** | at upstream latest 1.28b [releases/latest] |
-| LIBYEAR | freshness | 0.20 yr | 2 pkgs | **METRIC** | threshold=20 libyears |
+| LIBYEAR | freshness | 0.16 yr | 1 pkgs | **METRIC** | threshold=20 libyears |
 
 **Verdict: PASS** (0 failure(s))
