@@ -24,11 +24,11 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | a482b7af4196 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 704896596e84 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2023 | 0.1.0+b2023 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2023 \| internal 0.1.0+b2023 |
-| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2023 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2028 | 0.1.0+b2028 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2028 \| internal 0.1.0+b2028 |
+| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2028 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | koharu | koharu_0.128.0_amd64.deb | 0.128.0 | 0.128.0 | **OK** | deb pkg=koharu (control control.tar.gz) \| payload 7 ELF(s) extracted for ldd scan \| pinned 0.128.0 \| internal 0.128.0 |
 | koharu | koharu-rpmlintrc | 0.128.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | lazyvim-git | live LazyVim/LazyVim | ee68b782f4fd | ee68b782f4fd | **OK** | live LazyVim/LazyVim pin ee68b782f4fd vs upstream ee68b782f4fd |
@@ -45,8 +45,8 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | obsidian | obsidian-rpmlintrc | 1.16.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | omnirush-desktop | omnirush-linux-amd64-4.3.1.deb | 4.3.1 | 4.3.1 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| payload 10 ELF(s) extracted for ldd scan \| pinned 4.3.1 \| internal 4.3.1 |
 | omnirush-desktop | omnirush-desktop-rpmlintrc | 4.3.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| openchamber | OpenChamber-2.12.0-linux-amd64.deb | 2.12.0 | 2.12.0 | **OK** | deb pkg=openchamber (control control.tar.xz) \| payload 9 ELF(s) extracted for ldd scan \| pinned 2.12.0 \| internal 2.12.0 |
-| openchamber | openchamber-rpmlintrc | 2.12.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| openchamber | OpenChamber-2.12.1-linux-amd64.deb | 2.12.1 | 2.12.1 | **OK** | deb pkg=openchamber (control control.tar.xz) \| payload 9 ELF(s) extracted for ldd scan \| pinned 2.12.1 \| internal 2.12.1 |
+| openchamber | openchamber-rpmlintrc | 2.12.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | openclaw | OpenClaw-2026.12.21-amd64.deb | 2026.12.21 | 2026.12.21 | **OK** | deb pkg=open-claw (control control.tar.gz) \| payload 1 ELF(s) extracted for ldd scan \| pinned 2026.12.21 \| internal 2026.12.21 |
 | openclaw | openclaw-rpmlintrc | 2026.12.21 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | openclaw | openclaw-LICENSE | 2026.12.21 |  | **OK** | bundled aux/doc asset in repo, no download needed |
@@ -59,7 +59,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | 4a3e7925cd2c | 4a3e7925cd2c | **OK** | live noctalia-dev/umbriel pin 4a3e7925cd2c vs upstream 4a3e7925cd2c |
+| umbriel-git | live noctalia-dev/umbriel | 2c892bb8aaa3 | 2c892bb8aaa3 | **OK** | live noctalia-dev/umbriel pin 2c892bb8aaa3 vs upstream 2c892bb8aaa3 |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
@@ -83,7 +83,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | mangowm | upstream github.com/mangowm/mango | 0.19.22 | 0.19.22 | **OK** | at upstream latest 0.19.22 [releases/latest] |
 | matugen | upstream github.com/InioX/matugen | 4.2.0 | v4.2.0 | **OK** | at upstream latest v4.2.0 [releases/latest] |
 | omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.3.1 | v4.3.1 | **OK** | at upstream latest v4.3.1 [releases/latest] |
-| openchamber | upstream github.com/openchamber/openchamber | 2.12.0 | v2.12.0 | **OK** | at upstream latest v2.12.0 [releases/latest] |
+| openchamber | upstream github.com/openchamber/openchamber | 2.12.1 | v2.12.1 | **OK** | at upstream latest v2.12.1 [releases/latest] |
 | openclaw | upstream github.com/openclaw/openclaw | 2026.12.21 | v2026.12.21 | **OK** | at upstream latest v2026.12.21 [releases/latest] |
 | protonplus | upstream github.com/vysp3r/ProtonPlus | 0.6.10 | v0.6.10 | **OK** | at upstream latest v0.6.10 [releases/latest] |
 | scenefx | upstream github.com/wlrfx/scenefx | 0.5 | 0.5 | **OK** | at upstream latest 0.5 [releases/latest] |
