@@ -84,6 +84,27 @@ PY
 echo "== permission scopes =="
 python3 tools/workflow-valid.py .github/workflows/*.yml || FAIL=1
 
+echo "== commit identity =="
+python3 - <<'PY' || FAIL=1
+import glob, re, sys
+allowed = {"name": "opencode-agent[bot]",
+           "email": "41898282+opencode-agent[bot]@users.noreply.github.com"}
+pat = re.compile(r"git config\s+(?:--global\s+)?user\.(name|email)\s+(?:\"([^\"]*)\"|'([^']*)'|(\S+))")
+bad = []
+for f in sorted(glob.glob(".github/workflows/*.yml")):
+    for i, line in enumerate(open(f), 1):
+        m = pat.search(line)
+        if not m:
+            continue
+        val = next(g for g in m.groups()[1:] if g is not None)
+        if val != allowed[m.group(1)]:
+            bad.append(f"{f}:{i} {m.group(1)}={val}")
+if bad:
+    print("FAIL non-canonical commit identity: " + "; ".join(bad))
+    sys.exit(1)
+print("OK   workflow git identities use opencode-agent[bot]")
+PY
+
 echo "== keyless opencode auth =="
 # No stored credential to expire: a stale OPENCODE_AUTH_JSON hard-fails every
 # free model with "Reconnect OpenCode Console to continue" (fedora-nexus, 2026-12-09).
