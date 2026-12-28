@@ -454,6 +454,36 @@ def latest_tag(owner, repo):
     return "", "releases HTTP %d, tags HTTP %d" % (code, code_t)
 
 
+def release_asset_unavailable(tag, spec_text, body):
+    """A release tag without the Linux source asset cannot be packaged yet."""
+    src = re.search(r"(?m)^Source0:\s*(\S+)", spec_text)
+    if not src or "/releases/download/" not in src.group(1):
+        return False
+    try:
+        assets = [a.get("name", "") for a in json.loads(body).get("assets", [])]
+    except Exception:
+        return False
+    ver = tag.lstrip("v")
+    src_base = src.group(1).rsplit("/", 1)[-1]
+    if "%" not in src_base:
+        cur = spec_version(spec_text) or ""
+        cand = src_base.replace(cur, ver) if cur else src_base
+        return cand.lower() not in {a.lower() for a in assets}
+    exts = (".tar.gz", ".tar.xz", ".tar.zst", ".tar.bz2", ".tgz", ".zip", ".deb", ".rpm",
+            ".AppImage", ".dmg", ".exe")
+    ext = next((e for e in exts if src_base.lower().endswith(e.lower())), "")
+    return not any(ver in a and a.lower().endswith(ext.lower()) for a in assets)
+
+
+def release_body(owner, repo, tag):
+    for cand in ("v" + tag, tag):
+        code, body = get("https://api.github.com/repos/%s/%s/releases/tags/%s"
+                         % (owner, repo, cand))
+        if code == 200:
+            return body
+    return b""
+
+
 def source_github(txt):
     """Owner/repo/tag prefix from a GitHub release Source0 when URL: is not GitHub."""
     m = re.search(r"(?m)^Source\d*:\s*\S*github\.com/([^/\s]+)/([^/\s]+)/releases/download/([^/\s]+)/", txt)
@@ -532,7 +562,11 @@ def upstream_versions():
             else:
                 checked += 1
                 if spec_behind(tag, txt):
-                    bad.append("%s lacks newest upstream tag %s" % (d, tag))
+                    if release_asset_unavailable(tag, txt, release_body(owner, repo, tag)):
+                        unverified.append("%s %s release has no matching source asset yet"
+                                          % (d, tag))
+                    else:
+                        bad.append("%s lacks newest upstream tag %s" % (d, tag))
             time.sleep(1)
             continue
         sg = source_github(txt)
@@ -1013,6 +1047,14 @@ def selftest():
          "updater reads commits/main"),
         (head_tracked_updater('git ls-remote --tags https://github.com/x/y.git'), False,
          "tag-only updater is not HEAD-tracked"),
+        (release_asset_unavailable("2026.12.22",
+            "Version: 2026.12.21\nSource0: https://github.com/o/r/releases/download/v2026.12.21/App-2026.12.21-amd64.deb\n",
+            json.dumps({"assets": [{"name": "App-2026.12.22-arm64.dmg"}]})), True,
+         "release with only macOS assets is not packageable yet"),
+        (release_asset_unavailable("2026.12.22",
+            "Version: 2026.12.21\nSource0: https://github.com/o/r/releases/download/v2026.12.21/App-2026.12.21-amd64.deb\n",
+            json.dumps({"assets": [{"name": "App-2026.12.22-amd64.deb"}]})), False,
+         "release with the matching .deb asset is packageable"),
     ]
     for got, want, label in cases:
         if got != want:
