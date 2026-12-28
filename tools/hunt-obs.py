@@ -232,6 +232,28 @@ def state_for(states, pkgdir):
     return states.get(os.path.basename(pkgdir), {})
 
 
+PENDING_VERIFY_STATES = {"building", "scheduled", "dispatching", "signing", "blocked", "unbroken"}
+
+
+def inflight_state(state):
+    return state in PENDING_VERIFY_STATES
+
+
+def repo_build_state(repo, pkg):
+    """Status code for one package in one OBS repository; None when absent."""
+    code, body = get("%s/build/%s/_result" % (API, PROJECT), auth=True)
+    if code != 200:
+        return None
+    text = body.decode("utf-8", "replace")
+    for rattrs_text, inner in re.findall(r"<result\b([^>]*)>(.*?)</result>", text, re.S):
+        if attrs(rattrs_text).get("repository") != repo:
+            continue
+        for name, st in re.findall(r'<status package="([^"]+)" code="([^"]+)"', inner):
+            if name == pkg:
+                return st
+    return None
+
+
 def published_verdict(pub, spec, info):
     """An index that trails the spec is only a defect when nothing is building or publishing."""
     if vcmp(pub, spec) >= 0:
@@ -966,6 +988,11 @@ def selftest():
         (state_for({"fluxer": {"busy": True, "codes": {"succeeded"}}}, "packages/fluxer")["busy"], True,
          "build state lookup keys by package basename under packages/"),
         (state_for({}, "packages/fluxer"), {}, "missing build state falls back to empty"),
+        (inflight_state("building"), True, "building state defers verification"),
+        (inflight_state("scheduled"), True, "scheduled state defers verification"),
+        (inflight_state("failed"), False, "failed state does not defer verification"),
+        (inflight_state("broken"), False, "broken state does not defer verification"),
+        (inflight_state("unresolvable"), False, "unresolvable state does not defer verification"),
         (head_pin_behind("6d716f5", "2f6970713d29855a475afc2c8bf08bdaffe7288a"), True,
          "pinned commit behind upstream HEAD"),
         (head_pin_behind("2f69707", "2f6970713d29855a475afc2c8bf08bdaffe7288a"), False,
@@ -1008,6 +1035,7 @@ def usage():
     print("--recipe-version-ref REF DIR prints the same parsed from a git ref.")
     print("--version-match INSTALLED EXPECTED exits 0 when the installed NVR is that recipe version.")
     print("--published-version TARGET DIR prints the published NVR for one package on one target.")
+    print("--build-state REPO DIR prints the OBS build status code for one package in one repository.")
 
 
 def main(argv):
@@ -1049,6 +1077,18 @@ def main(argv):
             return 2
         got = published_nvr(argv[i + 2], argv[i + 1])
         if not got:
+            return 1
+        print(got)
+        return 0
+    if "--build-state" in argv:
+        i = argv.index("--build-state")
+        if len(argv) < i + 3:
+            sys.stderr.write("hunt-obs: --build-state needs <REPO> <DIR>\n")
+            return 2
+        pkg = os.path.basename(argv[i + 2].rstrip("/"))
+        got = repo_build_state(argv[i + 1], pkg)
+        if got is None:
+            sys.stderr.write("hunt-obs: no OBS build state for %s in %s\n" % (pkg, argv[i + 1]))
             return 1
         print(got)
         return 0

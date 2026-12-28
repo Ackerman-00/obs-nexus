@@ -135,7 +135,13 @@ for i, b in enumerate(blocks[1:], 1):
     if "git fetch" not in b[:600]:
         print(f"FAIL wait loop {i} does not refresh origin/main inside the loop - superseded runs hang")
         sys.exit(1)
-print("OK   both wait loops refresh origin/main for superseded detection")
+if s.count("--build-state") != 2:
+    print(f"FAIL verify-install wait steps must defer in-flight OBS builds via --build-state, got {s.count('--build-state')}")
+    sys.exit(1)
+if "secrets.OBS_USER" not in s or "secrets.OBS_PASS" not in s:
+    print("FAIL verify-install wait steps need OBS credentials to read build state")
+    sys.exit(1)
+print("OK   both wait loops refresh origin/main and defer in-flight OBS builds")
 PY
 
 echo "== gate-verifier drift =="
