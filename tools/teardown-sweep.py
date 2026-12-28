@@ -32,6 +32,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -74,6 +75,27 @@ def _github_headers():
     return headers
 
 
+RETRYABLE_HTTP = (429, 500, 502, 503, 504)
+
+
+def retryable_status(code):
+    """Transient HTTP statuses worth retrying (not 404/403)."""
+    return code in RETRYABLE_HTTP
+
+
+def urlopen_retry(req, timeout, attempts=4):
+    """urlopen with bounded backoff on transient 429/5xx responses."""
+    delay = 2
+    for i in range(attempts):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as e:
+            if i == attempts - 1 or not retryable_status(e.code):
+                raise
+            time.sleep(delay)
+            delay *= 2
+
+
 def fetch(url, timeout=120, data=None):
     """fetch(url) -> bytes. Uses GITHUB_TOKEN for GitHub API calls.
     Sends a POST with a JSON body when `data` is given, GET otherwise."""
@@ -81,7 +103,7 @@ def fetch(url, timeout=120, data=None):
     if data is not None:
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urlopen_retry(req, timeout) as r:
         return r.read()
 
 
@@ -89,7 +111,7 @@ def fetch_with_name(url, timeout=120):
     """fetch(url) -> (bytes, content-disposition filename or None)."""
     headers = _github_headers() if "api.github.com" in url or "github.com" in url else UA
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urlopen_retry(req, timeout) as r:
         data = r.read()
         cd = r.headers.get("Content-Disposition", "")
         m = re.search(r'filename="?([^";]+)"?', cd)
@@ -2880,6 +2902,10 @@ def main():
             if got != want:
                 ok = False
                 print(f"FAIL selftest: {cur} + {st} -> {got}, want {want}")
+        for code, want in ((503, True), (429, True), (502, True), (404, False), (403, False), (200, False)):
+            if retryable_status(code) != want:
+                ok = False
+                print(f"FAIL selftest: retryable_status({code}) = {retryable_status(code)}, want {want}")
         print("teardown-sweep selftest:", "PASS" if ok else "FAIL")
         return 0 if ok else 1
 
