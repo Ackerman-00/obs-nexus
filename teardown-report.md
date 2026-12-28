@@ -24,11 +24,11 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 95e707d1a2d7 | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 6ad420ed181e | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2040 | 0.1.0+b2040 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2040 \| internal 0.1.0+b2040 |
-| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2040 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2044 | 0.1.0+b2044 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2044 \| internal 0.1.0+b2044 |
+| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2044 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | koharu | koharu_0.128.0_amd64.deb | 0.128.0 | 0.128.0 | **OK** | deb pkg=koharu (control control.tar.gz) \| payload 7 ELF(s) extracted for ldd scan \| pinned 0.128.0 \| internal 0.128.0 |
 | koharu | koharu-rpmlintrc | 0.128.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | lazyvim-git | live LazyVim/LazyVim | ee68b782f4fd | ee68b782f4fd | **OK** | live LazyVim/LazyVim pin ee68b782f4fd vs upstream ee68b782f4fd |
@@ -59,7 +59,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | 19e814cae201 | 19e814cae201 | **OK** | live noctalia-dev/umbriel pin 19e814cae201 vs upstream 19e814cae201 |
+| umbriel-git | live noctalia-dev/umbriel | 658c3dde6228 | 658c3dde6228 | **OK** | live noctalia-dev/umbriel pin 658c3dde6228 vs upstream 658c3dde6228 |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
