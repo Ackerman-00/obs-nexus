@@ -10,8 +10,8 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | concat-unstable | live jub0t/concat | 81012e14545d | 81012e14545d | **OK** | live jub0t/concat pin 81012e14545d vs upstream 81012e14545d |
 | faugus-launcher | 2.7.2.tar.gz | 2.7.2 | >=1.2.0 | **SOURCE-OK** | tar meson.build=>=1.2.0 (faugus-launcher-2.7.2/meson.build) \| hash no-checksum-pinned \| weak internal evidence >=1.2.0 (not authoritative) |
 | faugus-launcher | faugus-launcher-rpmlintrc | 2.7.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| fluxer | fluxer.rpm | 2026.1221.210856 | 2026.1221.210856-1 | **OK** | rpm header fluxer=2026.1221.210856-1-1 (tags NAME/VERSION) \| pinned 2026.1221.210856 \| internal 2026.1221.210856-1 |
-| fluxer | fluxer-rpmlintrc | 2026.1221.210856 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| fluxer | fluxer.rpm | 2026.1228.173155 | 2026.1228.173155-1 | **OK** | rpm header fluxer=2026.1228.173155-1-1 (tags NAME/VERSION) \| hash hash-OK \| pinned 2026.1228.173155 \| internal 2026.1228.173155-1 |
+| fluxer | fluxer-rpmlintrc | 2026.1228.173155 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | freebuff-desktop | Freebuff-0.0.213-linux-amd64.deb | 0.0.213 | 0.0.213 | **OK** | deb pkg=freebuff (control control.tar.gz) \| payload 10 ELF(s) extracted for ldd scan \| pinned 0.0.213 \| internal 0.0.213 |
 | freebuff-desktop | freebuff-desktop-rpmlintrc | 0.0.213 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | ghostty | ghostty-1.4.0.tar.gz | 1.4.0 | 0.1.0 | **SOURCE-OK** | tar CMakeLists.txt=0.1.0 (ghostty-1.4.0/CMakeLists.txt) \| hash no-checksum-pinned \| weak internal evidence 0.1.0 (not authoritative) |
@@ -24,7 +24,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | 4f19896848cf | 6ad420ed181e | **OK** | snapshot 4f19896848cf is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | d8778557d325 | add046f0da3c | **OK** | snapshot d8778557d325 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2044 | 0.1.0+b2044 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2044 \| internal 0.1.0+b2044 |
@@ -43,8 +43,8 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | obsidian | Obsidian-1.16.2.AppImage | 1.16.2 | 1.16.2 | **OK** | AppImage 1.16.2 (resources/app.asar) \| pinned 1.16.2 \| internal 1.16.2 |
 | obsidian | obsidian.sh | 1.16.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | obsidian | obsidian-rpmlintrc | 1.16.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| omnirush-desktop | omnirush-linux-amd64-4.3.1.deb | 4.3.1 | 4.3.1 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| payload 10 ELF(s) extracted for ldd scan \| pinned 4.3.1 \| internal 4.3.1 |
-| omnirush-desktop | omnirush-desktop-rpmlintrc | 4.3.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| omnirush-desktop | omnirush-linux-amd64-4.3.2.deb | 4.3.2 | 4.3.2 | **OK** | deb pkg=omnirush.ai (control control.tar.xz) \| payload 10 ELF(s) extracted for ldd scan \| pinned 4.3.2 \| internal 4.3.2 |
+| omnirush-desktop | omnirush-desktop-rpmlintrc | 4.3.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | openchamber | OpenChamber-2.12.1-linux-amd64.deb | 2.12.1 | 2.12.1 | **OK** | deb pkg=openchamber (control control.tar.xz) \| payload 9 ELF(s) extracted for ldd scan \| pinned 2.12.1 \| internal 2.12.1 |
 | openchamber | openchamber-rpmlintrc | 2.12.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | openclaw | OpenClaw-2026.12.21-amd64.deb | 2026.12.21 | 2026.12.21 | **OK** | deb pkg=open-claw (control control.tar.gz) \| payload 1 ELF(s) extracted for ldd scan \| pinned 2026.12.21 \| internal 2026.12.21 |
@@ -59,7 +59,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | 658c3dde6228 | 658c3dde6228 | **OK** | live noctalia-dev/umbriel pin 658c3dde6228 vs upstream 658c3dde6228 |
+| umbriel-git | live noctalia-dev/umbriel | 05a39b1cae45 | 7a06ed48d5ae | **OK** | snapshot 05a39b1cae45 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
@@ -82,15 +82,15 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | localsend | upstream github.com/localsend/localsend | 1.19.1 | v1.19.1 | **OK** | at upstream latest v1.19.1 [releases/latest] |
 | mangowm | upstream github.com/mangowm/mango | 0.19.22 | 0.19.22 | **OK** | at upstream latest 0.19.22 [releases/latest] |
 | matugen | upstream github.com/InioX/matugen | 4.2.0 | v4.2.0 | **OK** | at upstream latest v4.2.0 [releases/latest] |
-| omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.3.1 | v4.3.1 | **OK** | at upstream latest v4.3.1 [releases/latest] |
+| omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.3.2 | v4.3.2 | **OK** | at upstream latest v4.3.2 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.12.1 | v2.12.1 | **OK** | at upstream latest v2.12.1 [releases/latest] |
-| openclaw | upstream github.com/openclaw/openclaw | 2026.12.21 | v2026.12.21 | **OK** | at upstream latest v2026.12.21 [releases/latest] |
+| openclaw | upstream github.com/openclaw/openclaw | 2026.12.21 | v2026.12.22 | **SKIP-LIVE-UNVERIFIED** | upstream released v2026.12.22 but no replacement artifact yet (partial release) - staying on 2026.12.21 |
 | protonplus | upstream github.com/vysp3r/ProtonPlus | 0.6.10 | v0.6.10 | **OK** | at upstream latest v0.6.10 [releases/latest] |
 | scenefx | upstream github.com/wlrfx/scenefx | 0.5 | 0.5 | **OK** | at upstream latest 0.5 [releases/latest] |
 | stoat-desktop | upstream github.com/stoatchat/for-desktop | 1.7.0 | v1.7.0 | **OK** | at upstream latest v1.7.0 [releases/latest] |
 | vesktop | upstream github.com/Vencord/Vesktop | 1.7.3 | v1.7.3 | **OK** | at upstream latest v1.7.3 [releases/latest] |
 | whitesur-icon-theme | upstream github.com/vinceliuice/WhiteSur-icon-theme | 2026.09.10 | 2026-09-10 | **OK** | at upstream latest 2026-09-10 [releases/latest] |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.28b | 1.28b | **OK** | at upstream latest 1.28b [releases/latest] |
-| LIBYEAR | freshness | 0.16 yr | 1 pkgs | **METRIC** | threshold=20 libyears |
+| LIBYEAR | freshness | 0.16 yr | 2 pkgs | **METRIC** | threshold=20 libyears |
 
 **Verdict: PASS** (0 failure(s))
