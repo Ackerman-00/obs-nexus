@@ -2,7 +2,7 @@ Format: 3.0 (quilt)
 Source: xdg-desktop-portal-umbriel-git
 Binary: xdg-desktop-portal-umbriel-git
 Architecture: amd64
-Version: 1.1.0+git20261227082240.8ee4078
+Version: 1.1.0+git20261229031335.b953157
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkg-config,
  libsdbus-c++-dev, libpipewire-0.3-dev, libwayland-dev,
@@ -12,8 +12,8 @@ Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkg-config,
  libegl-dev, libgles-dev, libfontconfig-dev, libfreetype-dev,
  libharfbuzz-dev, libpango1.0-dev, libxkbcommon-dev, libstb-dev
 DEBTRANSFORM-RELEASE: 2
-Debtransform-Tar: xdg-desktop-portal-umbriel-8ee4078.tar.gz
+Debtransform-Tar: xdg-desktop-portal-umbriel-b953157.tar.gz
 Checksums-Sha256:
- 0415440a0825ef583aec93a2507bd4a1a44a10060c7e6bb6f4322ddb9a46857d 1846889 xdg-desktop-portal-umbriel-8ee4078.tar.gz
+ 55c465c98a145ee362a190521f0a3850a56f81d57c83252352c7235c333db826 1849909 xdg-desktop-portal-umbriel-b953157.tar.gz
 Files:
- 50f8915f26062ca614ea821eb53ff6f4 1846889 xdg-desktop-portal-umbriel-8ee4078.tar.gz
+ 68452c85dd158fa0a7a6df30c011a20c 1849909 xdg-desktop-portal-umbriel-b953157.tar.gz

@@ -1,6 +1,6 @@
-%global commit          8ee4078cd2c2331d70c95b280a88d7cb1c5537ff
-%global shortcommit     8ee4078
-%global gitdate         20261227082240
+%global commit          b9531575d394658b69f95fe3ba3c169c072f0b6a
+%global shortcommit     b953157
+%global gitdate         20261229031335
 %global base_version    1.1.0
 Name:           xdg-desktop-portal-umbriel-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
