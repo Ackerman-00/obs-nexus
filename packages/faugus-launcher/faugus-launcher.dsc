@@ -5,5 +5,5 @@ Architecture: all
 Version: 2.7.3
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, dh-python, gettext, desktop-file-utils, appstream, libgtk-4-bin
-DEBTRANSFORM-RELEASE: 1
+DEBTRANSFORM-RELEASE: 2
 Debtransform-Tar: faugus-launcher-2.7.3.tar.gz

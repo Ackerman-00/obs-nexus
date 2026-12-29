@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 29 17:45:00 UTC 2026 - Ackerman-00 <noreply@example.com>
+
+- version 2.7.3-1
+- Add python3-qrcode and WebKit 6.0 typelib runtime requires
+
+-------------------------------------------------------------------
 Tue Dec 29 15:32:47 UTC 2026 - Ackerman-00 <noreply@example.com>
 
 - Update to upstream release 2.7.3

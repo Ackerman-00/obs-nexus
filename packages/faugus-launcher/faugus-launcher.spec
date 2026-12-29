@@ -1,6 +1,6 @@
 Name:           faugus-launcher
 Version:        2.7.3
-Release:        0
+Release:        1
 Summary:        Lightweight app for running Windows games using UMU-Launcher
 License:        MIT
 Group:          System/GUI/Other
@@ -19,12 +19,14 @@ Requires:       python3-Pillow
 Requires:       python3-gobject
 Requires:       python3-icoextract
 Requires:       python3-psutil
+Requires:       python3-qrcode
 Requires:       python3-requests
 Requires:       python3-urllib3
 Requires:       python3-vdf
 Requires:       typelib-1_0-Adw-1
 Requires:       typelib-1_0-Gtk-4_0
 Requires:       typelib-1_0-Manette-0_2-0
+Requires:       typelib-1_0-WebKit-6_0
 Recommends:     python3-pefile
 Recommends:     xdg-desktop-portal
 BuildArch:      noarch
