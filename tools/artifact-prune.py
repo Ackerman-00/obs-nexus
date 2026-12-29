@@ -125,6 +125,11 @@ def local_texts(pkgdir):
     return out
 
 
+def pkg_dir(root, pkg):
+    sub = os.path.join(root, "packages", pkg)
+    return sub if os.path.isdir(sub) else os.path.join(root, pkg)
+
+
 def verdict(pkgdir, remote, remote_texts):
     if not tarlike(remote):
         return "KEEP:not-a-source-artifact"
@@ -217,6 +222,14 @@ def selftest():
         got = verdict(p, "staging.deb", {})
         if got != "KEEP:referenced-in-recipe-text":
             errors.append("update.sh-ref -> %s" % got)
+        # packages/ layout must resolve the package subdirectory
+        nested = os.path.join(td, "packages", "nested")
+        os.makedirs(nested)
+        open(os.path.join(nested, "nested.spec"), "w").write(
+            "Name: nested\nVersion: 2.0\nSource0: https://example.invalid/nested-%{version}.tar.gz\n")
+        got = verdict(pkg_dir(td, "nested"), "nested-1.0.tar.gz", {})
+        if got != "DELETE:superseded-by-nested-2.0.tar.gz":
+            errors.append("packages-layout -> %s" % got)
         # a spec %changelog mention must not keep an old artifact either
         open(os.path.join(p, "old.spec"), "w").write(
             "Name: old\nSource0: old-1.1.tar.gz\n%changelog\n* Mon Jan 1 2026 x\n"
@@ -251,7 +264,7 @@ def main():
         os.path.basename(os.path.dirname(sp)) for sp in glob.glob(os.path.join(args.root, "*", "*.spec")) + glob.glob(os.path.join(args.root, "packages", "*", "*.spec")))
     report, deletes, errors = [], 0, 0
     for pkg in pkgs:
-        pkgdir = os.path.join(args.root, pkg)
+        pkgdir = pkg_dir(args.root, pkg)
         try:
             files = remote_files(auth, pkg)
         except urllib.error.HTTPError as e:
