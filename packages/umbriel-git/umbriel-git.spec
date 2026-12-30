@@ -1,10 +1,10 @@
-%global commit          f1a614449af2996c4ba33a54685dc494629218ba
-%global shortcommit     f1a6144
-%global gitdate         20261229233029
+%global commit          1a2097661274c3f5622c521f328407c84d394dac
+%global shortcommit     1a20976
+%global gitdate         20261230151157
 %global base_version    1.1.0
 Name:           umbriel-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        1
+Release:        0
 Summary:        Wayland compositor with scrolling and dwindle layouts
 License:        MIT
 Group:          System/GUI/Other
