@@ -1,3 +1,9 @@
+faugus-launcher (2.7.4-1) unstable; urgency=medium
+
+  * New upstream release 2.7.4.
+
+ -- Ackerman-00 <noreply@example.com>  Wed, 30 Dec 2026 01:46:26 +0000
+
 faugus-launcher (2.7.3-2) unstable; urgency=medium
 
   * Add python3-qrcode and gir1.2-webkit-6.0 runtime dependencies.
