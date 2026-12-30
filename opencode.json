@@ -87,6 +87,14 @@
             "context": 1048576,
             "output": 32768
           }
+        },
+        "crux-alpha-free": {
+          "name": "Crux-Alpha Free",
+          "modelID": "crux-alpha-free",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
         }
       }
     }
