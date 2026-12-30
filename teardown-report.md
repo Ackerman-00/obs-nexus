@@ -7,7 +7,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | cline-desktop | Cline_0.0.52_amd64.deb | 0.0.52 | 0.0.52 | **OK** | deb pkg=cline (control control.tar.gz) \| payload 4 ELF(s) extracted for ldd scan \| pinned 0.0.52 \| internal 0.0.52 |
 | cline-desktop | cline-desktop-rpmlintrc | 0.0.52 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | concat | Concat-0.2.15-linux-x86_64.rpm | 0.2.15 | 0.2.15-1 | **OK** | rpm header concat=0.2.15-1-1 (tags NAME/VERSION) \| pinned 0.2.15 \| internal 0.2.15-1 |
-| concat-unstable | live jub0t/concat | 81012e14545d | 81012e14545d | **OK** | live jub0t/concat pin 81012e14545d vs upstream 81012e14545d |
+| concat-unstable | live jub0t/concat | 09ec953ff2f3 | 09ec953ff2f3 | **OK** | live jub0t/concat pin 09ec953ff2f3 vs upstream 09ec953ff2f3 |
 | faugus-launcher | 2.7.4.tar.gz | 2.7.4 | >=1.2.0 | **SOURCE-OK** | tar meson.build=>=1.2.0 (faugus-launcher-2.7.4/meson.build) \| hash no-checksum-pinned \| weak internal evidence >=1.2.0 (not authoritative) |
 | faugus-launcher | faugus-launcher-rpmlintrc | 2.7.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | fluxer | fluxer.rpm | 2026.1229.191201 | 2026.1229.191201-1 | **OK** | rpm header fluxer=2026.1229.191201-1-1 (tags NAME/VERSION) \| pinned 2026.1229.191201 \| internal 2026.1229.191201-1 |
@@ -24,11 +24,11 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | d8778557d325 | b3705a3a90b6 | **OK** | snapshot d8778557d325 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | d8778557d325 | 5620d6c7115d | **OK** | snapshot d8778557d325 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2069 | 0.1.0+b2069 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2069 \| internal 0.1.0+b2069 |
-| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2069 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2084 | 0.1.0+b2084 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2084 \| internal 0.1.0+b2084 |
+| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2084 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | koharu | koharu_0.128.0_amd64.deb | 0.128.0 | 0.128.0 | **OK** | deb pkg=koharu (control control.tar.gz) \| payload 7 ELF(s) extracted for ldd scan \| pinned 0.128.0 \| internal 0.128.0 |
 | koharu | koharu-rpmlintrc | 0.128.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | lazyvim-git | live LazyVim/LazyVim | ee68b782f4fd | ee68b782f4fd | **OK** | live LazyVim/LazyVim pin ee68b782f4fd vs upstream ee68b782f4fd |
@@ -59,7 +59,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | f1a614449af2 | f1a614449af2 | **OK** | live noctalia-dev/umbriel pin f1a614449af2 vs upstream f1a614449af2 |
+| umbriel-git | live noctalia-dev/umbriel | 1a2097661274 | 994c478706ff | **OK** | snapshot 1a2097661274 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
