@@ -13,3 +13,9 @@ override_dh_auto_test:
 
 override_dh_auto_install:
 	dh_auto_install --buildsystem=meson
+	install -d debian/umbriel-git/usr/share/bash-completion/completions \
+		debian/umbriel-git/usr/share/zsh/site-functions \
+		debian/umbriel-git/usr/share/fish/vendor_completions.d
+	debian/umbriel-git/usr/bin/umbriel completions bash > debian/umbriel-git/usr/share/bash-completion/completions/umbriel
+	debian/umbriel-git/usr/bin/umbriel completions zsh > debian/umbriel-git/usr/share/zsh/site-functions/_umbriel
+	debian/umbriel-git/usr/bin/umbriel completions fish > debian/umbriel-git/usr/share/fish/vendor_completions.d/umbriel.fish

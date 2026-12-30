@@ -4,7 +4,7 @@
 %global base_version    1.1.0
 Name:           umbriel-git
 Version:        %{base_version}+git%{gitdate}.%{shortcommit}
-Release:        0
+Release:        1
 Summary:        Wayland compositor with scrolling and dwindle layouts
 License:        MIT
 Group:          System/GUI/Other
@@ -78,6 +78,13 @@ Compiled specifically for the Nexus repository via automated Git snapshot.
 
 %install
 %meson_install
+# upstream PACKAGING.md: completions are generated from the built binary
+install -d %{buildroot}%{_datadir}/bash-completion/completions \
+         %{buildroot}%{_datadir}/zsh/site-functions \
+         %{buildroot}%{_datadir}/fish/vendor_completions.d
+%{buildroot}%{_bindir}/umbriel completions bash > %{buildroot}%{_datadir}/bash-completion/completions/umbriel
+%{buildroot}%{_bindir}/umbriel completions zsh > %{buildroot}%{_datadir}/zsh/site-functions/_umbriel
+%{buildroot}%{_bindir}/umbriel completions fish > %{buildroot}%{_datadir}/fish/vendor_completions.d/umbriel.fish
 
 find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/package-type' \) -delete 2>/dev/null || true
 %post
@@ -107,5 +114,12 @@ find %{buildroot} \( -path '*/resources/app-update.yml' -o -path '*/resources/pa
 %dir %{_prefix}/lib/dinit.d/user
 %{_prefix}/lib/dinit.d/user/umbriel
 %{_prefix}/lib/dinit.d/user/umbriel-session
+%{_datadir}/bash-completion/completions/umbriel
+%dir %{_datadir}/fish
+%dir %{_datadir}/fish/vendor_completions.d
+%{_datadir}/fish/vendor_completions.d/umbriel.fish
+%dir %{_datadir}/zsh
+%dir %{_datadir}/zsh/site-functions
+%{_datadir}/zsh/site-functions/_umbriel
 
 %changelog
