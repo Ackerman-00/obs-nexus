@@ -59,12 +59,12 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | aa0ba4be27aa | 6b79925dd89b | **OK** | snapshot aa0ba4be27aa is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| umbriel-git | live noctalia-dev/umbriel | 6b79925dd89b | 6b79925dd89b | **OK** | live noctalia-dev/umbriel pin 6b79925dd89b vs upstream 6b79925dd89b |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
 | whitesur-icon-theme | whitesur-icon-theme-rpmlintrc | 2026.09.10 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| xdg-desktop-portal-umbriel-git | live noctalia-dev/xdg-desktop-portal-umbriel | f34260097559 | 623b75561007 | **OK** | snapshot f34260097559 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| xdg-desktop-portal-umbriel-git | live noctalia-dev/xdg-desktop-portal-umbriel | 623b75561007 | 623b75561007 | **OK** | live noctalia-dev/xdg-desktop-portal-umbriel pin 623b75561007 vs upstream 623b75561007 |
 | zen-browser | zen.linux-x86_64.tar.xz | 1.28b | 1.28b | **OK** | tar application.ini=1.28b (zen/application.ini) \| pinned 1.28b \| internal 1.28b |
 | zen-browser | zen-browser.sh | 1.28b |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | zen-browser | zen-browser.desktop | 1.28b |  | **OK** | bundled aux/doc asset in repo, no download needed |
