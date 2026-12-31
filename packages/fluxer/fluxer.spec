@@ -3,14 +3,14 @@
 %global __requires_exclude_from ^%{_libdir}/%{name}/.*$
 %global __provides_exclude_from ^%{_libdir}/%{name}/.*$
 Name:           fluxer
-Version:        2026.1229.191201
+Version:        2026.1230.214704
 Release:        0
 Summary:        Free and open source instant messaging and VoIP platform
 License:        AGPL-3.0-or-later AND BSD-3-Clause
 Group:          Productivity/Networking/Talk/Clients
 URL:            https://fluxer.app
 Source0:        fluxer.rpm
-# sha256:  8bd7e8585b2e0ba76a138c1bad7fddc1b8a9a81c0dd37ded907add4c37e71386
+# sha256:  c4b1ef76c839f5baedb0ec833e02b77155b11eb2c15955f6e660a740d0a9c5a2
 Source1:        fluxer-rpmlintrc
 BuildRequires:  cpio
 BuildRequires:  hicolor-icon-theme
