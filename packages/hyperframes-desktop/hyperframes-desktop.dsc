@@ -2,8 +2,8 @@ Format: 3.0 (quilt)
 Source: hyperframes-desktop
 Binary: hyperframes-desktop
 Architecture: amd64
-Version: 0.1.0.b2093
+Version: 0.1.0.b2102
 Maintainer: Ackerman-00 <noreply@example.com>
 Build-Depends: debhelper-compat (= 13), binutils, xz-utils, zstd
 DEBTRANSFORM-RELEASE: 5
-Debtransform-Tar: hyperframes-desktop-0.1.0.b2093.tar.gz
+Debtransform-Tar: hyperframes-desktop-0.1.0.b2102.tar.gz
