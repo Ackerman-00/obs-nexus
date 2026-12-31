@@ -18,7 +18,7 @@
 | koharu | upstream .deb control (libgtk-4-1, libgtk-3-0) + payload ldd vs packages/koharu/koharu.spec Requires | none | deps-verified | unproven: 0 |
 | lazyvim-git | Lua config tree, no ELF | none | deps-verified | unproven: 0 |
 | localsend | upstream .deb control + Flutter payload ldd vs packages/localsend/localsend.spec Requires | none | deps-verified | unproven: 0 |
-| mangowm | upstream meson.build at 0.19.23 vs packages/mangowm/mangowm.spec BuildRequires + mangowm.dsc Build-Depends | none | deps-verified | unproven: 0 |
+| mangowm | upstream meson.build at 0.19.24 vs 0.19.23 differs only in version line; dependencies unchanged (glesv2, libcjson, libdrm, libinput >=1.27.1, libpcre2-8, pangocairo, pixman-1, wayland-client, wayland-server >=1.23.1, xcb, xcb-icccm, xcb-randr, xkbcommon, wlroots-0.20 >=0.20.0, scenefx-0.5 >=0.5.0) mapped to packages/mangowm/mangowm.spec BuildRequires + mangowm.dsc Build-Depends | none | deps-verified | unproven: 0 |
 | matugen | Cargo.toml vs packages/matugen/matugen.spec BuildRequires | none | deps-verified | unproven: 0 |
 | mixtapes | Cargo.toml at 9db3835 vs packages/mixtapes/mixtapes.spec BuildRequires + debian.control | none | deps-verified | unproven: 0 |
 | noctalia-greeter | GitHub compare at a04fae5 vs packages/noctalia-greeter/noctalia-greeter.spec BuildRequires + .dsc Build-Depends | none | deps-verified | unproven: 0 |

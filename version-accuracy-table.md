@@ -18,7 +18,7 @@
 | koharu | 0.128.0 | 0.128.0 | up-to-date | teardown 2026-12-31 upstream latest 0.128.0 + hunt-obs 2026-12-31 |
 | lazyvim-git | 16.1.0+git20261226071043.ee68b78 | HEAD ee68b78 | up-to-date | teardown 2026-12-31 live pin ee68b782f4fd == upstream + hunt-obs 2026-12-31; fresh-verify 3/3 PASS |
 | localsend | 1.19.1 | v1.19.1 | up-to-date | teardown 2026-12-31 upstream latest v1.19.1 + hunt-obs 2026-12-31 |
-| mangowm | 0.19.23 | 0.19.23 | up-to-date | teardown 2026-12-31 upstream latest 0.19.23 + hunt-obs 2026-12-31 |
+| mangowm | 0.19.24 | 0.19.24 | UPDATED | f9f08164 update 0.19.23->0.19.24; upstream tag 0.19.24 tarball sha256 9c6551186aaf90f6b3bec1f9ed504cb8c7f7ee71480a99c6ed68caa25b32c0d4; meson.build diff version line only; OBS source synced 10 files md5+size match and old tarball deleted; OBS 3 targets succeeded; fresh-verify 3/3 PASS installed_ver=0.19.24 |
 | matugen | 4.2.0 | v4.2.0 | up-to-date | teardown 2026-12-31 upstream latest v4.2.0 + hunt-obs 2026-12-31 |
 | mixtapes | 2026.12.06.0+git20261206142259.9db3835 | HEAD 9db3835 | up-to-date | teardown 2026-12-31 live pin 9db3835 == upstream + hunt-obs 2026-12-31 |
 | noctalia-greeter | 1.7.3+git20261227043154.a04fae5 | HEAD a04fae5 | up-to-date | teardown 2026-12-31 live pin a04fae5435fa == upstream + hunt-obs 2026-12-31 |

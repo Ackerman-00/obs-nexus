@@ -1,6 +1,6 @@
 # Install-Test Matrix (34 packages, 3 targets, 2026-12-31)
 
-Fresh this run (2026-12-31): the four auto-updated packages - hyperframes-desktop, openclaw, qoder, umbriel-git - were installed from exact OBS artifacts in clean Tumbleweed/Testing/Sid containers (`tools/fresh-verify.sh`) with 12/12 PASS and re-tested from the published indexes via `tools/install-sweep.sh`; desktop entries audited 4/4 bad=0 and PikaOS compatibility checked. Unchanged packages carry their last verified install rows.
+Fresh this run (2026-12-31): the four auto-updated packages (hyperframes-desktop, openclaw, qoder, umbriel-git) and mangowm 0.19.24 (upstream freshness fix f9f08164) were installed from exact OBS artifacts in clean Tumbleweed/Testing/Sid containers (`tools/fresh-verify.sh`) with 15/15 PASS and re-tested from the published indexes via `tools/install-sweep.sh`; desktop entries audited 5/5 bad=0 and PikaOS compatibility checked (6/6 native slice plus 5/5 exact-artifact changed packages). Unchanged packages carry their last verified install rows.
 
 | package | OBS build | zypper install test (TW) | deb install test (Testing) | deb install test (Sid) | smoke test | status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,4 +39,4 @@ Fresh this run (2026-12-31): the four auto-updated packages - hyperframes-deskto
 | xdg-desktop-portal-umbriel-git | succeeded | PASS | PASS | PASS | PASS | installable |
 | zen-browser | succeeded | PASS | PASS | PASS | PASS | installable |
 
-Note: Testing and Sid cells for the four auto-updated packages hyperframes-desktop, openclaw, qoder and umbriel-git are PASS from exact-OBS-artifact fresh-verify in clean Tumbleweed/Debian_Testing/Debian_Unstable containers (12/12 PASS, markers=0 stamp_bad=0 ldd_missing=0 smoke_rc=0) and from the published-index install-sweep re-test; all 34 packages cover 3 targets (scenefx RPM-only).
+Note: Testing and Sid cells for hyperframes-desktop, openclaw, qoder and umbriel-git (auto-update bd9f77c9) and mangowm 0.19.24 (fix f9f08164, refreshed after its mid-run bump superseded initial BEHIND rows) are PASS from exact-OBS-artifact fresh-verify in clean Tumbleweed/Debian_Testing/Debian_Unstable containers (15/15 PASS, markers=0 stamp_bad=0 ldd_missing=0 smoke_rc=0) and from the published-index install-sweep re-test; all 34 packages cover 3 targets (scenefx RPM-only).
