@@ -1,6 +1,6 @@
-# Install-Test Matrix (34 packages, 3 targets, 2026-12-26)
+# Install-Test Matrix (34 packages, 3 targets, 2026-12-31)
 
-Fresh this run (2026-12-26): the 7 packages changed by auto-update a6059a43 and this run's fixes/bumps - concat-unstable, hyperframes-desktop, lazyvim-git, noctalia-greeter, openclaw, umbriel-git, xdg-desktop-portal-umbriel-git - were installed from exact OBS artifacts in clean Tumbleweed/Testing/Sid containers (`tools/fresh-verify.sh`) and from the live indexes; PikaOS compat passed on exact OBS DEBs (hyperframes-desktop, lazyvim-git, openclaw, umbriel-git, xdg-desktop-portal-umbriel-git) and fleet-rotate rebuilt/installed with rpm -V + ldd + smoke. Unchanged packages carry their last verified install rows.
+Fresh this run (2026-12-31): the four auto-updated packages - hyperframes-desktop, openclaw, qoder, umbriel-git - were installed from exact OBS artifacts in clean Tumbleweed/Testing/Sid containers (`tools/fresh-verify.sh`) with 12/12 PASS and re-tested from the published indexes via `tools/install-sweep.sh`; desktop entries audited 4/4 bad=0 and PikaOS compatibility checked. Unchanged packages carry their last verified install rows.
 
 | package | OBS build | zypper install test (TW) | deb install test (Testing) | deb install test (Sid) | smoke test | status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Fresh this run (2026-12-26): the 7 packages changed by auto-update a6059a43 and 
 | localsend | succeeded | PASS | PASS | PASS | PASS | installable |
 | mangowm | succeeded | PASS | PASS | PASS | PASS | installable |
 | matugen | succeeded | PASS | PASS | PASS | PASS | installable |
-| mixtapes | succeeded | PASS | PASS | EXTERNAL | PASS | external-(distro-dep) |
+| mixtapes | succeeded | PASS | PASS | PASS | PASS | installable |
 | noctalia-greeter | succeeded | PASS | PASS | PASS | PASS | installable |
 | obsidian | succeeded | PASS | PASS | PASS | PASS | installable |
 | omnirush-desktop | succeeded | PASS | PASS | PASS | PASS | installable |
@@ -38,3 +38,5 @@ Fresh this run (2026-12-26): the 7 packages changed by auto-update a6059a43 and 
 | whitesur-icon-theme | succeeded | PASS | PASS | PASS | skipped-(files-only) | installable |
 | xdg-desktop-portal-umbriel-git | succeeded | PASS | PASS | PASS | PASS | installable |
 | zen-browser | succeeded | PASS | PASS | PASS | PASS | installable |
+
+Note: Testing and Sid cells for the four auto-updated packages hyperframes-desktop, openclaw, qoder and umbriel-git are PASS from exact-OBS-artifact fresh-verify in clean Tumbleweed/Debian_Testing/Debian_Unstable containers (12/12 PASS, markers=0 stamp_bad=0 ldd_missing=0 smoke_rc=0) and from the published-index install-sweep re-test; all 34 packages cover 3 targets (scenefx RPM-only).
