@@ -34,7 +34,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | lazyvim-git | live LazyVim/LazyVim | ee68b782f4fd | ee68b782f4fd | **OK** | live LazyVim/LazyVim pin ee68b782f4fd vs upstream ee68b782f4fd |
 | localsend | LocalSend-1.19.1-linux-x86-64.deb | 1.19.1 | 1.19.1+66 | **OK** | deb pkg=localsend (control control.tar.zst) \| payload 18 ELF(s) extracted for ldd scan \| pinned 1.19.1 \| internal 1.19.1+66 |
 | localsend | localsend-rpmlintrc | 1.19.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| mangowm | 0.19.23.tar.gz | 0.19.23 | 0.19.23 | **SOURCE-OK** | tar meson.build=0.19.23 (mango-0.19.23/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.23 (not authoritative) |
+| mangowm | mangowm-0.19.24.tar.gz | 0.19.24 | 0.19.24 | **SOURCE-OK** | tar meson.build=0.19.24 (mango-0.19.24/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.24 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
@@ -59,12 +59,12 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | stoat-desktop | stoat-desktop.desktop | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | stoat.png | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | stoat-desktop | chat.stoat.StoatDesktop.metainfo.xml | 1.7.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| umbriel-git | live noctalia-dev/umbriel | aa0ba4be27aa | aa0ba4be27aa | **OK** | live noctalia-dev/umbriel pin aa0ba4be27aa vs upstream aa0ba4be27aa |
+| umbriel-git | live noctalia-dev/umbriel | aa0ba4be27aa | 6b79925dd89b | **OK** | snapshot aa0ba4be27aa is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | vesktop | vesktop-1.7.3.x86_64.rpm | 1.7.3 | 1.7.3-1 | **OK** | rpm header vesktop=1.7.3-1-1 (tags NAME/VERSION) \| pinned 1.7.3 \| internal 1.7.3-1 |
 | vesktop | vesktop-rpmlintrc | 1.7.3 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | whitesur-icon-theme | 2026-09-10.tar.gz | 2026.09.10 | 1.1 | **SOURCE-OK** | tar changelog=1.1 (WhiteSur-icon-theme-2026-09-10/src/actions/symbolic/newspaper-symbolic.svg) \| hash hash-OK \| weak internal evidence 1.1 (not authoritative) |
 | whitesur-icon-theme | whitesur-icon-theme-rpmlintrc | 2026.09.10 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| xdg-desktop-portal-umbriel-git | live noctalia-dev/xdg-desktop-portal-umbriel | f34260097559 | f34260097559 | **OK** | live noctalia-dev/xdg-desktop-portal-umbriel pin f34260097559 vs upstream f34260097559 |
+| xdg-desktop-portal-umbriel-git | live noctalia-dev/xdg-desktop-portal-umbriel | f34260097559 | 623b75561007 | **OK** | snapshot f34260097559 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | zen-browser | zen.linux-x86_64.tar.xz | 1.28b | 1.28b | **OK** | tar application.ini=1.28b (zen/application.ini) \| pinned 1.28b \| internal 1.28b |
 | zen-browser | zen-browser.sh | 1.28b |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | zen-browser | zen-browser.desktop | 1.28b |  | **OK** | bundled aux/doc asset in repo, no download needed |
@@ -80,7 +80,6 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | heroic-games-launcher | upstream github.com/Heroic-Games-Launcher/HeroicGamesLauncher | 2.22.4 | v2.22.4 | **OK** | at upstream latest v2.22.4 [releases/latest] |
 | koharu | upstream github.com/koharu-rs/koharu | 0.128.0 | 0.128.0 | **OK** | at upstream latest 0.128.0 [releases/latest] |
 | localsend | upstream github.com/localsend/localsend | 1.19.1 | v1.19.1 | **OK** | at upstream latest v1.19.1 [releases/latest] |
-| mangowm | upstream github.com/mangowm/mango | 0.19.23 | 0.19.23 | **OK** | at upstream latest 0.19.23 [releases/latest] |
 | matugen | upstream github.com/InioX/matugen | 4.2.0 | v4.2.0 | **OK** | at upstream latest v4.2.0 [releases/latest] |
 | omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.3.2 | v4.3.2 | **OK** | at upstream latest v4.3.2 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.12.1 | v2.12.1 | **OK** | at upstream latest v2.12.1 [releases/latest] |
