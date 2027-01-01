@@ -24,11 +24,11 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | d8778557d325 | 53939a03a1a0 | **OK** | snapshot d8778557d325 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | d8778557d325 | 6302a3eeb4da | **OK** | snapshot d8778557d325 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2102 | 0.1.0+b2102 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2102 \| internal 0.1.0+b2102 |
-| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2102 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2124 | 0.1.0+b2124 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2124 \| internal 0.1.0+b2124 |
+| hyperframes-desktop | hyperframes-desktop-rpmlintrc | 0.1.0.b2124 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | koharu | koharu_0.128.0_amd64.deb | 0.128.0 | 0.128.0 | **OK** | deb pkg=koharu (control control.tar.gz) \| payload 7 ELF(s) extracted for ldd scan \| pinned 0.128.0 \| internal 0.128.0 |
 | koharu | koharu-rpmlintrc | 0.128.0 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | lazyvim-git | live LazyVim/LazyVim | ee68b782f4fd | ee68b782f4fd | **OK** | live LazyVim/LazyVim pin ee68b782f4fd vs upstream ee68b782f4fd |
@@ -47,9 +47,9 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | omnirush-desktop | omnirush-desktop-rpmlintrc | 4.3.2 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | openchamber | OpenChamber-2.12.1-linux-amd64.deb | 2.12.1 | 2.12.1 | **OK** | deb pkg=openchamber (control control.tar.xz) \| payload 9 ELF(s) extracted for ldd scan \| pinned 2.12.1 \| internal 2.12.1 |
 | openchamber | openchamber-rpmlintrc | 2.12.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| openclaw | OpenClaw-2026.12.25-amd64.deb | 2026.12.25 | 2026.12.25 | **OK** | deb pkg=open-claw (control control.tar.gz) \| payload 1 ELF(s) extracted for ldd scan \| pinned 2026.12.25 \| internal 2026.12.25 |
-| openclaw | openclaw-rpmlintrc | 2026.12.25 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| openclaw | openclaw-LICENSE | 2026.12.25 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| openclaw | OpenClaw-2026.12.26-amd64.deb | 2026.12.26 | 2026.12.26 | **OK** | deb pkg=open-claw (control control.tar.gz) \| payload 1 ELF(s) extracted for ldd scan \| pinned 2026.12.26 \| internal 2026.12.26 |
+| openclaw | openclaw-rpmlintrc | 2026.12.26 |  | **OK** | bundled aux/doc asset in repo, no download needed |
+| openclaw | openclaw-LICENSE | 2026.12.26 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | protonplus | v0.6.10.tar.gz | 0.6.10 | >= 1.0.0 | **SOURCE-OK** | tar meson.build=>= 1.0.0 (ProtonPlus-0.6.10/meson.build) \| hash no-checksum-pinned \| weak internal evidence >= 1.0.0 (not authoritative) |
 | qoder | Qoder-linux-amd64.deb | 0.6.14 | 1:0.6.14 | **OK** | deb pkg=qoder (control control.tar.xz) \| payload 11 ELF(s) extracted for ldd scan \| upstream x-oss-version-id now CAEQ4wEYgoCAx5LQqJYaIiAwNzIyNWIwNDg2MzM0OWMxOWFmNTJlMmZkODRkMjk1ZQ-- but the bytes served equal our pinned sha256 (byte-identical rewrite; header is metadata only) \| pinned 0.6.14 \| internal 1:0.6.14 |
 | qoder | qoder-rpmlintrc | 0.6.14 |  | **OK** | bundled aux/doc asset in repo, no download needed |
@@ -84,13 +84,13 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | matugen | upstream github.com/InioX/matugen | 4.2.0 | v4.2.0 | **OK** | at upstream latest v4.2.0 [releases/latest] |
 | omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.3.2 | v4.3.2 | **OK** | at upstream latest v4.3.2 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.12.1 | v2.12.1 | **OK** | at upstream latest v2.12.1 [releases/latest] |
-| openclaw | upstream github.com/openclaw/openclaw | 2026.12.25 | v2026.12.25 | **OK** | at upstream latest v2026.12.25 [releases/latest] |
+| openclaw | upstream github.com/openclaw/openclaw | 2026.12.26 | v2026.12.27 | **SKIP-LIVE-UNVERIFIED** | upstream released v2026.12.27 but no replacement artifact yet (partial release) - staying on 2026.12.26 |
 | protonplus | upstream github.com/vysp3r/ProtonPlus | 0.6.10 | v0.6.10 | **OK** | at upstream latest v0.6.10 [releases/latest] |
 | scenefx | upstream github.com/wlrfx/scenefx | 0.5 | 0.5 | **OK** | at upstream latest 0.5 [releases/latest] |
 | stoat-desktop | upstream github.com/stoatchat/for-desktop | 1.7.0 | v1.7.0 | **OK** | at upstream latest v1.7.0 [releases/latest] |
 | vesktop | upstream github.com/Vencord/Vesktop | 1.7.3 | v1.7.3 | **OK** | at upstream latest v1.7.3 [releases/latest] |
 | whitesur-icon-theme | upstream github.com/vinceliuice/WhiteSur-icon-theme | 2026.09.10 | 2026-09-10 | **OK** | at upstream latest 2026-09-10 [releases/latest] |
 | zen-browser | upstream github.com/zen-browser/desktop | 1.28b | 1.28b | **OK** | at upstream latest 1.28b [releases/latest] |
-| LIBYEAR | freshness | 0.16 yr | 1 pkgs | **METRIC** | threshold=20 libyears |
+| LIBYEAR | freshness | 0.16 yr | 2 pkgs | **METRIC** | threshold=20 libyears |
 
 **Verdict: PASS** (0 failure(s))
