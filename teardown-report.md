@@ -24,7 +24,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | helium-browser | helium-browser-rpmlintrc | 0.23.4.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | helium-browser | LICENSE | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
 | helium-browser | LICENSE.ungoogled_chromium | 0.23.4.1 |  | **OK** | hash no-checksum-pinned \| license/doc/aux asset, not an artifact |
-| hermes-agent-desktop | live NousResearch/hermes-agent | d8778557d325 | 355036fdea31 | **OK** | snapshot d8778557d325 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
+| hermes-agent-desktop | live NousResearch/hermes-agent | d8778557d325 | 53939a03a1a0 | **OK** | snapshot d8778557d325 is ahead of HEAD-tracked pin but already contains the newest upstream release (no rebuild) |
 | heroic-games-launcher | Heroic-2.22.4-linux-x86_64.rpm | 2.22.4 | 2.22.4-1 | **OK** | rpm header heroic=2.22.4-1-1 (tags NAME/VERSION) \| pinned 2.22.4 \| internal 2.22.4-1 |
 | heroic-games-launcher | heroic-games-launcher-rpmlintrc | 2.22.4 |  | **OK** | bundled aux/doc asset in repo, no download needed |
 | hyperframes-desktop | HyperFrames-amd64.deb | 0.1.0.b2102 | 0.1.0+b2102 | **OK** | deb pkg=hyperframes (control control.tar.xz) \| pinned 0.1.0.b2102 \| internal 0.1.0+b2102 |
@@ -34,7 +34,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | lazyvim-git | live LazyVim/LazyVim | ee68b782f4fd | ee68b782f4fd | **OK** | live LazyVim/LazyVim pin ee68b782f4fd vs upstream ee68b782f4fd |
 | localsend | LocalSend-1.19.1-linux-x86-64.deb | 1.19.1 | 1.19.1+66 | **OK** | deb pkg=localsend (control control.tar.zst) \| payload 18 ELF(s) extracted for ldd scan \| pinned 1.19.1 \| internal 1.19.1+66 |
 | localsend | localsend-rpmlintrc | 1.19.1 |  | **OK** | bundled aux/doc asset in repo, no download needed |
-| mangowm | mangowm-0.19.24.tar.gz | 0.19.24 | 0.19.24 | **SOURCE-OK** | tar meson.build=0.19.24 (mango-0.19.24/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.24 (not authoritative) |
+| mangowm | 0.19.24.tar.gz | 0.19.24 | 0.19.24 | **SOURCE-OK** | tar meson.build=0.19.24 (mango-0.19.24/meson.build) \| hash no-checksum-pinned \| weak internal evidence 0.19.24 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
 | matugen | v4.2.0.tar.gz | 4.2.0 | 4.2.0 | **SOURCE-OK** | tar Cargo.toml=4.2.0 (matugen-4.2.0/Cargo.toml) \| hash no-checksum-pinned \| weak internal evidence 4.2.0 (not authoritative) |
@@ -80,6 +80,7 @@ Repo type: **opensuse**. Sweep of **34** packages. Exit code is the verdict; thi
 | heroic-games-launcher | upstream github.com/Heroic-Games-Launcher/HeroicGamesLauncher | 2.22.4 | v2.22.4 | **OK** | at upstream latest v2.22.4 [releases/latest] |
 | koharu | upstream github.com/koharu-rs/koharu | 0.128.0 | 0.128.0 | **OK** | at upstream latest 0.128.0 [releases/latest] |
 | localsend | upstream github.com/localsend/localsend | 1.19.1 | v1.19.1 | **OK** | at upstream latest v1.19.1 [releases/latest] |
+| mangowm | upstream github.com/mangowm/mango | 0.19.24 | 0.19.24 | **OK** | at upstream latest 0.19.24 [releases/latest] |
 | matugen | upstream github.com/InioX/matugen | 4.2.0 | v4.2.0 | **OK** | at upstream latest v4.2.0 [releases/latest] |
 | omnirush-desktop | upstream github.com/omnirush-ai/omnirush-gui | 4.3.2 | v4.3.2 | **OK** | at upstream latest v4.3.2 [releases/latest] |
 | openchamber | upstream github.com/openchamber/openchamber | 2.12.1 | v2.12.1 | **OK** | at upstream latest v2.12.1 [releases/latest] |
